@@ -50,18 +50,18 @@ export default function CornerNav() {
               <Link
                 href={item.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="rounded-xl px-3 py-2 text-[15px] font-medium text-white/90 transition hover:bg-white/10 hover:text-white"
+                className="rounded-xl px-3 py-2 text-[15px] font-semibold text-[#0E5CEE] transition hover:bg-blue-50"
               >
                 {item.label}
               </Link>
               {item.children && (
-                <div className="ml-4 flex flex-col border-l border-white/10 pl-2">
+                <div className="ml-4 flex flex-col border-l border-blue-100 pl-2">
                   {item.children.map((child, cIdx) => (
                     <Link
                       key={`mobile-sub-${cIdx}`}
                       href={child.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-medium text-white/70 transition hover:text-white"
+                      className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-medium text-slate-600 transition hover:text-[#0E5CEE] hover:bg-blue-50"
                     >
                       {child.label}
                     </Link>
@@ -70,7 +70,7 @@ export default function CornerNav() {
               )}
             </div>
           ))}
-          <div className="mt-3 pt-2 border-t border-white/10">
+          <div className="mt-3 pt-2 border-t border-slate-100">
             <NavbarButton
               onClick={() => setIsMobileMenuOpen(false)}
               variant="primary"

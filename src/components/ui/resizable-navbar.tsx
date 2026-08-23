@@ -1,14 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  motion,
-  AnimatePresence,
-  useScroll,
-  useMotionValueEvent,
-} from "framer-motion";
+import { usePathname } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ types */
@@ -30,35 +26,66 @@ export function Navbar({
   children: React.ReactNode;
   className?: string;
 }) {
-  const { scrollY } = useScroll();
-  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const isHomePage = pathname === "/";
+  const [isVisible, setIsVisible] = useState(!isHomePage);
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    if (latest > 40) {
-      setScrolled(true);
-    } else {
-      setScrolled(false);
+  useEffect(() => {
+    if (!isHomePage) {
+      setIsVisible(true);
+      return;
     }
-  });
+
+    if (document.documentElement.dataset.heroRevealed === "true" || window.scrollY > 40) {
+      setIsVisible(true);
+    }
+
+    function handleHeroRevealed() {
+      setIsVisible(true);
+    }
+
+    function handleHeroHidden() {
+      if (window.scrollY <= 40) {
+        setIsVisible(false);
+      }
+    }
+
+    function handleScroll() {
+      if (window.scrollY > 40) {
+        setIsVisible(true);
+      }
+    }
+
+    window.addEventListener("adrig-hero-revealed", handleHeroRevealed);
+    window.addEventListener("adrig-hero-hidden", handleHeroHidden);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("adrig-hero-revealed", handleHeroRevealed);
+      window.removeEventListener("adrig-hero-hidden", handleHeroHidden);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [isHomePage]);
 
   return (
     <motion.header
+      initial={false}
+      animate={{
+        y: isVisible ? 0 : -100,
+        opacity: isVisible ? 1 : 0,
+      }}
+      transition={{
+        duration: 0.65,
+        ease: [0.22, 1, 0.36, 1],
+      }}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 flex justify-center px-4 transition-all duration-300 pointer-events-none",
-        scrolled ? "pt-3 sm:pt-4" : "pt-4 sm:pt-6",
+        "fixed inset-x-0 top-0 z-50 w-full h-[76px] sm:h-[84px] px-4 sm:px-8 lg:px-12 bg-white/85 backdrop-blur-xl border-b border-slate-200/60 shadow-[0_4px_24px_-4px_rgba(7,26,51,0.03)] flex items-center transition-colors pointer-events-auto",
+        !isVisible && "pointer-events-none",
         className
       )}
     >
-      <div className="w-full flex justify-center pointer-events-auto">
-        {React.Children.map(children, (child) => {
-          if (React.isValidElement(child)) {
-            return React.cloneElement(child, {
-              // pass scrolled down
-              scrolled: scrolled ? 1 : 0,
-            } as Record<string, unknown>);
-          }
-          return child;
-        })}
+      <div className="w-full max-w-[1440px] mx-auto flex items-center justify-between">
+        {children}
       </div>
     </motion.header>
   );
@@ -69,41 +96,20 @@ export function Navbar({
 export function NavBody({
   children,
   className,
-  scrolled,
 }: {
   children: React.ReactNode;
   className?: string;
   scrolled?: number;
 }) {
-  const isScrolled = Boolean(scrolled);
-
   return (
-    <motion.div
-      initial={false}
-      animate={{
-        maxWidth: isScrolled ? "920px" : "1180px",
-        paddingTop: isScrolled ? "8px" : "10px",
-        paddingBottom: isScrolled ? "8px" : "10px",
-        paddingLeft: isScrolled ? "16px" : "20px",
-        paddingRight: isScrolled ? "16px" : "20px",
-        backgroundColor: isScrolled
-          ? "rgba(7, 26, 51, 0.95)"
-          : "rgba(11, 33, 63, 0.92)",
-        boxShadow: isScrolled
-          ? "0 20px 48px -12px rgba(7, 26, 51, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12)"
-          : "0 14px 36px -12px rgba(7, 26, 51, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08)",
-      }}
-      transition={{
-        duration: 0.35,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+    <div
       className={cn(
-        "hidden md:flex w-full items-center justify-between gap-4 rounded-full backdrop-blur-md",
+        "hidden md:flex w-full items-center justify-between gap-6",
         className
       )}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -118,35 +124,112 @@ export function NavItems({
 }) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [openDropdown, setOpenDropdown] = useState<number | null>(null);
+  const [isClickPinned, setIsClickPinned] = useState<boolean>(false);
+  const navContainerRef = useRef<HTMLDivElement>(null);
+  const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Close dropdown when clicking outside or scrolling
+  useEffect(() => {
+    function handleOutsideClick(e: MouseEvent | TouchEvent) {
+      if (
+        navContainerRef.current &&
+        !navContainerRef.current.contains(e.target as Node)
+      ) {
+        setOpenDropdown(null);
+        setIsClickPinned(false);
+      }
+    }
+
+    function handleScroll() {
+      if (openDropdown !== null) {
+        setOpenDropdown(null);
+        setIsClickPinned(false);
+      }
+    }
+
+    window.addEventListener("mousedown", handleOutsideClick);
+    window.addEventListener("touchstart", handleOutsideClick);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("mousedown", handleOutsideClick);
+      window.removeEventListener("touchstart", handleOutsideClick);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [openDropdown]);
+
+  const handleMouseEnter = (idx: number, hasChildren: boolean) => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setHoveredIndex(idx);
+    if (hasChildren && !isClickPinned) {
+      setOpenDropdown(idx);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    setHoveredIndex(null);
+    if (!isClickPinned) {
+      closeTimeoutRef.current = setTimeout(() => {
+        setOpenDropdown(null);
+      }, 160);
+    }
+  };
+
+  const handleItemClick = (
+    e: React.MouseEvent,
+    idx: number,
+    hasChildren: boolean
+  ) => {
+    if (hasChildren) {
+      e.preventDefault();
+      if (openDropdown === idx && isClickPinned) {
+        setOpenDropdown(null);
+        setIsClickPinned(false);
+      } else {
+        setOpenDropdown(idx);
+        setIsClickPinned(true);
+      }
+    }
+  };
+
+  const handleChildClick = () => {
+    setOpenDropdown(null);
+    setIsClickPinned(false);
+  };
 
   return (
-    <nav className={cn("flex items-center gap-1", className)}>
+    <nav
+      ref={navContainerRef}
+      className={cn("flex items-center gap-1.5", className)}
+    >
       {items.map((item, idx) => {
         const title = item.name ?? item.label ?? "";
         const targetHref = item.link ?? item.href ?? "/";
         const hasChildren = item.children && item.children.length > 0;
+        const isDropdownOpen = openDropdown === idx;
 
         return (
           <div
             key={`${title}-${idx}`}
             className="relative"
-            onMouseEnter={() => {
-              setHoveredIndex(idx);
-              if (hasChildren) setOpenDropdown(idx);
-            }}
-            onMouseLeave={() => {
-              setHoveredIndex(null);
-              if (hasChildren) setOpenDropdown(null);
-            }}
+            onMouseEnter={() => handleMouseEnter(idx, Boolean(hasChildren))}
+            onMouseLeave={handleMouseLeave}
           >
             <Link
               href={targetHref}
-              className="relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[14px] font-medium text-white/85 transition-colors hover:text-white"
+              onClick={(e) => handleItemClick(e, idx, Boolean(hasChildren))}
+              className={cn(
+                "relative flex items-center gap-1.5 rounded-full px-4 py-2 text-[14.5px] font-semibold text-[#0E5CEE] hover:text-[#071A33] transition-colors cursor-pointer select-none",
+                isDropdownOpen ? "text-[#071A33] bg-blue-50/80" : ""
+              )}
             >
-              {hoveredIndex === idx && (
+              {hoveredIndex === idx && !isDropdownOpen && (
                 <motion.span
                   layoutId="navHover"
-                  className="absolute inset-0 rounded-full bg-white/12"
+                  className="absolute inset-0 rounded-full bg-blue-50/70"
                   transition={{ type: "spring", bounce: 0.2, duration: 0.3 }}
                 />
               )}
@@ -157,13 +240,16 @@ export function NavItems({
                   height="6"
                   viewBox="0 0 10 6"
                   fill="none"
-                  className="relative z-10 text-white/70"
+                  className={cn(
+                    "relative z-10 text-[#0E5CEE] transition-transform duration-200",
+                    isDropdownOpen ? "rotate-180 text-[#071A33]" : ""
+                  )}
                   aria-hidden
                 >
                   <path
                     d="M1 1l4 4 4-4"
                     stroke="currentColor"
-                    strokeWidth="1.4"
+                    strokeWidth="1.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
@@ -172,29 +258,45 @@ export function NavItems({
             </Link>
 
             {/* Dropdown Menu */}
-            {hasChildren && openDropdown === idx && (
+            {hasChildren && isDropdownOpen && (
               <AnimatePresence>
-                <motion.div
-                  initial={{ opacity: 0, y: 8, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute left-0 top-full mt-2 grid w-72 gap-1 rounded-2xl border border-[rgba(255,255,255,0.12)] bg-[#071a33]/95 p-2 shadow-[0_24px_60px_-16px_rgba(7,26,51,0.6)] backdrop-blur-xl"
+                <div
+                  className="absolute left-0 top-full pt-2 z-50 pointer-events-auto"
+                  onMouseEnter={() => {
+                    if (closeTimeoutRef.current) {
+                      clearTimeout(closeTimeoutRef.current);
+                      closeTimeoutRef.current = null;
+                    }
+                  }}
                 >
-                  {item.children?.map((child, cIdx) => {
-                    const childTitle = child.name ?? child.label ?? "";
-                    const childHref = child.link ?? child.href ?? "/";
-                    return (
-                      <Link
-                        key={`${childTitle}-${cIdx}`}
-                        href={childHref}
-                        className="rounded-xl px-3.5 py-2 text-[13.5px] font-medium text-white/80 transition hover:bg-white/10 hover:text-white"
-                      >
-                        {childTitle}
-                      </Link>
-                    );
-                  })}
-                </motion.div>
+                  <motion.div
+                    initial={{ opacity: 0, y: 6, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    className="grid w-80 gap-1 rounded-2xl border border-slate-200/90 bg-white/95 p-2.5 shadow-[0_20px_50px_-10px_rgba(7,26,51,0.15)] backdrop-blur-xl"
+                  >
+                    {item.children?.map((child, cIdx) => {
+                      const childTitle = child.name ?? child.label ?? "";
+                      const childHref = child.link ?? child.href ?? "/";
+                      return (
+                        <Link
+                          key={`${childTitle}-${cIdx}`}
+                          href={childHref}
+                          onClick={handleChildClick}
+                          className="group flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium text-slate-700 hover:text-[#0E5CEE] hover:bg-blue-50/70 transition-all"
+                        >
+                          <span className="group-hover:translate-x-0.5 transition-transform">
+                            {childTitle}
+                          </span>
+                          <span className="text-[11px] font-mono text-[#0E5CEE] opacity-0 group-hover:opacity-100 transition-opacity">
+                            →
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </motion.div>
+                </div>
               </AnimatePresence>
             )}
           </div>
@@ -223,22 +325,22 @@ export function NavbarLogo({
     <Link
       href={href}
       className={cn(
-        "flex flex-none items-center gap-2.5 font-semibold tracking-tight text-white transition-opacity hover:opacity-90",
+        "flex flex-none items-center gap-3 font-bold tracking-tight text-[#071A33] hover:opacity-90 transition-opacity",
         className
       )}
     >
-      <span className="grid size-8 place-items-center overflow-hidden rounded-full bg-white p-1 shadow-sm">
+      <span className="grid size-[37px] sm:size-[42px] place-items-center overflow-hidden rounded-full border border-slate-200/80 bg-white p-1 shadow-sm">
         <Image
           src={src}
           alt={alt}
-          width={26}
-          height={26}
+          width={33}
+          height={33}
           className="h-full w-full object-contain"
           priority
         />
       </span>
       {text && (
-        <span className="text-[15px] font-bold tracking-tight text-white">
+        <span className="text-[18.5px] sm:text-[21px] font-extrabold tracking-tight font-[family-name:var(--font-inter)] text-[#071A33]">
           {text}
         </span>
       )}
@@ -262,10 +364,10 @@ export function NavbarButton({
   className?: string;
 }) {
   const baseClasses = cn(
-    "inline-flex items-center justify-center gap-2 rounded-full px-4 sm:px-5 py-2 text-[13.5px] font-semibold transition-all duration-200 cursor-pointer",
+    "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 text-[13.5px] font-semibold transition-all duration-200 cursor-pointer shadow-sm",
     variant === "primary"
-      ? "bg-white text-[#071a33] hover:bg-[#eaf2ff] shadow-[0_4px_14px_rgba(0,0,0,0.1)] active:scale-95"
-      : "bg-white/10 text-white hover:bg-white/20 border border-white/15 active:scale-95",
+      ? "bg-[#0E5CEE] text-white hover:bg-[#0b4acc] active:scale-95 shadow-[0_4px_14px_rgba(14,92,238,0.25)]"
+      : "bg-blue-50 text-[#0E5CEE] hover:bg-blue-100/80 border border-blue-200 active:scale-95",
     className
   );
 
@@ -289,29 +391,15 @@ export function NavbarButton({
 export function MobileNav({
   children,
   className,
-  scrolled,
 }: {
   children: React.ReactNode;
   className?: string;
   scrolled?: number;
 }) {
-  const isScrolled = Boolean(scrolled);
-
   return (
-    <motion.div
-      initial={false}
-      animate={{
-        boxShadow: isScrolled
-          ? "0 18px 40px -12px rgba(7, 26, 51, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12)"
-          : "0 12px 30px -12px rgba(7, 26, 51, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08)",
-      }}
-      className={cn(
-        "flex md:hidden w-full flex-col rounded-3xl bg-[#071a33]/95 p-3 backdrop-blur-md text-white",
-        className
-      )}
-    >
+    <div className={cn("flex md:hidden w-full flex-col", className)}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -325,7 +413,7 @@ export function MobileNavHeader({
   className?: string;
 }) {
   return (
-    <div className={cn("flex w-full items-center justify-between px-2", className)}>
+    <div className={cn("flex w-full items-center justify-between", className)}>
       {children}
     </div>
   );
@@ -347,7 +435,7 @@ export function MobileNavToggle({
       type="button"
       onClick={onClick}
       className={cn(
-        "grid size-9 place-items-center rounded-full text-white/90 transition hover:bg-white/10 hover:text-white",
+        "grid size-9 place-items-center rounded-full text-[#0E5CEE] hover:bg-blue-50 transition-colors",
         className
       )}
       aria-label="Toggle navigation menu"
@@ -403,12 +491,12 @@ export function MobileNavMenu({
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          exit={{ opacity: 0, height: 0 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, y: -8, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -8, scale: 0.98 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           className={cn(
-            "flex flex-col gap-2 overflow-hidden px-2 pt-4 pb-2 border-t border-white/10 mt-3",
+            "flex flex-col gap-2 rounded-2xl border border-slate-200/90 bg-white/95 p-4 shadow-xl backdrop-blur-xl mt-3 text-slate-800",
             className
           )}
         >

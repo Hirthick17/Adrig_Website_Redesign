@@ -113,12 +113,28 @@ export default function Hero() {
     }
 
     const f0 = 0.84;
+    let anyFinalVisible = false;
     finalRefs.current.forEach((el, k) => {
       if (!el) return;
       const fv = ease(range(t, f0 + k * 0.035, f0 + 0.1 + k * 0.035));
       el.style.opacity = String(fv);
       el.style.transform = `translateY(${((1 - fv) * 26).toFixed(1)}px)`;
+      if (fv > 0.05) anyFinalVisible = true;
     });
+
+    if (typeof document !== "undefined") {
+      if (anyFinalVisible) {
+        if (document.documentElement.dataset.heroRevealed !== "true") {
+          document.documentElement.dataset.heroRevealed = "true";
+          window.dispatchEvent(new CustomEvent("adrig-hero-revealed"));
+        }
+      } else {
+        if (document.documentElement.dataset.heroRevealed === "true") {
+          document.documentElement.dataset.heroRevealed = "false";
+          window.dispatchEvent(new CustomEvent("adrig-hero-hidden"));
+        }
+      }
+    }
 
     if (railRef.current) railRef.current.style.opacity = t >= 0.04 && t < 0.98 ? "1" : "0";
 
@@ -181,16 +197,31 @@ export default function Hero() {
       return () => cinema.destroy();
     }
 
+    let isVisible = true;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && !rafRef.current) {
+          rafRef.current = requestAnimationFrame(frame);
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    if (canvasRef.current) {
+      observer.observe(canvasRef.current);
+    }
+
     function frame(now: number) {
+      if (!isVisible) {
+        rafRef.current = 0;
+        return;
+      }
       if (startRef.current === null) startRef.current = now;
       const elapsedMs = now - (startRef.current as number);
       const effectiveSpeed = getHeroSpeedBoost();
       const t = clamp((elapsedMs * effectiveSpeed) / DURATION_MS, 0, 1);
 
-      // Independent of the story timeline: a slow, continuous dolly toward
-      // the tower at 0.2% of the remaining distance per second, so the shot
-      // keeps quietly tightening even after the city has finished forming.
-      // Capped well short of 1 so it never pushes the camera through the tower.
       const extraZoom = clamp((elapsedMs / 1000) * 0.002, 0, 0.35);
 
       cinema.render(t, extraZoom);
@@ -200,61 +231,11 @@ export default function Hero() {
     rafRef.current = requestAnimationFrame(frame);
 
     return () => {
-      cancelAnimationFrame(rafRef.current);
+      observer.disconnect();
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+      }
       cinema.destroy();
-    };
-  }, []);
-
-  useEffect(() => {
-    let isLocked = false;
-    let touchStartY = 0;
-
-    const scrollToNext = () => {
-      const target = document.getElementById("why-adrig");
-      if (target && !isLocked) {
-        isLocked = true;
-        target.scrollIntoView({ behavior: "smooth" });
-        setTimeout(() => {
-          isLocked = false;
-        }, 800);
-      }
-    };
-
-    const handleWheel = (e: WheelEvent) => {
-      if (isLocked) return;
-      const currentScroll = window.scrollY;
-      const heroHeight = window.innerHeight;
-
-      // Single scroll down gesture while in hero
-      if (currentScroll < heroHeight * 0.4 && e.deltaY > 15) {
-        scrollToNext();
-      }
-    };
-
-    const handleTouchStart = (e: TouchEvent) => {
-      touchStartY = e.touches[0].clientY;
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      if (isLocked) return;
-      const currentScroll = window.scrollY;
-      const touchEndY = e.touches[0].clientY;
-      const deltaY = touchStartY - touchEndY;
-
-      // Swiped up (user wants to scroll down to next section)
-      if (currentScroll < window.innerHeight * 0.4 && deltaY > 35) {
-        scrollToNext();
-      }
-    };
-
-    window.addEventListener("wheel", handleWheel, { passive: true });
-    window.addEventListener("touchstart", handleTouchStart, { passive: true });
-    window.addEventListener("touchmove", handleTouchMove, { passive: true });
-
-    return () => {
-      window.removeEventListener("wheel", handleWheel);
-      window.removeEventListener("touchstart", handleTouchStart);
-      window.removeEventListener("touchmove", handleTouchMove);
     };
   }, []);
 

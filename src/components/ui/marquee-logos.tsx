@@ -1,7 +1,10 @@
 "use client";
 
 import React from "react";
-import { Marquee } from "./marquee";
+import {
+  SlidingLogoMarquee,
+  SlidingLogoMarqueeItem,
+} from "@/components/lightswind/sliding-logo-marquee";
 
 export const Logos = {
   tailwindcss: () => (
@@ -116,33 +119,84 @@ export const Logos = {
 };
 
 export function EnterpriseToolsMarquee() {
-  const tools = [
-    Logos.nextjs,
-    Logos.tailwindcss,
-    Logos.aws,
-    Logos.framer,
-    Logos.python,
-    Logos.openai,
-    Logos.docker,
-    Logos.postgres,
+  const tools: SlidingLogoMarqueeItem[] = [
+    {
+      id: "nextjs",
+      content: (
+        <div className="relative h-14 w-fit px-8 flex items-center justify-center rounded-2xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md hover:border-blue-300 hover:shadow-md transition-all">
+          <Logos.nextjs />
+        </div>
+      ),
+    },
+    {
+      id: "tailwindcss",
+      content: (
+        <div className="relative h-14 w-fit px-8 flex items-center justify-center rounded-2xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md hover:border-blue-300 hover:shadow-md transition-all">
+          <Logos.tailwindcss />
+        </div>
+      ),
+    },
+    {
+      id: "aws",
+      content: (
+        <div className="relative h-14 w-fit px-8 flex items-center justify-center rounded-2xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md hover:border-blue-300 hover:shadow-md transition-all">
+          <Logos.aws />
+        </div>
+      ),
+    },
+    {
+      id: "framer",
+      content: (
+        <div className="relative h-14 w-fit px-8 flex items-center justify-center rounded-2xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md hover:border-blue-300 hover:shadow-md transition-all">
+          <Logos.framer />
+        </div>
+      ),
+    },
+    {
+      id: "python",
+      content: (
+        <div className="relative h-14 w-fit px-8 flex items-center justify-center rounded-2xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md hover:border-blue-300 hover:shadow-md transition-all">
+          <Logos.python />
+        </div>
+      ),
+    },
+    {
+      id: "openai",
+      content: (
+        <div className="relative h-14 w-fit px-8 flex items-center justify-center rounded-2xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md hover:border-blue-300 hover:shadow-md transition-all">
+          <Logos.openai />
+        </div>
+      ),
+    },
+    {
+      id: "docker",
+      content: (
+        <div className="relative h-14 w-fit px-8 flex items-center justify-center rounded-2xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md hover:border-blue-300 hover:shadow-md transition-all">
+          <Logos.docker />
+        </div>
+      ),
+    },
+    {
+      id: "postgres",
+      content: (
+        <div className="relative h-14 w-fit px-8 flex items-center justify-center rounded-2xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md hover:border-blue-300 hover:shadow-md transition-all">
+          <Logos.postgres />
+        </div>
+      ),
+    },
   ];
 
   return (
-    <div className="relative left-1/2 w-[100vw] -translate-x-1/2 overflow-hidden py-8">
-      {/* Edge gradient fades */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-[#FAFCFF] to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-[#FAFCFF] to-transparent" />
-
-      <Marquee speed={32} pauseOnHover={true} className="w-[180vw] min-w-full">
-        {tools.map((Logo, index) => (
-          <div
-            key={index}
-            className="relative h-14 w-fit px-8 flex items-center justify-center rounded-2xl border border-slate-200/70 bg-white/90 shadow-sm backdrop-blur-sm hover:border-blue-300 hover:shadow-md transition-all cursor-pointer"
-          >
-            <Logo />
-          </div>
-        ))}
-      </Marquee>
+    <div className="relative left-1/2 w-[100vw] -translate-x-1/2 overflow-hidden py-4">
+      <SlidingLogoMarquee
+        items={tools}
+        speed={45}
+        height="120px"
+        enableBlur={true}
+        blurIntensity={2}
+        pauseOnHover={true}
+        showGridBackground={true}
+      />
     </div>
   );
 }

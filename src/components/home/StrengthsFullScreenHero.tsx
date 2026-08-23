@@ -20,25 +20,27 @@ function IllustrationPipeline() {
       </defs>
       <rect width="400" height="200" fill="#F3F7FF" />
       <rect width="400" height="200" fill="url(#grid-a)" opacity="0.5" />
-      <line x1="40" y1="100" x2="360" y2="100" stroke="#A9C8FF" strokeWidth="1.5" strokeDasharray="4 3" />
-      {[60, 140, 220, 300, 360].map((cx, i) => (
-        <g key={cx}>
-          <circle cx={cx} cy="100" r="14" fill="white" stroke={i === 4 ? '#1463FF' : '#A9C8FF'} strokeWidth={i === 4 ? 2 : 1} />
-          <circle cx={cx} cy="100" r={i === 4 ? 6 : 5} fill={i === 4 ? '#1463FF' : '#CFE0FF'} />
-          {i < 4 && (
-            <path d={`M${cx + 16} 100 L${cx + 28} 100`} stroke="#1463FF" strokeWidth="1.5" markerEnd="url(#arrow-a)" />
-          )}
-        </g>
-      ))}
-      {['Ingest', 'Parse', 'Reason', 'Validate', 'Deploy'].map((label, i) => {
-        const xs = [60, 140, 220, 300, 360];
-        return (
-          <text key={label} x={xs[i]} y="128" textAnchor="middle" fontSize="9" fill="#52627A" fontFamily="Inter, sans-serif" letterSpacing="0.04em">{label}</text>
-        );
-      })}
-      <circle r="4" fill="#1463FF" opacity="0.9">
-        <animateMotion dur="2.4s" repeatCount="indefinite" path="M60,100 L360,100" />
-      </circle>
+      <g transform="translate(200, 100) scale(1.21) translate(-200, -100)">
+        <line x1="30" y1="100" x2="370" y2="100" stroke="#A9C8FF" strokeWidth="1.5" strokeDasharray="4 3" />
+        {[60, 130, 200, 270, 340].map((cx, i) => (
+          <g key={cx}>
+            <circle cx={cx} cy="100" r="14" fill="white" stroke={i === 4 ? '#1463FF' : '#A9C8FF'} strokeWidth={i === 4 ? 2 : 1} />
+            <circle cx={cx} cy="100" r={i === 4 ? 6 : 5} fill={i === 4 ? '#1463FF' : '#CFE0FF'} />
+            {i < 4 && (
+              <path d={`M${cx + 16} 100 L${cx + 54} 100`} stroke="#1463FF" strokeWidth="1.5" markerEnd="url(#arrow-a)" />
+            )}
+          </g>
+        ))}
+        {['Ingest', 'Parse', 'Reason', 'Validate', 'Deploy'].map((label, i) => {
+          const xs = [60, 130, 200, 270, 340];
+          return (
+            <text key={label} x={xs[i]} y="128" textAnchor="middle" fontSize="9" fill="#52627A" fontFamily="Inter, sans-serif" letterSpacing="0.04em">{label}</text>
+          );
+        })}
+        <circle r="4" fill="#1463FF" opacity="0.9">
+          <animateMotion dur="2.4s" repeatCount="indefinite" path="M60,100 L340,100" />
+        </circle>
+      </g>
     </svg>
   );
 }
@@ -261,12 +263,12 @@ export function StrengthsFullScreenHero() {
 
               <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
                 <InteractiveHoverButton
-                  variant="secondary"
+                  variant="blue"
                   onClick={() => window.location.href = item.href}
                   className="text-xs sm:text-sm gap-2"
                 >
                   <span>{item.cta}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 text-white" />
                 </InteractiveHoverButton>
               </div>
             </div>

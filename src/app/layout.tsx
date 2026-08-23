@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={cn(inter.variable, poppins.variable, "font-sans", geist.variable)}>
+    <html lang="en" className={cn(inter.variable, poppins.variable, "font-sans", geist.variable, "snap-y snap-mandatory")}>
       <body className="font-sans antialiased">
         <CornerNav />
         <main>{children}</main>

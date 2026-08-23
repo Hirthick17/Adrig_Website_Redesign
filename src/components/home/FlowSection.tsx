@@ -31,20 +31,9 @@ export function FlowSection({
   className?: string;
   reduceMotion?: boolean;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-
-  const y = useTransform(scrollYProgress, [0, 0.5, 1], [70, 0, -55]);
-  const opacity = useTransform(scrollYProgress, [0, 0.12, 0.82, 1], [0.55, 1, 1, 0.55]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.985, 1, 0.99]);
-
   if (reduceMotion) {
     return (
-      <div ref={ref} className={`relative ${className}`}>
+      <div className={`relative ${className}`}>
         {children}
       </div>
     );
@@ -52,13 +41,11 @@ export function FlowSection({
 
   return (
     <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      style={{ y, opacity, scale }}
-      className={`relative will-change-transform ${className}`}
+      viewport={{ once: true, amount: 0.08, margin: "0px 0px -40px 0px" }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      className={`relative ${className}`}
     >
       {children}
     </motion.div>

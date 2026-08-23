@@ -41,7 +41,7 @@ export function ServicesSection() {
   const serviceCards = SERVICES.map((s, idx) => {
     const palette = CAPABILITY_PALETTES[idx % CAPABILITY_PALETTES.length];
     return {
-      title: `${s.number}. ${s.name}`,
+      title: s.name,
       description: s.overview,
       link: palette.image,
       color: palette.color,

@@ -18,19 +18,31 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
   const [height, setHeight] = useState(0);
 
   useEffect(() => {
-    if (ref.current) {
-      const rect = ref.current.getBoundingClientRect();
-      setHeight(rect.height);
-    }
-  }, [ref]);
+    if (!ref.current) return;
+    const updateHeight = () => {
+      if (ref.current) {
+        setHeight(ref.current.offsetHeight);
+      }
+    };
+    updateHeight();
+
+    const resizeObserver = new ResizeObserver(updateHeight);
+    resizeObserver.observe(ref.current);
+    window.addEventListener("resize", updateHeight);
+
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", updateHeight);
+    };
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 10%", "end 82%"],
+    offset: ["start 15%", "end 85%"],
   });
 
   const heightTransform = useTransform(scrollYProgress, [0, 1], [0, height]);
-  const opacityTransform = useTransform(scrollYProgress, [0, 0.12], [0, 1]);
+  const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
 
   return (
     <div className="w-full font-sans md:px-10" ref={containerRef}>
@@ -38,7 +50,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
         {data.map((item, index) => (
           <div
             key={index}
-            className="relative min-h-[78vh] py-8 md:min-h-[82vh] md:py-12"
+            className="relative min-h-[72vh] py-8 md:min-h-[76vh] md:py-10"
           >
             <div className="sticky top-24 z-20 flex justify-center">
               <div className="w-full max-w-6xl">
@@ -51,15 +63,9 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
                   </h3>
                 </div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 30, scale: 0.98 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.35 }}
-                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                  className="origin-center"
-                >
+                <div className="origin-center">
                   {item.content}
-                </motion.div>
+                </div>
               </div>
             </div>
           </div>

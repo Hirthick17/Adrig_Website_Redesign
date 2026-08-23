@@ -242,15 +242,7 @@ export default function StoryBridge({
    * Scroll backwards = animation reverses.
    */
 
-  const progress =
-    useSpring(
-      rawProgress,
-      {
-        stiffness: 135,
-        damping: 30,
-        mass: 0.18,
-      }
-    );
+  const progress = rawProgress;
 
   /* ==========================================================
      01 — ENTRANCE CONNECTOR
@@ -361,32 +353,22 @@ export default function StoryBridge({
   const sceneY =
     useTransform(
       progress,
-      [0.82, 1],
-      [0, -42]
+      [0.88, 1],
+      [0, -18]
     );
 
   const sceneScale =
     useTransform(
       progress,
-      [0.82, 1],
-      [1, 0.988]
+      [0.88, 1],
+      [1, 0.995]
     );
 
   const sceneOpacity =
     useTransform(
       progress,
-      [
-        0,
-        0.06,
-        0.87,
-        1,
-      ],
-      [
-        0.94,
-        1,
-        1,
-        0.38,
-      ]
+      [0, 0.05, 0.92, 1],
+      [1, 1, 1, 0.88]
     );
 
   /* ==========================================================
@@ -412,7 +394,7 @@ export default function StoryBridge({
       aria-label={`${definition.line1} ${definition.line2}`}
       className={`
         relative
-        h-[138svh]
+        h-[110svh]
         bg-[#F7F9FC]
         ${className}
       `}
@@ -731,30 +713,13 @@ function RevealWord({
       [18, 0]
     );
 
-  const blur =
-    useTransform(
-      progress,
-      [start, end],
-      [5, 0]
-    );
-
-  const filter =
-    useTransform(
-      blur,
-      (value) =>
-        `blur(${value}px)`
-    );
-
   return (
     <motion.span
       aria-hidden="true"
       style={{
         opacity,
         y,
-        filter,
-
-        willChange:
-          "transform, opacity, filter",
+        willChange: "transform, opacity",
       }}
       className="
         inline-block

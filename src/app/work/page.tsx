@@ -11,23 +11,27 @@ export const metadata: Metadata = {
    PROJECT VISUALS
 ============================================================================= */
 
-const PROJECT_IMAGES = [
-  "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=82",
-  "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=82",
-  "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=82",
-  "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1800&q=82",
-  "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1800&q=82",
-  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1800&q=82",
-];
+const WORK_IMAGE_MAP: Record<string, string> = {
+  "southern-railways": "/images/work/RBMS.png",
+  "rbms": "/images/work/RBMS.png",
+  "rail-rules": "/images/work/ai-rule-classifier.png",
+  "ai-rule-clarifier": "/images/work/ai-rule-classifier.png",
+  "trackon": "/images/work/track-on.png",
+  "track-on": "/images/work/track-on.png",
+  "miporis": "/images/work/miporis.png",
+  "dagala-analytics": "/images/work/dagala-analysis.png",
+  "dagala": "/images/work/dagala.png",
+  "barron-tech-serve": "/images/work/Barron-tech.png",
+  "barron": "/images/work/Barron-tech.png",
+  "billsapp": "/images/work/Billsapp.png",
+};
 
 const getProjectImage = (index: number, slug?: string) => {
-  if (slug === "rail-rules" || slug === "ai-rule-clarifier") {
-    return "/images/work/ai-rule-classifier.png";
+  if (slug && WORK_IMAGE_MAP[slug]) {
+    return WORK_IMAGE_MAP[slug];
   }
-  if (slug === "trackon" || slug === "track-on") {
-    return "/images/work/track-on.png";
-  }
-  return PROJECT_IMAGES[index % PROJECT_IMAGES.length];
+  const allImages = Object.values(WORK_IMAGE_MAP);
+  return allImages[index % allImages.length];
 };
 
 /* =============================================================================

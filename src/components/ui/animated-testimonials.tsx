@@ -107,23 +107,9 @@ export const AnimatedTestimonials = ({
             <p className="mt-1 text-[13px] font-medium text-adrig-muted">
               {testimonials[active].designation}
             </p>
-            <motion.p className="mt-6 text-[15.5px] leading-[1.72] text-adrig-muted">
-              {testimonials[active].quote.split(" ").map((word, index) => (
-                <motion.span
-                  key={index}
-                  initial={{ filter: "blur(6px)", opacity: 0, y: 5 }}
-                  animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.2,
-                    ease: "easeInOut",
-                    delay: 0.02 * index,
-                  }}
-                  className="inline-block"
-                >
-                  {word}&nbsp;
-                </motion.span>
-              ))}
-            </motion.p>
+            <p className="mt-6 text-[15.5px] leading-[1.72] text-adrig-muted">
+              {testimonials[active].quote}
+            </p>
           </motion.div>
 
           {/* Nav buttons + dots */}

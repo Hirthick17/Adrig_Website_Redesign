@@ -11,6 +11,11 @@ import { WORK_ITEMS } from "@/lib/site-data";
 
 const CASE_STUDY_ASSETS = [
   {
+    keywords: ["southern-railways", "rbms", "rail", "railway", "train", "metro", "transport"],
+    image: "/images/work/RBMS.png",
+    label: "RBMS Railway Intelligence",
+  },
+  {
     keywords: ["rail-rules", "clarifier", "classifier", "rule", "rail rules"],
     image: "/images/work/ai-rule-classifier.png",
     label: "AI Rule Clarifier",
@@ -21,31 +26,29 @@ const CASE_STUDY_ASSETS = [
     label: "TrackOn Operations",
   },
   {
-    keywords: ["southern-railways", "rbms", "rail", "railway", "train", "metro", "transport"],
-    image: "/case-studies/ChatGPT Image Aug 17, 2026, 10_36_32 AM (1).png",
-    label: "Railway Intelligence",
+    keywords: ["dagala-analytics", "dagala analysis", "analytics", "forecasting", "predictive"],
+    image: "/images/work/dagala-analysis.png",
+    label: "Dagala Analytics",
   },
   {
-    keywords: ["health", "hospital", "medical", "clinic", "patient"],
-    image: "/case-studies/ChatGPT Image Aug 17, 2026, 10_36_34 AM (2).png",
-    label: "Healthcare Intelligence",
+    keywords: ["dagala", "platform", "operations"],
+    image: "/images/work/dagala.png",
+    label: "Dagala Platform",
   },
   {
-    keywords: ["finance", "bank", "banking", "fintech", "financial"],
-    image: "/case-studies/ChatGPT Image Aug 17, 2026, 10_36_34 AM (3).png",
-    label: "Financial Intelligence",
+    keywords: ["miporis", "decision", "telemetry"],
+    image: "/images/work/miporis.png",
+    label: "Miporis Analytics",
   },
   {
-    keywords: [
-      "logistics",
-      "warehouse",
-      "supply",
-      "delivery",
-      "shipping",
-      "operations",
-    ],
-    image: "/case-studies/ChatGPT Image Aug 17, 2026, 10_36_34 AM (4).png",
-    label: "Logistics Intelligence",
+    keywords: ["barron-tech-serve", "barron", "fintech", "mobile"],
+    image: "/images/work/Barron-tech.png",
+    label: "Barron Tech Serve",
+  },
+  {
+    keywords: ["billsapp", "billing", "invoice", "finance", "saas"],
+    image: "/images/work/Billsapp.png",
+    label: "Billsapp Enterprise",
   },
 ];
 
@@ -110,12 +113,9 @@ function CaseStudyContent({
       <div className="flex items-end justify-between gap-5">
         {summary && (
           <div className="max-w-[460px]">
-            <TextGenerateEffect
-              words={summary}
-              duration={0.4}
-              staggerDelay={0.04}
-              className="font-inter text-[14px] font-normal leading-[1.55] text-slate-600 sm:text-[15px]"
-            />
+            <p className="font-inter text-[14px] font-normal leading-[1.55] text-slate-600 sm:text-[15px]">
+              {summary}
+            </p>
           </div>
         )}
 

@@ -19,15 +19,13 @@ export function HomeFlowEnvironment({
 }) {
   return (
     <div className="relative w-full">
-      {/* 
-        Sticky background layer — stays pinned at top while content scrolls over it.
-        One viewport tall so it doesn't extend unnecessarily.
-      */}
+      {/* Fixed background layer — zero layout footprint, hardware accelerated */}
       <div
+        aria-hidden="true"
         className="
-          sticky
-          top-0
-          z-0
+          fixed
+          inset-0
+          -z-10
           h-screen
           w-full
           overflow-hidden
@@ -37,20 +35,8 @@ export function HomeFlowEnvironment({
         <HomeFlowBackground />
       </div>
 
-      {/* 
-        Main content container — normal document flow.
-        Uses negative margin to overlap the sticky background.
-        Content remains interactive and scrollable.
-      */}
-      <main
-        className="
-          relative
-          z-10
-          -mt-[100vh]
-          w-full
-          bg-transparent
-        "
-      >
+      {/* Main content container — pure natural document flow */}
+      <main className="relative z-10 w-full bg-transparent">
         {children}
       </main>
     </div>

@@ -968,7 +968,6 @@ function BuildSystem({ reduceMotion }: { reduceMotion: boolean }) {
 
                   return (
                     <motion.div
-                      layout
                       key={task}
                       initial={reduceMotion ? false : { opacity: 0, y: 8 }}
                       whileInView={{ opacity: 1, y: 0 }}

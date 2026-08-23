@@ -57,29 +57,27 @@ const IMPLEMENTATION_STEPS = [
   once you have real screenshots/mockups.
 */
 
-const PROJECT_VISUALS = [
-  "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=85",
-  "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1800&q=85",
-  "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=85",
-  "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85",
-  "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1800&q=85",
-  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1800&q=85",
-];
-
-const NEXT_PROJECT_VISUALS = [
-  "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=82",
-  "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=82",
-  "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1200&q=82",
-];
+const WORK_IMAGE_MAP: Record<string, string> = {
+  "southern-railways": "/images/work/RBMS.png",
+  "rbms": "/images/work/RBMS.png",
+  "rail-rules": "/images/work/ai-rule-classifier.png",
+  "ai-rule-clarifier": "/images/work/ai-rule-classifier.png",
+  "trackon": "/images/work/track-on.png",
+  "track-on": "/images/work/track-on.png",
+  "miporis": "/images/work/miporis.png",
+  "dagala-analytics": "/images/work/dagala-analysis.png",
+  "dagala": "/images/work/dagala.png",
+  "barron-tech-serve": "/images/work/Barron-tech.png",
+  "barron": "/images/work/Barron-tech.png",
+  "billsapp": "/images/work/Billsapp.png",
+};
 
 function getVisual(index: number, slug?: string) {
-  if (slug === "rail-rules" || slug === "ai-rule-clarifier") {
-    return "/images/work/ai-rule-classifier.png";
+  if (slug && WORK_IMAGE_MAP[slug]) {
+    return WORK_IMAGE_MAP[slug];
   }
-  if (slug === "trackon" || slug === "track-on") {
-    return "/images/work/track-on.png";
-  }
-  return PROJECT_VISUALS[index % PROJECT_VISUALS.length];
+  const allImages = Object.values(WORK_IMAGE_MAP);
+  return allImages[index % allImages.length];
 }
 
 /* =============================================================================
@@ -975,13 +973,10 @@ export default function CaseStudyTemplate({
 
               <div className="relative min-h-[260px] overflow-hidden bg-[#EAF0FA] lg:min-h-[380px]">
                 <img
-                  src={
-                    NEXT_PROJECT_VISUALS[
-                      (safeCurrentIndex +
-                        1) %
-                        NEXT_PROJECT_VISUALS.length
-                    ]
-                  }
+                  src={getVisual(
+                    safeCurrentIndex + 1,
+                    next.slug
+                  )}
                   alt={`${next.name} preview`}
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />

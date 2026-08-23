@@ -20,8 +20,7 @@ const PRODUCT_DETAILS: Record<
       "Live tracking dashboards with incident alerts",
     ],
     tech: ["React", "Node.js", "PostgreSQL", "AWS"],
-    image:
-      "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=800&auto=format&fit=crop&q=80",
+    image: "/images/work/RBMS.png",
   },
   billsapp: {
     features: [
@@ -31,8 +30,7 @@ const PRODUCT_DETAILS: Record<
       "Compliance-ready audit trails and exportable records",
     ],
     tech: ["React", "Node.js", "PostgreSQL"],
-    image:
-      "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&auto=format&fit=crop&q=80",
+    image: "/images/work/Billsapp.png",
   },
   aladdyn: {
     features: [
@@ -42,8 +40,7 @@ const PRODUCT_DETAILS: Record<
       "Usage analytics and execution history at every stage",
     ],
     tech: ["Python", "LangChain", "React", "AWS"],
-    image:
-      "https://images.unsplash.com/photo-1677442136019-21780efad99a?w=800&auto=format&fit=crop&q=80",
+    image: "/images/work/dagala.png",
   },
   "track-on": {
     features: [
@@ -63,8 +60,7 @@ const PRODUCT_DETAILS: Record<
       "Embeddable dashboards for internal and client-facing use",
     ],
     tech: ["Python", "TensorFlow", "React", "AWS"],
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80",
+    image: "/images/work/dagala-analysis.png",
   },
   "ai-rule-clarifier": {
     features: [
@@ -156,17 +152,12 @@ function ProductContent({ slug }: { slug: string }) {
 
 /* ---- Card images matched per product ---- */
 const PRODUCT_IMAGES: Record<string, string> = {
-  rbms: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=800&auto=format&fit=crop&q=80",
-  billsapp:
-    "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&auto=format&fit=crop&q=80",
-  aladdyn:
-    "https://images.unsplash.com/photo-1677442136019-21780efad99a?w=800&auto=format&fit=crop&q=80",
-  "track-on":
-    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80",
-  "dagala-analytics":
-    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=80",
-  "ai-rule-clarifier":
-    "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&auto=format&fit=crop&q=80",
+  rbms: "/images/work/RBMS.png",
+  billsapp: "/images/work/Billsapp.png",
+  aladdyn: "/images/work/dagala.png",
+  "track-on": "/images/work/track-on.png",
+  "dagala-analytics": "/images/work/dagala-analysis.png",
+  "ai-rule-clarifier": "/images/work/ai-rule-classifier.png",
 };
 
 /* ================================================================ Export */

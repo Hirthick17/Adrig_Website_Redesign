@@ -326,13 +326,8 @@ export const Card = ({
       [1, targetScale]
     );
 
-  /*
-   * Controlled stack peek.
-   *
-   * The stack does not keep moving down forever.
-   */
-  const stackOffset =
-    Math.min(i, 5) * 25;
+  const stackOffset = Math.min(i, 5) * 25;
+  const cleanTitle = title.replace(/^\d+[\.\s-]+\s*/, "").trim();
 
   return (
     <div
@@ -368,43 +363,31 @@ export const Card = ({
           origin-top
           flex-col
           overflow-hidden
-          rounded-[30px]
+          
           border
-          border-white/[0.13]
-          bg-[#06162F]
-          shadow-[0_30px_80px_rgba(4,18,42,0.34)]
+          border-[#DCE5F2]
+          bg-white
+          shadow-[0_30px_90px_rgba(14,92,238,0.08)]
         "
       >
         {/* ==================================================
-            DELIBERATE STACK PEEK
+            DELIBERATE STACK PEEK — MENTION SERVICE TITLE
         ================================================== */}
 
         <div
           className="
             flex
-            h-[32px]
+            h-[36px]
             shrink-0
             items-center
             justify-between
             border-b
-            border-white/[0.07]
+            border-slate-100
             px-6
             sm:px-8
           "
         >
-          <span className="font-mono text-[8px] tracking-[0.16em] text-white/25">
-            ADRIG
-          </span>
 
-          <span className="font-mono text-[8px] tracking-[0.16em] text-white/30">
-            {String(
-              i + 1
-            ).padStart(2, "0")}
-            {" / "}
-            {String(
-              totalCards
-            ).padStart(2, "0")}
-          </span>
         </div>
 
         {/* ==================================================
@@ -426,7 +409,7 @@ export const Card = ({
           "
         >
           {/* =================================================
-              LEFT — SERVICE + ONE HEADLINE
+              LEFT — SERVICE BADGE + HERO PROBLEM QUESTION
           ================================================= */}
 
           <div
@@ -439,41 +422,27 @@ export const Card = ({
               lg:col-span-7
             "
           >
-            {/* SERVICE */}
+            {/* SERVICE TITLE */}
 
             <div
               className="
                 flex
                 items-center
-                gap-4
+                justify-between
                 border-b
-                border-white/[0.08]
-                pb-5
+                border-slate-100
+                pb-4
               "
             >
-              <span className="font-mono text-[9px] font-medium tracking-[0.16em] text-[#75A5FF]">
-                {String(
-                  i + 1
-                ).padStart(2, "0")}
-              </span>
-
-              <span className="h-px w-7 bg-[#1463FF]" />
-
-              <span
-                className="
-                  text-sm
-                  font-semibold
-                  tracking-[-0.02em]
-                  text-white/80
-                  sm:text-[15px]
-                "
-              >
-                {title}
-              </span>
+              <div className="inline-flex items-center">
+                <span className="text-[22px] font-medium semibold text-[#0E5CEE] tracking-tight">
+                  {cleanTitle}
+                </span>
+              </div>
             </div>
 
             {/* =================================================
-                GIANT MEME HEADLINE
+                GIANT PROBLEM QUESTION HEADLINE (HERO ELEMENT)
             ================================================= */}
 
             <div
@@ -513,7 +482,7 @@ export const Card = ({
                   font-normal
                   leading-[0.9]
                   tracking-[-0.07em]
-                  text-white
+                  text-[#0E5CEE]
                 "
               >
                 {story.hook}
@@ -529,7 +498,7 @@ export const Card = ({
                 flex
                 items-center
                 border-t
-                border-white/[0.08]
+                border-slate-100
                 pt-5
               "
             >
@@ -542,32 +511,32 @@ export const Card = ({
                   items-center
                   gap-3
                   rounded-full
-                  bg-white
-                  px-6
+                  bg-[#0E5CEE]
+                  px-7
                   text-sm
                   font-semibold
-                  text-[#06162F]
+                  text-white
+                  shadow-[0_4px_14px_rgba(14,92,238,0.25)]
                   transition-all
                   duration-300
                   ease-in-out
-                  hover:bg-[#1463FF]
-                  hover:text-white
+                  hover:bg-[#071A33]
+                  hover:shadow-[0_6px_20px_rgba(7,26,51,0.25)]
                 "
               >
                 <span>
-                  Explore service
+                  Explore {cleanTitle}
                 </span>
 
                 <ArrowRight
                   className="
                     h-4
                     w-4
-                    text-[#1463FF]
+                    text-white
                     transition-all
                     duration-300
                     ease-in-out
                     group-hover:translate-x-1
-                    group-hover:text-white
                   "
                 />
               </Link>
@@ -594,8 +563,8 @@ export const Card = ({
                 overflow-hidden
                 rounded-[22px]
                 border
-                border-white/[0.12]
-                bg-[#0A2548]
+                border-slate-200/80
+                bg-slate-50
                 sm:h-[340px]
                 lg:h-full
               "
@@ -643,7 +612,7 @@ export const Card = ({
                   absolute
                   inset-0
                   bg-gradient-to-t
-                  from-[#06162F]/25
+                  from-slate-900/10
                   via-transparent
                   to-transparent
                 "
@@ -659,7 +628,7 @@ export const Card = ({
                   inset-[9px]
                   rounded-[15px]
                   border
-                  border-white/[0.09]
+                  border-slate-300/30
                 "
               />
             </div>

@@ -204,9 +204,9 @@ export const llmService: ServiceConfig = {
     "/images/generative-ai/img3.png",
   ],
   problemImages: [
-    "/images/generative-ai/img1.png",
-    "/images/generative-ai/img2.png",
-    "/images/generative-ai/img3.png",
+    "/images/generative-ai-problems/Generative_AI_01_Hallucination_Risk.png",
+    "/images/generative-ai-problems/Generative_AI_02_Sensitive_Data_Exposure.png",
+    "/images/generative-ai-problems/Generative_AI_03_Lack_of_Domain_Context.png",
   ],
   hero: {
     eyebrow: "Generative AI & LLM Systems",
@@ -223,18 +223,21 @@ export const llmService: ServiceConfig = {
     steps: [
       {
         title: "Hallucination risks",
-        description: "Public LLMs produce plausible but factually flawed assertions on mission-critical workflows.",
+        description:
+          "Public LLMs confidently produce plausible but factually flawed assertions that cannot be trusted in mission-critical workflows.",
         visualState: "hallucination",
       },
       {
         title: "Sensitive data exposure",
-        description: "Unregulated API calls risk leaking proprietary algorithms, customer records, and trade secrets.",
+        description:
+          "Unregulated API calls risk leaking proprietary algorithms, customer records, and trade secrets to third-party model trainers.",
         visualState: "leakage",
       },
       {
-        title: "Sovereign enterprise intelligence",
-        description: "Fine-tuned models running in private VPCs with deterministic verification layers.",
-        visualState: "governed",
+        title: "Lack of domain context",
+        description:
+          "Off-the-shelf models fail to understand proprietary corporate ontology, internal acronyms, and highly specific industry regulations.",
+        visualState: "domain_gap",
       },
     ],
   },
@@ -306,9 +309,9 @@ export const aiAutomationService: ServiceConfig = {
     "/images/ai automation/img3.png",
   ],
   problemImages: [
-    "/images/ai automation/img1.png",
-    "/images/ai automation/img2.png",
-    "/images/ai automation/img3.png",
+    "/images/ai-automation-problems/AI_Automation_01_Unstructured_Document_Avalanche.png",
+    "/images/ai-automation-problems/AI_Automation_02_Linear_Headcount_Dependency.png",
+    "/images/ai-automation-problems/AI_Automation_03_Brittle_Exception_Handling.png",
   ],
   hero: {
     eyebrow: "AI Automation",
@@ -325,18 +328,21 @@ export const aiAutomationService: ServiceConfig = {
     steps: [
       {
         title: "Unstructured document avalanche",
-        description: "PDFs, scanned images, and emails require manual transcription into databases.",
+        description:
+          "PDFs, scanned images, and emails require slow, error-prone manual transcription into core operational databases.",
         visualState: "manual_backlog",
       },
       {
         title: "Linear headcount dependency",
-        description: "Scaling the business requires hiring more clerical staff to review documents.",
+        description:
+          "Scaling the business requires hiring more clerical staff just to review, route, and process routine documents.",
         visualState: "bottleneck",
       },
       {
-        title: "Autonomous agent execution",
-        description: "Agent swarms parse, validate, and execute workflows with human-in-the-loop oversight.",
-        visualState: "agent_orchestration",
+        title: "Brittle exception handling",
+        description:
+          "Legacy rule-based automation breaks the moment an invoice or form changes slightly, requiring constant developer maintenance.",
+        visualState: "brittle_exceptions",
       },
     ],
   },
@@ -510,9 +516,9 @@ export const dataAnalysisService: ServiceConfig = {
     "/images/data-analysis-predictive/img3.png",
   ],
   problemImages: [
-    "/images/data-analysis-predictive/img1.png",
-    "/images/data-analysis-predictive/img2.png",
-    "/images/data-analysis-predictive/img3.png",
+    "/images/data-analysis-predictive-problems/Predictive_Analytics_01_Stale_Batch_Reporting.png",
+    "/images/data-analysis-predictive-problems/Predictive_Analytics_02_Unnoticed_Anomalies.png",
+    "/images/data-analysis-predictive-problems/Predictive_Analytics_03_Dashboard_Noise.png",
   ],
   hero: {
     eyebrow: "Data Intelligence & Analytics",
@@ -529,18 +535,21 @@ export const dataAnalysisService: ServiceConfig = {
     steps: [
       {
         title: "Stale batch reporting",
-        description: "Nightly batch scripts finish hours late, providing retrospective rather than proactive signals.",
+        description:
+          "Nightly batch scripts finish hours late, providing retrospective post-mortems rather than proactive, actionable signals.",
         visualState: "stale_batch",
       },
       {
-        title: "Unnoticed machine anomalies",
-        description: "Equipment failure patterns go undetected until unexpected catastrophic downtime occurs.",
+        title: "Unnoticed anomalies",
+        description:
+          "Equipment failure patterns, supply chain delays, or financial deviations go undetected until unexpected catastrophic downtime actually occurs.",
         visualState: "unnoticed_failure",
       },
       {
-        title: "Continuous streaming intelligence",
-        description: "Real-time columnar pipelines calculate live risk scores and anomaly alerts in milliseconds.",
-        visualState: "realtime_insight",
+        title: "Drowning in dashboard noise",
+        description:
+          "Executives are overwhelmed by fragmented metrics that show what happened, but offer zero predictive context on why it happened or what to do next.",
+        visualState: "dashboard_noise",
       },
     ],
   },
@@ -714,9 +723,9 @@ export const consultationService: ServiceConfig = {
     "/images/aiml/img3.png",
   ],
   problemImages: [
-    "/images/aiml/img1.png",
-    "/images/aiml/img2.png",
-    "/images/aiml/img3.png",
+    "/images/ai-ml-problems/AI_ML_01_Hype_Driven_Prototyping.png",
+    "/images/ai-ml-problems/AI_ML_02_Costly_Production_Dead_Ends.png",
+    "/images/ai-ml-problems/AI_ML_03_Misaligned_ROI_Expectations.png",
   ],
   hero: {
     eyebrow: "AI Consultation & Strategy",
@@ -733,18 +742,21 @@ export const consultationService: ServiceConfig = {
     steps: [
       {
         title: "Hype-driven prototyping",
-        description: "Projects start building without validating data quality, latency thresholds, or regulatory constraints.",
+        description:
+          "Projects start building without validating data quality, latency thresholds, or regulatory constraints, resulting in unusable lab toys.",
         visualState: "unfocused_poc",
       },
       {
         title: "Costly production dead-ends",
-        description: "Prototypes fail when exposed to real concurrency, security requirements, and legacy ERPs.",
+        description:
+          "Models built in isolation fail immediately when exposed to real-world concurrency, strict security requirements, and legacy ERP integrations.",
         visualState: "failed_handover",
       },
       {
-        title: "De-risked engineering blueprint",
-        description: "Clear architectural blueprints, risk registers, and phased milestones designed by senior engineers.",
-        visualState: "executable_blueprint",
+        title: "Misaligned ROI expectations",
+        description:
+          "AI projects are launched as technical experiments without clear, measurable business metrics or operational integration plans.",
+        visualState: "misaligned_roi",
       },
     ],
   },
@@ -811,14 +823,14 @@ export const blockchainService: ServiceConfig = {
   slug: "blockchain",
   aliases: ["blockchain-development", "web3", "smart-contracts"],
   heroImages: [
-    "/images/blockchain-01.png",
-    "/images/blockchain-02.png",
-    "/images/blockchain-03.png",
+    "/images/blockchain-problems/Blockchain_01_Opaque_Audit_Trails.png",
+    "/images/blockchain-problems/Blockchain_02_Intermediary_Friction.png",
+    "/images/blockchain-problems/Blockchain_03_Disputed_Source_of_Truth.png",
   ],
   problemImages: [
-    "/images/blockchain-01.png",
-    "/images/blockchain-02.png",
-    "/images/blockchain-03.png",
+    "/images/blockchain-problems/Blockchain_01_Opaque_Audit_Trails.png",
+    "/images/blockchain-problems/Blockchain_02_Intermediary_Friction.png",
+    "/images/blockchain-problems/Blockchain_03_Disputed_Source_of_Truth.png",
   ],
   hero: {
     eyebrow: "Blockchain & Smart Contracts",
@@ -834,19 +846,22 @@ export const blockchainService: ServiceConfig = {
       "When external vendors, logistics carriers, and finance teams maintain disparate databases, settling disputes takes weeks of costly manual audits.",
     steps: [
       {
-        title: "Disputed reconciliation ledgers",
-        description: "Counterparties maintain conflicting records, causing prolonged settlement freezes.",
-        visualState: "dispute",
+        title: "Opaque audit trails",
+        description:
+          "A lack of immutable, cryptographic proof makes compliance auditing, provenance tracking, and dispute resolution slow and wildly expensive.",
+        visualState: "opaque_audit",
       },
       {
-        title: "Vulnerable intermediary risk",
-        description: "Centralized third-party intermediaries add fees, latency, and single points of failure.",
-        visualState: "intermediary",
+        title: "Intermediary friction",
+        description:
+          "Relying on centralized third parties and manual consensus processes causes severe delays and fees in cross-border settlements or multi-vendor operations.",
+        visualState: "intermediary_friction",
       },
       {
-        title: "Cryptographic consensus automation",
-        description: "Smart contracts execute settlements autonomously upon verified state transitions.",
-        visualState: "consensus",
+        title: "Disputed source of truth",
+        description:
+          "Without a shared distributed ledger, competing companies in a supply chain constantly argue over whose isolated, siloed database has the correct data.",
+        visualState: "disputed_truth",
       },
     ],
   },
@@ -888,13 +903,13 @@ export const blockchainService: ServiceConfig = {
       title: "Multi-Carrier Supply Chain Provenance",
       description: "Track pharmaceutical cold-chain sensor data on an immutable distributed ledger.",
       impact: "Zero counterfeit or compromised batch disputes",
-      image: "/images/blockchain-01.png",
+      image: "/images/blockchain-problems/Blockchain_01_Opaque_Audit_Trails.png",
     },
     {
       title: "Automated Royalty & Escrow Settlement",
       description: "Release vendor escrow payments automatically when milestone delivery webhooks fire.",
       impact: "Reduced dispute resolution cycle from 28 days to instantaneous",
-      image: "/images/blockchain-02.png",
+      image: "/images/blockchain-problems/Blockchain_02_Intermediary_Friction.png",
     },
   ],
   proof: {

@@ -17,58 +17,76 @@ import {
 export default function Home() {
   return (
     <>
-      <Hero />
+      <div className="snap-start">
+        <Hero />
+      </div>
 
       <HomeFlowEnvironment>
-        <FlowSection>
+        <FlowSection className="snap-start">
           <WhyAdrigSection />
         </FlowSection>
 
-        <StoryBridge story="why-to-services" />
+        <div className="snap-start">
+          <StoryBridge story="why-to-services" />
+        </div>
 
-        <FlowSection>
+        <FlowSection className="snap-start">
           <ServicesSection />
         </FlowSection>
 
-        <StoryBridge story="services-to-products" />
+        <div className="snap-start">
+          <StoryBridge story="services-to-products" />
+        </div>
 
-        <FlowSection>
+        <FlowSection className="snap-start">
           <ProductsSection />
         </FlowSection>
 
-        <StoryBridge story="products-to-process" />
+        <div className="snap-start">
+          <StoryBridge story="products-to-process" />
+        </div>
 
-        <FlowSection>
+        <FlowSection className="snap-start">
           <HowWeWorkSection />
         </FlowSection>
 
-        <StoryBridge story="process-to-cases" />
+        <div className="snap-start">
+          <StoryBridge story="process-to-cases" />
+        </div>
 
-        <FlowSection>
+        <FlowSection className="snap-start">
           <CaseStudiesSection />
         </FlowSection>
 
-        <StoryBridge story="cases-to-testimonials" />
+        <div className="snap-start">
+          <StoryBridge story="cases-to-testimonials" />
+        </div>
 
-        <FlowSection>
+        <FlowSection className="snap-start">
           <TestimonialsSection />
         </FlowSection>
 
-        <StoryBridge story="testimonials-to-industries" />
+        <div className="snap-start">
+          <StoryBridge story="testimonials-to-industries" />
+        </div>
 
-        <FlowSection>
+        <FlowSection className="snap-start">
           <IndustriesSection />
         </FlowSection>
 
-        <StoryBridge story="industries-to-technologies" />
+        <div className="snap-start">
+          <StoryBridge story="industries-to-technologies" />
+        </div>
 
-        <FlowSection>
+        <FlowSection className="snap-start">
           <TechnologiesSection />
         </FlowSection>
 
-        <StoryBridge story="technologies-to-cta" />
+        <div className="snap-start">
+          <StoryBridge story="technologies-to-cta" />
+        </div>
 
-        <FlowSection>
+        <FlowSection className="snap-start">
           <CTASection
             title="Let's build something together."
             description="Have a project in mind? Let's turn it into reality."
