@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import SectionHeading from "@/components/ui/SectionHeading";
-import Card from "@/components/ui/Card";
 import StackingCards from "@/components/ui/stacking-card";
 import StrengthsFullScreenHero from "@/components/home/StrengthsFullScreenHero";
 import ProductsCarousel from "@/components/home/ProductsCarousel";
@@ -12,11 +10,7 @@ import { BackgroundLines } from "@/components/ui/background-lines";
 import { AnimatedTestimonials } from "@/components/ui/animated-testimonials";
 import { ArrowRight } from "lucide-react";
 import { InteractiveHoverButton } from "@/registry/magicui/interactive-hover-button";
-import {
-  SERVICES,
-  INDUSTRIES,
-  TECHNOLOGIES,
-} from "@/lib/site-data";
+import { SERVICES } from "@/lib/site-data";
 
 /* ============================================================= WHY ADRIG */
 

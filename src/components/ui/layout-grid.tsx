@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 interface LayoutGridCard {
@@ -15,8 +16,6 @@ interface LayoutGridProps {
 }
 
 export const LayoutGrid: React.FC<LayoutGridProps> = ({ cards }) => {
-  const [hoveredId, setHoveredId] = useState<string | number | null>(null);
-
   return (
     <div
       className="
@@ -50,8 +49,6 @@ export const LayoutGrid: React.FC<LayoutGridProps> = ({ cards }) => {
               ${isWide ? "min-h-[500px] sm:min-h-[420px] lg:min-h-[480px]" : "min-h-[500px] sm:min-h-[420px] lg:min-h-[480px]"}
               ${card.className}
             `}
-            onMouseEnter={() => setHoveredId(card.id)}
-            onMouseLeave={() => setHoveredId(null)}
             whileHover={{ y: -4 }}
           >
             {/* Visual Container with Clean White Background */}
@@ -73,25 +70,22 @@ export const LayoutGrid: React.FC<LayoutGridProps> = ({ cards }) => {
               />
 
               {/* Clean illustration without shadow mask */}
-              <img
-                src={encodeURI(card.thumbnail)}
-                alt=""
-                className="
-                  absolute
-                  left-1/2
-                  top-[50%]
-                  h-[80%]
-                  w-[90%]
-                  -translate-x-1/2
-                  -translate-y-1/2
-                  object-contain
-                  object-center
-                  transition-transform
-                  duration-[800ms]
-                  ease-[cubic-bezier(.2,.8,.2,1)]
-                  group-hover:scale-[1.05]
-                "
-              />
+              <div className="absolute left-1/2 top-[50%] h-[80%] w-[90%] -translate-x-1/2 -translate-y-1/2">
+                <Image
+                  src={encodeURI(card.thumbnail)}
+                  alt=""
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="
+                    object-contain
+                    object-center
+                    transition-transform
+                    duration-[800ms]
+                    ease-[cubic-bezier(.2,.8,.2,1)]
+                    group-hover:scale-[1.05]
+                  "
+                />
+              </div>
             </div>
 
             {/* Text Content Overlay */}

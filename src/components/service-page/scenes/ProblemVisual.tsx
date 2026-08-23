@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { AlertCircle, CheckCircle2, ShieldAlert, Cpu, Network, Database, Layers } from "lucide-react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 
 export function ProblemVisual({
   serviceKey,

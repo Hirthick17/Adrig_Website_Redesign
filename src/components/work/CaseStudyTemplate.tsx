@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { WorkItem } from "@/lib/site-data";
 import { WORK_ITEMS } from "@/lib/site-data";
 
@@ -271,8 +272,7 @@ export default function CaseStudyTemplate({
                 ],
               ].map(
                 (
-                  [label, value],
-                  index
+                  [label, value]
                 ) => (
                   <div
                     key={label}
@@ -296,13 +296,15 @@ export default function CaseStudyTemplate({
 
             <div className="case-visual mt-12 overflow-hidden rounded-t-[30px] border border-b-0 border-white bg-[#E9F0FA] p-2 shadow-[0_35px_100px_rgba(14,53,110,.14)]">
               <div className="relative aspect-[16/9] overflow-hidden rounded-t-[24px] bg-slate-950">
-                <img
+                <Image
                   src={getVisual(
                     safeCurrentIndex,
                     item.slug
                   )}
                   alt={`${item.name} product interface`}
-                  className="h-full w-full object-cover"
+                  fill
+                  sizes="(max-width: 1200px) 100vw, 1200px"
+                  className="object-cover"
                 />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-[#03142F]/65 via-transparent to-transparent" />
@@ -538,13 +540,15 @@ export default function CaseStudyTemplate({
 
             <div className="case-visual mt-14 overflow-hidden rounded-[28px] bg-[#07162D]">
               <div className="relative aspect-[16/7] min-h-[380px]">
-                <img
+                <Image
                   src={getVisual(
                     safeCurrentIndex +
                       2
                   )}
                   alt={`${item.name} solution visual placeholder`}
-                  className="h-full w-full object-cover opacity-90"
+                  fill
+                  sizes="(max-width: 1200px) 100vw, 1200px"
+                  className="object-cover opacity-90"
                 />
 
                 <div className="absolute inset-0 bg-gradient-to-r from-[#04142D]/85 via-[#04142D]/15 to-transparent" />
@@ -599,7 +603,7 @@ export default function CaseStudyTemplate({
                     }}
                   >
                     <div className="relative aspect-[1.18/1] overflow-hidden bg-[#E9F0FA]">
-                      <img
+                      <Image
                         src={
                           featureImages[
                             index %
@@ -607,7 +611,9 @@ export default function CaseStudyTemplate({
                           ]
                         }
                         alt={`${feature} UI placeholder`}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-[1.035]"
                       />
 
                       <div className="absolute inset-0 bg-gradient-to-t from-[#06162F]/32 via-transparent to-transparent" />
@@ -668,30 +674,42 @@ export default function CaseStudyTemplate({
               {/* LARGE */}
 
               <div className="gallery-reveal overflow-hidden rounded-[28px] bg-[#EAF0FA] p-2">
-                <img
-                  src={getVisual(0)}
-                  alt={`${item.name} dashboard placeholder`}
-                  className="aspect-[16/8] w-full rounded-[22px] object-cover"
-                />
+                <div className="relative aspect-[16/8] w-full overflow-hidden rounded-[22px]">
+                  <Image
+                    src={getVisual(0)}
+                    alt={`${item.name} dashboard placeholder`}
+                    fill
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    className="object-cover"
+                  />
+                </div>
               </div>
 
               {/* SPLIT */}
 
               <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
                 <div className="gallery-reveal overflow-hidden rounded-[28px] bg-[#EAF0FA] p-2">
-                  <img
-                    src={getVisual(2)}
-                    alt={`${item.name} workflow placeholder`}
-                    className="aspect-[1.15/1] h-full w-full rounded-[22px] object-cover"
-                  />
+                  <div className="relative aspect-[1.15/1] h-full w-full overflow-hidden rounded-[22px]">
+                    <Image
+                      src={getVisual(2)}
+                      alt={`${item.name} workflow placeholder`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 60vw"
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
 
                 <div className="gallery-reveal overflow-hidden rounded-[28px] bg-[#EAF0FA] p-2">
-                  <img
-                    src={getVisual(4)}
-                    alt={`${item.name} mobile placeholder`}
-                    className="aspect-[0.9/1] h-full w-full rounded-[22px] object-cover"
-                  />
+                  <div className="relative aspect-[0.9/1] h-full w-full overflow-hidden rounded-[22px]">
+                    <Image
+                      src={getVisual(4)}
+                      alt={`${item.name} mobile placeholder`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -699,10 +717,12 @@ export default function CaseStudyTemplate({
 
               <div className="gallery-reveal overflow-hidden rounded-[28px] bg-[#06162F]">
                 <div className="relative aspect-[16/7] min-h-[340px]">
-                  <img
+                  <Image
                     src={getVisual(5)}
                     alt={`${item.name} final interface placeholder`}
-                    className="h-full w-full object-cover opacity-80"
+                    fill
+                    sizes="(max-width: 1200px) 100vw, 1200px"
+                    className="object-cover opacity-80"
                   />
 
                   <div className="absolute inset-0 bg-gradient-to-r from-[#06162F]/80 via-transparent to-transparent" />
@@ -972,13 +992,15 @@ export default function CaseStudyTemplate({
               {/* image */}
 
               <div className="relative min-h-[260px] overflow-hidden bg-[#EAF0FA] lg:min-h-[380px]">
-                <img
+                <Image
                   src={getVisual(
                     safeCurrentIndex + 1,
                     next.slug
                   )}
                   alt={`${next.name} preview`}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-[#06162F]/35 via-transparent to-transparent" />

@@ -2,9 +2,7 @@
 
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { CircuitBoard } from '@/components/ui/circuit-board';
 import { ArrowRight } from 'lucide-react';
-import Link from 'next/link';
 import { InteractiveHoverButton } from '@/registry/magicui/interactive-hover-button';
 
 function IllustrationPipeline() {

@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   motion,
   MotionValue,
@@ -852,6 +852,19 @@ function ManifestoSection() {
     [18, 0],
   );
 
+  /* Section label animation */
+  const labelOpacity = useTransform(
+    smoothProgress,
+    [0, 0.08],
+    [0, 1],
+  );
+
+  const labelY = useTransform(
+    smoothProgress,
+    [0, 0.08],
+    [12, 0],
+  );
+
   /* Whole statement moves up just a tiny amount over the scene */
   const statementY = useTransform(
     smoothProgress,
@@ -920,16 +933,8 @@ function ManifestoSection() {
               reduceMotion
                 ? undefined
                 : {
-                    opacity: useTransform(
-                      smoothProgress,
-                      [0, 0.08],
-                      [0, 1],
-                    ),
-                    y: useTransform(
-                      smoothProgress,
-                      [0, 0.08],
-                      [12, 0],
-                    ),
+                    opacity: labelOpacity,
+                    y: labelY,
                   }
             }
             className="flex items-center gap-3"
@@ -1768,22 +1773,17 @@ function PipelineStatement({
 }) {
   const revealStart = Math.max(0, enter - 0.07);
 
-  const opacity = final
-    ? useTransform(
-        progress,
-        [revealStart, enter, 1],
-        [0, 1, 1],
-      )
-    : useTransform(
-        progress,
-        [
-          revealStart,
-          enter,
-          focusEnd,
-          recedeEnd,
-        ],
-        [0, 1, 1, 0.24],
-      );
+  const finalOpacity = useTransform(
+    progress,
+    [revealStart, enter, 1],
+    [0, 1, 1],
+  );
+  const standardOpacity = useTransform(
+    progress,
+    [revealStart, enter, focusEnd, recedeEnd],
+    [0, 1, 1, 0.24],
+  );
+  const opacity = final ? finalOpacity : standardOpacity;
 
   const y = useTransform(
     progress,
@@ -1791,27 +1791,22 @@ function PipelineStatement({
     [16, 0],
   );
 
-  const color = final
-    ? useTransform(
-        progress,
-        [revealStart, enter],
-        ["#0B1220", "#0E5CEE"],
-      )
-    : useTransform(
-        progress,
-        [
-          revealStart,
-          enter,
-          focusEnd,
-          recedeEnd,
-        ],
-        [
-          "#0B1220",
-          "#0E5CEE",
-          "#0E5CEE",
-          "#0B1220",
-        ],
-      );
+  const finalColor = useTransform(
+    progress,
+    [revealStart, enter],
+    ["#0B1220", "#0E5CEE"],
+  );
+  const standardColor = useTransform(
+    progress,
+    [revealStart, enter, focusEnd, recedeEnd],
+    [
+      "#0B1220",
+      "#0E5CEE",
+      "#0E5CEE",
+      "#0B1220",
+    ],
+  );
+  const color = final ? finalColor : standardColor;
 
   return (
     <motion.p
@@ -1865,17 +1860,17 @@ function DesktopMarker({
 }) {
   const start = Math.max(0, enter - 0.055);
 
-  const opacity = final
-    ? useTransform(
-        progress,
-        [start, enter],
-        [0.25, 1],
-      )
-    : useTransform(
-        progress,
-        [start, enter, exit - 0.06, exit],
-        [0.25, 1, 1, 0.38],
-      );
+  const finalOpacity = useTransform(
+    progress,
+    [start, enter],
+    [0.25, 1],
+  );
+  const standardOpacity = useTransform(
+    progress,
+    [start, enter, exit - 0.06, exit],
+    [0.25, 1, 1, 0.38],
+  );
+  const opacity = final ? finalOpacity : standardOpacity;
 
   const scale = useTransform(
     progress,
@@ -1883,22 +1878,22 @@ function DesktopMarker({
     [0.65, 1],
   );
 
-  const stroke = final
-    ? useTransform(
-        progress,
-        [start, enter],
-        ["#0B1220", "#0E5CEE"],
-      )
-    : useTransform(
-        progress,
-        [start, enter, exit - 0.06, exit],
-        [
-          "#0B1220",
-          "#0E5CEE",
-          "#0E5CEE",
-          "#0B1220",
-        ],
-      );
+  const finalStroke = useTransform(
+    progress,
+    [start, enter],
+    ["#0B1220", "#0E5CEE"],
+  );
+  const standardStroke = useTransform(
+    progress,
+    [start, enter, exit - 0.06, exit],
+    [
+      "#0B1220",
+      "#0E5CEE",
+      "#0E5CEE",
+      "#0B1220",
+    ],
+  );
+  const stroke = final ? finalStroke : standardStroke;
 
   return (
     <motion.circle
@@ -1937,17 +1932,17 @@ function MobileMarker({
 }) {
   const start = Math.max(0, enter - 0.055);
 
-  const opacity = final
-    ? useTransform(
-        progress,
-        [start, enter],
-        [0.25, 1],
-      )
-    : useTransform(
-        progress,
-        [start, enter, exit - 0.06, exit],
-        [0.25, 1, 1, 0.38],
-      );
+  const finalOpacity = useTransform(
+    progress,
+    [start, enter],
+    [0.25, 1],
+  );
+  const standardOpacity = useTransform(
+    progress,
+    [start, enter, exit - 0.06, exit],
+    [0.25, 1, 1, 0.38],
+  );
+  const opacity = final ? finalOpacity : standardOpacity;
 
   const scale = useTransform(
     progress,
@@ -1955,22 +1950,22 @@ function MobileMarker({
     [0.65, 1],
   );
 
-  const stroke = final
-    ? useTransform(
-        progress,
-        [start, enter],
-        ["#0B1220", "#0E5CEE"],
-      )
-    : useTransform(
-        progress,
-        [start, enter, exit - 0.06, exit],
-        [
-          "#0B1220",
-          "#0E5CEE",
-          "#0E5CEE",
-          "#0B1220",
-        ],
-      );
+  const finalStroke = useTransform(
+    progress,
+    [start, enter],
+    ["#0B1220", "#0E5CEE"],
+  );
+  const standardStroke = useTransform(
+    progress,
+    [start, enter, exit - 0.06, exit],
+    [
+      "#0B1220",
+      "#0E5CEE",
+      "#0E5CEE",
+      "#0B1220",
+    ],
+  );
+  const stroke = final ? finalStroke : standardStroke;
 
   return (
     <motion.circle

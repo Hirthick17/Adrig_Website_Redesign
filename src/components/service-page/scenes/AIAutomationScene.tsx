@@ -2,11 +2,11 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Bot, Check, X, ShieldAlert, FileCheck, ArrowRight, RefreshCw } from "lucide-react";
+import { Bot, Check, X, ShieldAlert, FileCheck, RefreshCw } from "lucide-react";
 
 export default function AIAutomationScene() {
   const [actionState, setActionState] = useState<"idle" | "pending_approval" | "approved" | "rejected">("pending_approval");
-  const [confidence, setConfidence] = useState(98.6);
+  const [confidence] = useState(98.6);
 
   const handleApprove = () => {
     setActionState("approved");

@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { Network, Database, Layers, ArrowRight, Activity, Zap } from "lucide-react";
+import { Activity, Zap } from "lucide-react";
 
 const SYSTEMS = [
   {

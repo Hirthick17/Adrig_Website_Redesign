@@ -2,7 +2,7 @@
 
 import { cn } from '@/lib/utils';
 import { motion, type Variants } from 'framer-motion';
-import React, { type ElementType } from 'react';
+import React from 'react';
 
 export type PresetType = 'blur' | 'fade-in-blur' | 'scale' | 'fade' | 'slide';
 export type PerType = 'word' | 'char' | 'line';
@@ -10,7 +10,7 @@ export type PerType = 'word' | 'char' | 'line';
 export type TextEffectProps = {
   children: string;
   per?: PerType;
-  as?: keyof React.JSX.IntrinsicElements;
+  as?: keyof HTMLElementTagNameMap;
   variants?: {
     container?: Variants;
     item?: Variants;
@@ -34,14 +34,6 @@ const defaultContainerVariants: Variants = {
   exit: {
     transition: { staggerChildren: 0.05, staggerDirection: -1 },
   },
-};
-
-const defaultItemVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-  },
-  exit: { opacity: 0 },
 };
 
 const presetVariants: Record<
@@ -104,7 +96,7 @@ export function TextEffect({
   segmentWrapperClassName,
 }: TextEffectProps) {
   const segments = splitText(children, per);
-  const MotionTag = ((as && (motion as any)[as]) || motion.p) as React.ComponentType<any>;
+  const MotionTag = motion.create(as || 'p');
 
   const activePreset = presetVariants[preset] || presetVariants.fade;
 

@@ -26,7 +26,6 @@ const EDGE_POSITIONS: { top?: string; left?: string; right?: string; bottom?: st
 
 export function ParallaxHeroImages({
   images,
-  variant = "edge-focus",
   className = "",
 }: ParallaxHeroImagesProps) {
   const containerRef = useRef<HTMLDivElement>(null);

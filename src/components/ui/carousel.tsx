@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useId, useEffect } from "react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 function IconArrowNarrowRight({ className }: { className?: string }) {
@@ -110,16 +111,17 @@ const Slide = ({ slide, index, current, handleSlideClick }: SlideProps) => {
                 : "none",
           }}
         >
-          <img
-            className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-600 ease-in-out"
+          <Image
+            className="object-cover opacity-0 transition-opacity duration-600 ease-in-out"
             style={{
               opacity: current === index ? 1 : 0.6,
             }}
             alt={title}
             src={src}
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
             onLoad={imageLoaded}
             loading="lazy"
-            decoding="async"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#071a33]/90 via-[#071a33]/30 to-transparent" />
         </div>

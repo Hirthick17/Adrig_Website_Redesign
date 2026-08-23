@@ -5,7 +5,7 @@ import { motion, type HTMLMotionProps } from 'framer-motion';
 
 interface InteractiveHoverButtonProps extends HTMLMotionProps<'button'> {
   children: React.ReactNode;
-  variant?: 'primary';
+  variant?: 'primary' | 'secondary' | 'blue';
 }
 
 export const InteractiveHoverButton = React.forwardRef<
@@ -13,7 +13,7 @@ export const InteractiveHoverButton = React.forwardRef<
   InteractiveHoverButtonProps
 >(({ children, variant = 'primary', className = '', ...props }, ref) => {
   const variantStyles = {
-    primary: 'bg-white adrig-navy text-white px-6 py-2.5 hover:bg-adrig-blue',
+    primary: 'bg-adrig-navy text-white px-6 py-2.5 hover:bg-adrig-blue',
     secondary: 'border border-adrig-hairline bg-white text-adrig-ink px-6 py-2.5 hover:border-adrig-navy',
     blue: 'bg-[#1463FF] text-white px-6 py-2.5 hover:bg-[#0D4FD7] shadow-sm shadow-blue-500/20',
   }[variant];

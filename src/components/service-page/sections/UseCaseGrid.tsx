@@ -4,14 +4,13 @@ import React from "react";
 import Image from "next/image";
 import { CardSpotlight } from "@/components/ui/card-spotlight";
 import { UseCaseItem, ServiceKey } from "@/content/services";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 
 export function UseCaseGrid({
   items,
-  serviceKey,
 }: {
   items: UseCaseItem[];
-  serviceKey: ServiceKey;
+  serviceKey?: ServiceKey;
 }) {
   return (
     <section id="use-cases" className="py-20 sm:py-28 bg-[#FAFCFF] border-b border-slate-200/60 relative overflow-hidden">

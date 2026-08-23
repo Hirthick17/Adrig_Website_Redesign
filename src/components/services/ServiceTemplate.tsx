@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useInView } from "framer-motion";
-import { ArrowRight, CheckCircle2, AlertCircle, Sparkles, Terminal, ShieldCheck, Cpu } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, CheckCircle2, AlertCircle, Sparkles, ShieldCheck, Cpu } from "lucide-react";
 import type { Service } from "@/lib/site-data";
-import { WORK_ITEMS, INDUSTRIES, WHY_ADRIG } from "@/lib/site-data";
-import Breadcrumb from "@/components/ui/Breadcrumb";
+import { WORK_ITEMS, INDUSTRIES } from "@/lib/site-data";
 import Card from "@/components/ui/Card";
 import Reveal from "@/components/ui/Reveal";
 import CTASection from "@/components/ui/CTASection";
@@ -328,8 +327,6 @@ const DEFAULT_CINEMATIC_DATA: PainPointDetails = {
 
 export default function ServiceTemplate({
   service,
-  parentLabel = "Services",
-  parentHref = "/services",
 }: {
   service: Service;
   parentLabel?: string;
@@ -489,9 +486,11 @@ export default function ServiceTemplate({
                   {/* Chat / Alert Header */}
                   <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
                     <div className="flex items-center gap-3">
-                      <img
+                      <Image
                         src={cinematicData.avatar}
                         alt={cinematicData.sender}
+                        width={40}
+                        height={40}
                         className="w-10 h-10 rounded-full object-cover border border-slate-200"
                       />
                       <div>

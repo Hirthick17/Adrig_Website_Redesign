@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { LineChart, BarChart3, AlertTriangle, CheckCircle, Sliders, Database } from "lucide-react";
+import { AlertTriangle, Sliders, Database } from "lucide-react";
 
 export default function DataAnalysisScene() {
   const [viewMode, setViewMode] = useState<"raw" | "insight">("insight");

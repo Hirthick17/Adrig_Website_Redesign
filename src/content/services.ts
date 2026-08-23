@@ -44,16 +44,6 @@ export type ProofData = {
   image?: string;
 };
 
-// Aceternity placeholder images (replace with real meme/relatable images per service)
-const ACE = {
-  hero1: "https://assets.aceternity.com/components/hero-1.webp",
-  hero2: "https://assets.aceternity.com/components/hero-2.webp",
-  hero3: "https://assets.aceternity.com/components/hero-3.webp",
-  mesh:  "https://assets.aceternity.com/components/hero-section-with-mesh-gradient.webp",
-  globe: "https://assets.aceternity.com/components/3d-globe.webp",
-  kbd:   "https://assets.aceternity.com/components/keyboard-2.webp",
-};
-
 export type ServiceConfig = {
   key: ServiceKey;
   slug: string;

@@ -14,8 +14,6 @@ import {
 } from "framer-motion";
 
 import {
-  Activity,
-  ArrowRight,
   CheckCircle2,
 } from "lucide-react";
 
@@ -49,7 +47,7 @@ export function ArchitectureReveal({
       architecture.nodes.map(() =>
         createRef<HTMLDivElement>()
       ),
-    [architecture.nodes.length]
+    [architecture.nodes]
   );
 
   const activeNode =

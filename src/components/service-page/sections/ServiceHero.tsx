@@ -37,18 +37,6 @@ function VisualImage({
   className?: string;
   priority?: boolean;
 }) {
-  const isRemote = src.startsWith("http");
-
-  if (isRemote) {
-    return (
-      <img
-        src={src}
-        alt={alt}
-        className={className}
-      />
-    );
-  }
-
   return (
     <Image
       src={src}
@@ -57,6 +45,7 @@ function VisualImage({
       priority={priority}
       sizes="(max-width: 1024px) 100vw, 60vw"
       className={className}
+      unoptimized={src.startsWith("http")}
     />
   );
 }

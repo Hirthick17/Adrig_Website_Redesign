@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { WORK_ITEMS } from "@/lib/site-data";
 
@@ -176,10 +177,12 @@ export default function WorkIndex() {
             <div className="relative mx-auto w-full max-w-[760px] [perspective:1200px]">
               <div className="work-hero-visual relative overflow-hidden rounded-[30px] border border-white bg-white p-1.5 shadow-[0_45px_110px_rgba(13,57,124,0.16)]">
                 <div className="relative aspect-[1.25/1] overflow-hidden rounded-[25px] bg-slate-950">
-                  <img
+                  <Image
                     src={getProjectImage(0)}
                     alt="ADRiG project interface"
-                    className="h-full w-full object-cover"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 760px"
+                    className="object-cover"
                   />
 
                   <div className="absolute inset-0 bg-gradient-to-t from-[#03142F]/80 via-transparent to-transparent" />
@@ -376,10 +379,12 @@ export default function WorkIndex() {
                 {/* ========================================================= */}
 
                 <div className="relative h-[52vh] min-h-[420px] w-full overflow-hidden bg-[#E9F0FB] lg:h-auto lg:min-h-[calc(100svh-72px)]">
-                  <img
+                  <Image
                     src={getProjectImage(index, work.slug)}
                     alt={`${work.name} project`}
-                    className="project-entry-image h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.035]"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="project-entry-image object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.035]"
                   />
 
                   {/* Light tint */}

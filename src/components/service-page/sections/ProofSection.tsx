@@ -2,7 +2,7 @@
 
 import React from "react";
 import { ProofData } from "@/content/services";
-import { ShieldCheck, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export function ProofSection({ proof }: { proof: ProofData }) {

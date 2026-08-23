@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageSquare, Database, CheckCircle2, Sparkles, Send } from "lucide-react";
 
@@ -28,14 +27,11 @@ const SAMPLE_QUERIES = [
 
 export default function ChatbotScene() {
   const [selectedIdx, setSelectedIdx] = useState(0);
-  const [isProcessing, setIsProcessing] = useState(false);
   const current = SAMPLE_QUERIES[selectedIdx];
 
   const handleSelect = (idx: number) => {
     if (idx === selectedIdx) return;
-    setIsProcessing(true);
     setSelectedIdx(idx);
-    setTimeout(() => setIsProcessing(false), 450);
   };
 
   return (

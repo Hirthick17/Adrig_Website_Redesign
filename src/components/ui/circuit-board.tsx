@@ -137,22 +137,6 @@ function CircuitBoard({
     }
   }
 
-  const getPathLength = (path: string): number => {
-    if (typeof document === "undefined") return 300
-    try {
-      const svgEl = document.createElementNS("http://www.w3.org/2000/svg", "svg")
-      const pathEl = document.createElementNS("http://www.w3.org/2000/svg", "path")
-      pathEl.setAttribute("d", path)
-      svgEl.appendChild(pathEl)
-      document.body.appendChild(svgEl)
-      const length = pathEl.getTotalLength()
-      document.body.removeChild(svgEl)
-      return length
-    } catch {
-      return 300
-    }
-  }
-
   return (
     <div
       className={cn("relative overflow-hidden", className)}

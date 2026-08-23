@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FileText, Cpu, ShieldCheck, Check, Layers, ArrowRight } from "lucide-react";
+import { FileText, Cpu, ShieldCheck, Layers, ArrowRight } from "lucide-react";
 
 const PIPELINE_STAGES = [
   {

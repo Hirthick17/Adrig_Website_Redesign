@@ -26,16 +26,6 @@ function ResponsiveImage({
   src: string;
   alt: string;
 }) {
-  if (src.startsWith("http")) {
-    return (
-      <img
-        src={src}
-        alt={alt}
-        className="h-full w-full object-contain"
-      />
-    );
-  }
-
   return (
     <Image
       src={src}
@@ -43,6 +33,7 @@ function ResponsiveImage({
       fill
       sizes="(max-width: 1024px) 100vw, 1100px"
       className="object-contain"
+      unoptimized={src.startsWith("http")}
     />
   );
 }

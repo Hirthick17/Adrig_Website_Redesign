@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { LayoutGrid } from "../ui/layout-grid";
 import { InteractiveHoverButton } from "@/registry/magicui/interactive-hover-button";
-import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { WORK_ITEMS } from "@/lib/site-data";
 
 

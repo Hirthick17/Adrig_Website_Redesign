@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Code, TestTube, Cloud, GitCommit, CheckCircle2, ShieldCheck } from "lucide-react";
+import { Code, TestTube, Cloud, CheckCircle2, ShieldCheck } from "lucide-react";
 
 const STAGES = [
   {

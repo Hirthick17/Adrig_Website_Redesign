@@ -7,6 +7,7 @@ import {
 } from "react";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 import {
@@ -277,7 +278,6 @@ export const Card = ({
   progress,
   range,
   targetScale,
-  totalCards,
 }: CardProps) => {
   const container =
     useRef<HTMLDivElement>(
@@ -578,26 +578,19 @@ export const Card = ({
                 }}
                 className="absolute inset-0"
               >
-                <img
+                <Image
                   src={
                     story.image
                   }
                   alt={`${title} operational pain point`}
-                  loading={
-                    i <= 1
-                      ? "eager"
-                      : "lazy"
-                  }
-                  decoding="async"
+                  priority={i <= 1}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   style={{
                     objectPosition:
                       story.imagePosition,
                   }}
                   className="
-                    absolute
-                    inset-0
-                    h-full
-                    w-full
                     object-cover
                   "
                 />

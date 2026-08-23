@@ -21,6 +21,16 @@ export default function SectionHeading({
 
   return (
     <div ref={ref} className={base}>
+      {eyebrow && (
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          transition={{ duration: 0.5, delay: 0.02, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-3 text-[12px] font-mono font-bold uppercase tracking-[.2em] text-[#0E5CEE]"
+        >
+          {eyebrow}
+        </motion.p>
+      )}
 
       {/* Heading — font-normal, tracking-tight, slate-950 */}
       <motion.h2

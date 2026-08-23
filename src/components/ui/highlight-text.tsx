@@ -18,50 +18,55 @@ type HighlightTextProps = HTMLMotionProps<"span"> & {
   transition?: Transition;
 };
 
-function HighlightText({
-  ref,
-  text,
-  className,
-  inView = false,
-  inViewMargin = "0px",
-  inViewOnce = true,
-  transition = { duration: 2, ease: "easeInOut" },
-  ...props
-}: HighlightTextProps) {
-  const localRef = React.useRef<HTMLSpanElement>(null);
-  React.useImperativeHandle(ref as any, () => localRef.current as HTMLSpanElement);
+const HighlightText = React.forwardRef<HTMLSpanElement, HighlightTextProps>(
+  function HighlightText(
+    {
+      text,
+      className,
+      inView = false,
+      inViewMargin = "0px",
+      inViewOnce = true,
+      transition = { duration: 2, ease: "easeInOut" },
+      ...props
+    },
+    ref
+  ) {
+    const localRef = React.useRef<HTMLSpanElement>(null);
+    React.useImperativeHandle(ref, () => localRef.current as HTMLSpanElement);
 
-  const inViewResult = useInView(localRef, {
-    once: inViewOnce,
-    margin: inViewMargin,
-  });
-  const isInView = !inView || inViewResult;
+    const inViewResult = useInView(localRef, {
+      once: inViewOnce,
+      margin: inViewMargin,
+    });
+    const isInView = !inView || inViewResult;
 
-  return (
-    <motion.span
-      animate={isInView ? { backgroundSize: "100% 100%", color: "#ffffff" } : undefined}
-      className={cn(
-        "relative inline-block px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#0E5CEE] to-[#1463ff] text-slate-800 dark:from-[#0E5CEE] dark:to-[#1463ff]",
-        className,
-      )}
-      data-slot="highlight-text"
-      initial={{
-        backgroundSize: "0% 100%",
-        color: "#1e293b",
-      }}
-      ref={localRef}
-      style={{
-        backgroundRepeat: "no-repeat",
-        backgroundPosition: "left center",
-        display: "inline",
-      }}
-      transition={transition}
-      {...(props as any)}
-    >
-      {text}
-    </motion.span>
-  );
-}
+    return (
+      <motion.span
+        animate={isInView ? { backgroundSize: "100% 100%", color: "#ffffff" } : undefined}
+        className={cn(
+          "relative inline-block px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#0E5CEE] to-[#1463ff] text-slate-800 dark:from-[#0E5CEE] dark:to-[#1463ff]",
+          className,
+        )}
+        data-slot="highlight-text"
+        initial={{
+          backgroundSize: "0%",
+          color: "#1e293b",
+        }}
+        ref={localRef}
+        style={{
+          backgroundRepeat: "no-repeat",
+          backgroundPosition: "left center",
+          display: "inline",
+        }}
+        transition={transition}
+        {...props}
+      >
+        {text}
+      </motion.span>
+    );
+  }
+);
+HighlightText.displayName = "HighlightText";
 
 export { HighlightText, type HighlightTextProps };
 export default HighlightText;

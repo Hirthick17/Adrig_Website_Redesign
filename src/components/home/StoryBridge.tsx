@@ -10,42 +10,9 @@ import {
   motion,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
-
-/* ============================================================
-   ADRIG STORY BRIDGE
-   ------------------------------------------------------------
-   DESIGN RULES
-
-   • Same light ADRIG canvas across every bridge
-   • Maximum two headline lines
-   • Line 1 enters as one editorial statement
-   • Line 2 reveals word-by-word
-   • Connector line NEVER intersects typography
-   • Supporting sentence appears only after headline
-   • Exit connector begins only after story is understood
-   • Whole bridge gently moves upward for the next section
-
-   No extra dependencies.
-   Existing framer-motion + Tailwind only.
-============================================================ */
-
-/* ============================================================
-   BRAND
-============================================================ */
-
-const BRAND = {
-  ink: "#0B1220",
-  blue: "#0E5CEE",
-  muted: "#64748B",
-  background: "#F7F9FC",
-  border: "#DCE5F2",
-  paleBlue: "#EDF4FF",
-  guide: "#CFDCF0",
-};
 
 /* ============================================================
    TYPES

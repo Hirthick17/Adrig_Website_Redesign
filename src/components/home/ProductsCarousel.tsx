@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { Carousel, Card } from "@/components/ui/apple-cards-carousel";
 import { InteractiveHoverButton } from "@/registry/magicui/interactive-hover-button";
 import { PRODUCTS } from "@/lib/site-data";

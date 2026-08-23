@@ -12,27 +12,12 @@ import {
 } from "framer-motion";
 
 import {
-  Activity,
   BarChart3,
   Blocks,
   Bot,
-  Braces,
-  CheckCircle2,
-  Cloud,
   Cpu,
-  Database,
-  FileSearch,
-  FileText,
-  Gauge,
-  GitBranch,
   Layers3,
-  LockKeyhole,
   MessageSquareText,
-  Network,
-  Route,
-  ScanText,
-  Server,
-  ShieldCheck,
   Workflow,
 } from "lucide-react";
 

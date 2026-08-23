@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Reveal from "@/components/ui/Reveal";
@@ -306,10 +307,12 @@ export default function TeamPage() {
                   key={index}
                   className={`${person.className} team-bento-cell group relative overflow-hidden rounded-[24px] bg-[#EAF1FC]`}
                 >
-                  <img
+                  <Image
                     src={person.image}
                     alt={person.label}
-                    className="h-full w-full object-cover grayscale transition-all duration-700 ease-out group-hover:scale-[1.045] group-hover:grayscale-0"
+                    fill
+                    sizes="(max-width: 768px) 50vw, 33vw"
+                    className="object-cover grayscale transition-all duration-700 ease-out group-hover:scale-[1.045] group-hover:grayscale-0"
                   />
 
                   <div className="absolute inset-0 bg-gradient-to-t from-[#06162F]/60 via-transparent to-transparent opacity-70" />
@@ -355,10 +358,12 @@ export default function TeamPage() {
               {LEADERSHIP.map((member, index) => (
                 <Reveal key={index} delay={index * 0.08}>
                   <article className="leadership-card group relative min-h-[580px] overflow-hidden rounded-[26px] bg-[#06162F] shadow-lg">
-                    <img
+                    <Image
                       src={member.image}
                       alt={member.name}
-                      className="absolute inset-0 h-full w-full object-cover grayscale transition-all duration-700 group-hover:scale-[1.035] group-hover:grayscale-0"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      className="object-cover grayscale transition-all duration-700 group-hover:scale-[1.035] group-hover:grayscale-0"
                     />
 
                     <div className="absolute inset-0 bg-gradient-to-t from-[#06162F]/95 via-[#06162F]/15 to-transparent" />
@@ -422,10 +427,12 @@ export default function TeamPage() {
                         : "aspect-[0.82/1]"
                     }`}
                   >
-                    <img
+                    <Image
                       src={member.image}
                       alt={member.name}
-                      className="h-full w-full object-cover grayscale transition-all duration-500 group-hover:scale-[1.04] group-hover:grayscale-0"
+                      fill
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      className="object-cover grayscale transition-all duration-500 group-hover:scale-[1.04] group-hover:grayscale-0"
                     />
 
                     <div className="absolute inset-0 bg-gradient-to-t from-[#06162F]/75 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-90" />

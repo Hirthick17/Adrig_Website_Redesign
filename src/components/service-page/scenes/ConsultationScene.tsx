@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Compass, Sparkles, Clock, Target, CheckCircle } from "lucide-react";
 
 const ROADMAP_ITEMS = [
   {

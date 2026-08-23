@@ -478,7 +478,6 @@ export function MobileNavToggle({
 
 export function MobileNavMenu({
   isOpen,
-  onClose,
   children,
   className,
 }: {

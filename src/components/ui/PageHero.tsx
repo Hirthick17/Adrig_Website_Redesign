@@ -20,6 +20,11 @@ export default function PageHero({
     <section className="border-b border-adrig-hairline bg-gradient-to-br from-adrig-blue-soft via-adrig-bg to-white">
       <div className="shell pb-20 pt-32 sm:pb-28 sm:pt-40">
         <Reveal className="max-w-3xl">
+          {eyebrow && (
+            <p className="mb-4 text-[13px] font-semibold uppercase tracking-wider text-adrig-blue">
+              {eyebrow}
+            </p>
+          )}
           <h1 className="text-[clamp(2.2rem,5vw,3.8rem)] font-bold leading-[1.05] tracking-[-.035em] text-adrig-ink">
             {headline} {headlineAccent && <span className="text-adrig-blue">{headlineAccent}</span>}
           </h1>

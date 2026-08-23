@@ -14,7 +14,6 @@ import {
   Check,
   ClipboardCheck,
   CloudUpload,
-  Cog,
   Database,
   Factory,
   FileSpreadsheet,
@@ -56,17 +55,6 @@ import { Separator } from "@/components/ui/separator";
    - Build retains the kanban information architecture.
    - Architect retains the API / service / data / policy / observability context.
 ============================================================================ */
-
-const BRAND = {
-  blue: "#1463FF",
-  blueSoft: "#EAF2FF",
-  blueFaint: "#F6F9FF",
-  ink: "#071126",
-  muted: "#5D6C84",
-  border: "#CFE0FA",
-  line: "#DCE8F8",
-  canvas: "#FAFCFF",
-};
 
 type IconType = ComponentType<{
   className?: string;

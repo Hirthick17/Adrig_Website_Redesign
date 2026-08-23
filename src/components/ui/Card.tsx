@@ -37,11 +37,11 @@ export default function Card({
         href={href}
         className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 p-7 shadow-lg shadow-blue-950/[0.04] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-blue-300/60 hover:shadow-xl hover:shadow-blue-900/[0.08]"
       >
-        {/* index */}
-        {index && (
+        {/* eyebrow / index */}
+        {(eyebrow || index) && (
           <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[.2em] text-[#1463FF]">
             <span className="w-1 h-1 rounded-full bg-[#1463FF]" />
-            {index}
+            {eyebrow || index}
           </span>
         )}
 
