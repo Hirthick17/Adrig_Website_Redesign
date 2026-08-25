@@ -17,9 +17,7 @@ import {
 export default function Home() {
   return (
     <>
-      <div className="snap-start">
-        <Hero />
-      </div>
+      <Hero />
 
       <HomeFlowEnvironment>
         <FlowSection className="snap-start">

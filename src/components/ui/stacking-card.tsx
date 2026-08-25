@@ -41,6 +41,8 @@ type ServiceStory = {
 
   hook: string;
 
+  description: string;
+
   imagePosition: string;
 };
 
@@ -57,6 +59,9 @@ const SERVICE_STORIES: ServiceStory[] = [
 
     hook:
       "Your support team has answered this question 847 times.",
+
+    description:
+      "Intelligent conversational systems and RAG assistants connected directly to your documentation and CRM, resolving customer requests 24/7 across every channel.",
 
     imagePosition:
       "50% 45%",
@@ -75,6 +80,9 @@ const SERVICE_STORIES: ServiceStory[] = [
     hook:
       "You fixed one bug. Apparently its entire family lives here now.",
 
+    description:
+      "Custom SaaS and enterprise cloud platforms engineered end-to-end with scalable architectures, modern interfaces, API-first integration, and ongoing support.",
+
     imagePosition:
       "50% 43%",
   },
@@ -90,6 +98,9 @@ const SERVICE_STORIES: ServiceStory[] = [
 
     hook:
       "Your PDF has travelled farther than most employees.",
+
+    description:
+      "Deterministic workflow pipelines that orchestrate your operational software, eliminating manual handoffs, error-prone spreadsheets, and status-chasing.",
 
     imagePosition:
       "50% 45%",
@@ -107,6 +118,9 @@ const SERVICE_STORIES: ServiceStory[] = [
     hook:
       "Eight tabs. Seven repetitive tasks. One very tired human API.",
 
+    description:
+      "Autonomous AI agents and document automation pipelines that make contextual decisions and execute multi-step business operations reliably.",
+
     imagePosition:
       "50% 43%",
   },
@@ -123,6 +137,9 @@ const SERVICE_STORIES: ServiceStory[] = [
 
     hook:
       "The AI sounds extremely sure. The documents strongly disagree.",
+
+    description:
+      "Enterprise foundation model fine-tuning, retrieval-augmented generation (RAG), and agentic workflows built on private, verifiable corporate data.",
 
     imagePosition:
       "50% 43%",
@@ -147,6 +164,9 @@ const SERVICE_STORIES: ServiceStory[] = [
     hook:
       "Everyone has an AI roadmap. Nobody can explain where it is going.",
 
+    description:
+      "Custom machine learning models, predictive intelligence, and computer vision systems designed from raw datasets to production deployment and monitoring.",
+
     imagePosition:
       "50% 44%",
   },
@@ -166,6 +186,9 @@ const SERVICE_STORIES: ServiceStory[] = [
     hook:
       "The pipeline ran successfully. Finding the data is a different story.",
 
+    description:
+      "Scalable data lakehouses, real-time streaming architectures, and automated ETL pipelines delivering governed, trustworthy business intelligence.",
+
     imagePosition:
       "50% 45%",
   },
@@ -183,6 +206,9 @@ const SERVICE_STORIES: ServiceStory[] = [
     hook:
       "The insight is definitely here somewhere.",
 
+    description:
+      "Predictive forecasting, time-series analysis, and executive BI dashboards that translate high-dimensional data into operational clarity.",
+
     imagePosition:
       "50% 45%",
   },
@@ -198,6 +224,9 @@ const SERVICE_STORIES: ServiceStory[] = [
 
     hook:
       "Everybody has the correct transaction. Somehow none of them match.",
+
+    description:
+      "Secure smart contracts, enterprise distributed ledgers, and tamper-proof verification protocols built for verifiable multiparty trust and compliance.",
 
     imagePosition:
       "50% 44%",
@@ -230,6 +259,9 @@ function resolveStory(
 
       hook:
         "The technology is working. The workflow clearly is not.",
+
+      description:
+        "Custom enterprise intelligence and engineered automation systems built around your specific data, constraints, and operational workflows.",
 
       imagePosition:
         "50% 44%",
@@ -273,6 +305,7 @@ export interface CardProps {
 export const Card = ({
   i,
   title,
+  description,
   url,
   href = "#",
   progress,
@@ -326,7 +359,7 @@ export const Card = ({
       [1, targetScale]
     );
 
-  const stackOffset = Math.min(i, 5) * 25;
+  const stackOffset = Math.min(i, 5) * 18;
   const cleanTitle = title.replace(/^\d+[\.\s-]+\s*/, "").trim();
 
   return (
@@ -339,14 +372,14 @@ export const Card = ({
         sticky
         top-0
         flex
-        h-[105svh]
+        h-[92svh]
         w-full
         items-start
         justify-center
         px-4
-        pt-[5svh]
-        sm:px-8
-        lg:px-12
+        pt-[96px]
+        sm:px-6
+        lg:px-8
       "
     >
       <motion.article
@@ -357,39 +390,21 @@ export const Card = ({
         className="
           relative
           flex
-          h-[min(680px,82svh)]
+          h-[min(560px,72svh)]
           w-full
-          max-w-7xl
+          max-w-[1080px]
           origin-top
           flex-col
           overflow-hidden
-          
+          rounded-[28px]
+          sm:rounded-[32px]
+          lg:rounded-[36px]
           border
           border-[#DCE5F2]
           bg-white
-          shadow-[0_30px_90px_rgba(14,92,238,0.08)]
+          shadow-[0_20px_50px_-10px_rgba(7,26,51,0.08),0_1px_3px_rgba(0,0,0,0.03),0_0_0_1px_rgba(255,255,255,0.9)_inset]
         "
       >
-        {/* ==================================================
-            DELIBERATE STACK PEEK — MENTION SERVICE TITLE
-        ================================================== */}
-
-        <div
-          className="
-            flex
-            h-[36px]
-            shrink-0
-            items-center
-            justify-between
-            border-b
-            border-slate-100
-            px-6
-            sm:px-8
-          "
-        >
-
-        </div>
-
         {/* ==================================================
             MAIN 80 / 20 CONTENT SYSTEM
         ================================================== */}
@@ -400,8 +415,8 @@ export const Card = ({
             min-h-0
             flex-1
             grid-cols-1
-            gap-5
-            p-5
+            gap-6
+            p-6
             sm:p-7
             lg:grid-cols-12
             lg:gap-8
@@ -418,6 +433,7 @@ export const Card = ({
               flex
               min-h-0
               flex-col
+              justify-between
               lg:order-1
               lg:col-span-7
             "
@@ -431,34 +447,35 @@ export const Card = ({
                 justify-between
                 border-b
                 border-slate-100
-                pb-4
+                pb-3
               "
             >
-              <div className="inline-flex items-center">
-                <span className="text-[22px] font-medium semibold text-[#0E5CEE] tracking-tight">
+              <div className="inline-flex items-center gap-2">
+                <span className="text-xs font-bold tracking-[0.14em] uppercase text-[#0E5CEE]">
                   {cleanTitle}
                 </span>
               </div>
             </div>
 
             {/* =================================================
-                GIANT PROBLEM QUESTION HEADLINE (HERO ELEMENT)
+                GIANT PROBLEM QUESTION HEADLINE + SERVICE PARAGRAPH
             ================================================= */}
 
             <div
               className="
                 flex
                 flex-1
-                items-center
-                py-6
-                sm:py-8
-                lg:py-10
+                flex-col
+                justify-center
+                py-2
+                sm:py-3
+                lg:py-3
               "
             >
               <motion.h2
                 initial={{
                   opacity: 0,
-                  y: 18,
+                  y: 16,
                 }}
                 whileInView={{
                   opacity: 1,
@@ -477,16 +494,52 @@ export const Card = ({
                   ],
                 }}
                 className="
-                  max-w-[720px]
-                  text-[clamp(2.7rem,5vw,5.7rem)]
+                  max-w-[600px]
+                  text-[clamp(1.5rem,2.3vw,2.35rem)]
                   font-normal
-                  leading-[0.9]
-                  tracking-[-0.07em]
+                  leading-[1.12]
+                  tracking-[-0.04em]
                   text-[#0E5CEE]
                 "
               >
                 {story.hook}
               </motion.h2>
+
+              {/* SERVICE EXPLANATION PARAGRAPH */}
+              <motion.p
+                initial={{
+                  opacity: 0,
+                  y: 10,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                viewport={{
+                  once: true,
+                }}
+                transition={{
+                  duration: 0.55,
+                  delay: 0.08,
+                  ease: [
+                    0.22,
+                    1,
+                    0.36,
+                    1,
+                  ],
+                }}
+                className="
+                  mt-3
+                  max-w-[560px]
+                  text-[13.5px]
+                  sm:text-[14.5px]
+                  leading-[1.58]
+                  text-slate-600
+                  font-normal
+                "
+              >
+                {story.description || description}
+              </motion.p>
             </div>
 
             {/* =================================================
@@ -499,7 +552,8 @@ export const Card = ({
                 items-center
                 border-t
                 border-slate-100
-                pt-5
+                pt-4
+                sm:pt-5
               "
             >
               <Link
@@ -507,16 +561,16 @@ export const Card = ({
                 className="
                   group
                   inline-flex
-                  min-h-[50px]
+                  min-h-[46px]
                   items-center
-                  gap-3
+                  gap-2.5
                   rounded-full
                   bg-[#0E5CEE]
-                  px-7
+                  px-6
                   text-sm
-                  font-semibold
+                  font-medium
                   text-white
-                  shadow-[0_4px_14px_rgba(14,92,238,0.25)]
+                  shadow-[0_4px_14px_rgba(14,92,238,0.22)]
                   transition-all
                   duration-300
                   ease-in-out
@@ -558,14 +612,16 @@ export const Card = ({
             <div
               className="
                 relative
-                h-[280px]
+                h-[240px]
                 w-full
                 overflow-hidden
-                rounded-[22px]
+                rounded-[20px]
+                sm:rounded-[24px]
+                lg:rounded-[26px]
                 border
                 border-slate-200/80
                 bg-slate-50
-                sm:h-[340px]
+                sm:h-[290px]
                 lg:h-full
               "
             >
@@ -585,7 +641,7 @@ export const Card = ({
                   alt={`${title} operational pain point`}
                   priority={i <= 1}
                   fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 768px) 100vw, 40vw"
                   style={{
                     objectPosition:
                       story.imagePosition,
@@ -618,8 +674,9 @@ export const Card = ({
                 className="
                   pointer-events-none
                   absolute
-                  inset-[9px]
-                  rounded-[15px]
+                  inset-[8px]
+                  rounded-[14px]
+                  sm:rounded-[18px]
                   border
                   border-slate-300/30
                 "

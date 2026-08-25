@@ -178,8 +178,14 @@ body {
    scene assembles itself once, like a video, and holds on the resolved
    frame. Fixed 100svh, no scroll track, no pinning. */
 
-.hero-stage {
+.hero-scroll-track {
   position: relative;
+  width: 100%;
+}
+
+.hero-stage {
+  position: sticky;
+  top: 0;
   height: 100svh;
   min-height: 560px;
   overflow: hidden;

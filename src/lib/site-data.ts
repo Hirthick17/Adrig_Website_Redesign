@@ -27,16 +27,16 @@ export const HERO_STORY_BEATS = [
     heading: "Engineering ",
     accent: "Intelligent Systems",
     body: "Every system worth trusting starts as a drawing. Precision before code.",
-    in: [0.02, 0.1] as [number, number],
-    out: [0.14, 0.21] as [number, number],
+    in: [0.0, 0.0] as [number, number],
+    out: [0.16, 0.24] as [number, number],
   },
   {
     eyebrow: "02 — Ecosystem formation",
     heading: "Connecting intelligence, technology, ",
     accent: "and business.",
     body: "Enterprise systems, data architecture and workflow — assembled as one structure rather than bolted together.",
-    in: [0.2, 0.28] as [number, number],
-    out: [0.38, 0.46] as [number, number],
+    in: [0.22, 0.30] as [number, number],
+    out: [0.42, 0.50] as [number, number],
   },
 ];
 
