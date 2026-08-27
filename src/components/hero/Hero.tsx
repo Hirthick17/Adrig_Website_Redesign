@@ -198,12 +198,15 @@ export default function Hero() {
   useEffect(() => {
     if (!canvasRef.current) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setIsReducedMotion(reduce);
+    // On mobile viewports (≤768px) the 320vh scroll story is impractical —
+    // jump straight to the final editorial composition just like reduced-motion.
+    const isMobile = window.innerWidth <= 768;
+    setIsReducedMotion(reduce || isMobile);
 
     const cinema = new Cinema(canvasRef.current);
     cinemaRef.current = cinema;
 
-    if (reduce) {
+    if (reduce || isMobile) {
       cinema.render(1, 0);
       applyOverlay(1);
       setScrollProgress(1);
