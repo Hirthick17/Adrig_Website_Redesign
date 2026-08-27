@@ -219,13 +219,15 @@ body {
 }
 @media (max-width: 900px) {
   .hero-scrim {
-    /* On mobile: top fade to keep text legible, lighter at bottom so 3D scene shows */
+    /* Scroll-driven mode: top 45% stays legible for centered story beat text,
+       middle opens to show city rising, bottom quarter is nearly clear so the
+       tower and AG mark show with full contrast when they appear. */
     background: linear-gradient(180deg,
-      rgba(247, 249, 252, .92) 0%,
-      rgba(247, 249, 252, .80) 30%,
-      rgba(247, 249, 252, .45) 55%,
-      rgba(247, 249, 252, .20) 80%,
-      rgba(247, 249, 252, .08) 100%);
+      rgba(247, 249, 252, .90) 0%,
+      rgba(247, 249, 252, .82) 25%,
+      rgba(247, 249, 252, .40) 50%,
+      rgba(247, 249, 252, .14) 72%,
+      rgba(247, 249, 252, .04) 100%);
   }
 }
 

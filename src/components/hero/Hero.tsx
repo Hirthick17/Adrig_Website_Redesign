@@ -195,18 +195,23 @@ export default function Hero() {
     });
   }, []);
 
+  /** Track height in vh units — shorter on mobile so the full cinematic story
+   *  completes in less scrolling distance, but the reveal still plays. */
+  const [trackVh, setTrackVh] = useState(320);
+
   useEffect(() => {
     if (!canvasRef.current) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // On mobile viewports (≤768px) the 320vh scroll story is impractical —
-    // jump straight to the final editorial composition just like reduced-motion.
-    const isMobile = window.innerWidth <= 768;
-    setIsReducedMotion(reduce || isMobile);
+    setIsReducedMotion(reduce);
+
+    // Compute responsive track height once on mount, and update on resize.
+    const computeTrackVh = () => setTrackVh(window.innerWidth <= 768 ? 200 : 320);
+    computeTrackVh();
 
     const cinema = new Cinema(canvasRef.current);
     cinemaRef.current = cinema;
 
-    if (reduce || isMobile) {
+    if (reduce) {
       cinema.render(1, 0);
       applyOverlay(1);
       setScrollProgress(1);
@@ -226,6 +231,7 @@ export default function Hero() {
     };
 
     const handleResize = () => {
+      computeTrackVh();
       if (cinemaRef.current) {
         cinemaRef.current.resize();
         cinemaRef.current.render(currentTRef.current, 0);
@@ -297,7 +303,7 @@ export default function Hero() {
     <div
       ref={trackRef}
       className="hero-scroll-track relative w-full"
-      style={{ height: isReducedMotion ? "100svh" : "320vh" }}
+      style={{ height: isReducedMotion ? "100svh" : `${trackVh}vh` }}
     >
       <section
         ref={stageRef}

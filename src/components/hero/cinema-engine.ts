@@ -635,19 +635,37 @@ export class Cinema {
     const draw = clamp(reveal * 1.45, 0, 1);
     const solid = ease(range(reveal, 0.4, 1));
 
-    // Solid ADRIG blue — #1463ff, no gradient. The mark reads as a lit sign, not a logo badge.
-    const solidFace = rgba(MARK_LIT, a * solid);
-    const face: string[] = [solidFace, solidFace, solidFace];
-    const wall = rgba(shade(MARK_DEEP, -0.28), a * solid);
+    // ── Hollywood glass sign face ─────────────────────────────────────────────
+    // Four-stop vertical gradient: overhead specular at the very top → bright
+    // electric-blue lit body → deep ADRIG navy at the waist → near-black base.
+    // This is how a polished extruded letter looks under a hard overhead key light:
+    // brilliant catchlight at top, full-saturation hue in the middle two-thirds,
+    // dark undercut at the base for weight and depth.
+    const faceTop    = rgba("255,255,255",        0.95 * a * solid); // overhead specular
+    const faceLitHi  = rgba("80,160,255",         0.90 * a * solid); // lit upper body
+    const faceBody   = rgba(MARK_LIT,             1.00 * a * solid); // #1463ff electric blue core
+    const faceBase   = rgba(MARK_DEEP,            0.92 * a * solid); // deep navy base — weight
+    const face: string[] = [faceTop, faceLitHi, faceBody, faceBase];
+
+    // Deep navy wall — reads as a real machined extrusion, not a coloured shadow.
+    const wall = rgba("4,18,52",                  0.95 * a * solid);
+
+    // Two-tier halo: a wide soft outer corona + a tight bright inner ring.
     const halo: [string, string] = [
-      rgba("96,160,255", (0.10 + live * 0.08) * a),
-      rgba("140,190,255", (0.16 + live * 0.10) * a),
+      rgba("80,160,255",  (0.28 + live * 0.18) * a),  // wide soft corona
+      rgba("180,220,255", (0.42 + live * 0.22) * a),  // tight bright inner
     ];
-    const rim = rgba(MARK_LIT, (0.88 + live * 0.12) * a * draw);
-    // Controlled bloom — mark reads solid blue without overwriting adjacent glass panels.
+
+    // Crisp emissive rim — very bright at full live so it reads as a self-lit neon edge.
+    const rim = rgba("220,240,255", (0.96 + live * 0.04) * a * draw);
+
+    // Bloom: much larger radius and stronger colour for Hollywood presence.
+    // The wide pass creates the surrounding aura; the mark stays readable because
+    // the solid face colour is opaque underneath it.
     const bloom: [string, number] | undefined = this._compact
-      ? undefined
-      : [rgba(MARK_LIT, (0.45 + live * 0.20) * a), 8 + live * 8];
+      ? [rgba(MARK_LIT, (0.60 + live * 0.25) * a), 12 + live * 10]
+      : [rgba("120,180,255", (0.70 + live * 0.30) * a), 24 + live * 22];
+
 
     for (let o = 0; o < MARK_OUTLINES.length; o++) {
       const path = MARK_OUTLINES[o];
