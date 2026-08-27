@@ -36,7 +36,12 @@ export function Navbar({
       return;
     }
 
-    if (document.documentElement.dataset.heroRevealed === "true" || window.scrollY > 40) {
+    // On the home page the hero owns the first screens outright: the nav stays off until
+    // the hero's own scroll-driven story reports that it has played all the way through.
+    // Scroll position alone is deliberately not a trigger — the story runs across several
+    // viewports of scroll, and reacting to the first of them is what used to drop the nav
+    // over the opening frames.
+    if (document.documentElement.dataset.heroRevealed === "true") {
       setIsVisible(true);
     }
 
@@ -45,25 +50,15 @@ export function Navbar({
     }
 
     function handleHeroHidden() {
-      if (window.scrollY <= 40) {
-        setIsVisible(false);
-      }
-    }
-
-    function handleScroll() {
-      if (window.scrollY > 40) {
-        setIsVisible(true);
-      }
+      setIsVisible(false);
     }
 
     window.addEventListener("adrig-hero-revealed", handleHeroRevealed);
     window.addEventListener("adrig-hero-hidden", handleHeroHidden);
-    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("adrig-hero-revealed", handleHeroRevealed);
       window.removeEventListener("adrig-hero-hidden", handleHeroHidden);
-      window.removeEventListener("scroll", handleScroll);
     };
   }, [isHomePage]);
 

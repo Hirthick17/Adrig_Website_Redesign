@@ -31,6 +31,9 @@ const CHAPTERS = [
   { label: "Ecosystem", p: 0.78 },
 ];
 
+/** Timeline point at which the hero has finished playing and the site nav may appear. */
+const HERO_COMPLETE_AT = 0.985;
+
 /** Problem bubbles timing window along the 0..1 timeline */
 const BUBBLE_START = 0.44;
 const BUBBLE_STAGGER = 0.032;
@@ -101,36 +104,31 @@ export default function Hero() {
       el.style.transform = `translateY(calc(-50% + ${y.toFixed(1)}px)) scale(${scale.toFixed(3)})`;
     });
 
-    // 2. The Core 3D projected tag
+    // 2. The Core 3D projected tag — permanently hidden.
+    // The 3D extruded mark on the tower facade (rendered by cinema-engine) is the sole
+    // ADRIG identity element in the scene. The DOM overlay caused a visible "second logo"
+    // artefact as the camera-bias shift moved the tower across the screen.
     const cinema = cinemaRef.current;
-    if (tagCoreRef.current && cinema) {
-      const el = tagCoreRef.current;
-      const L = cinema.labels.core;
-      const lin = ease(range(t, 0.42, 0.48));
-      const lout = ease(range(t, 0.54, 0.62));
-      const lv = lin * (1 - lout);
-      if (L && L.vis && lv > 0.002) {
-        el.style.opacity = String(lv);
-        el.style.transform = `translate(-50%,-50%) translate(${L.x.toFixed(1)}px,${L.y.toFixed(1)}px) scale(${(0.92 + lv * 0.08).toFixed(3)})`;
-        el.style.filter = `blur(${((1 - lin) * 6 + lout * 8).toFixed(2)}px)`;
-      } else {
-        el.style.opacity = "0";
-      }
+    if (tagCoreRef.current) {
+      tagCoreRef.current.style.opacity = "0";
     }
 
     // 3. Final editorial composition (headline, subtext, CTAs)
     const f0 = 0.66;
-    let anyFinalVisible = false;
     finalRefs.current.forEach((el, k) => {
       if (!el) return;
       const fv = ease(range(t, f0 + k * 0.03, f0 + 0.10 + k * 0.03));
       el.style.opacity = String(fv);
       el.style.transform = `translateY(${((1 - fv) * 24).toFixed(1)}px)`;
-      if (fv > 0.05) anyFinalVisible = true;
     });
 
+    // The site navigation belongs to the page, not to the film. It is held back until the
+    // scroll-driven hero has played all the way through — the city assembled, the mark lit
+    // on the tower and the editorial composition settled — so nothing crosses the story.
+    const storyComplete = t >= HERO_COMPLETE_AT;
+
     if (typeof document !== "undefined") {
-      if (anyFinalVisible) {
+      if (storyComplete) {
         if (document.documentElement.dataset.heroRevealed !== "true") {
           document.documentElement.dataset.heroRevealed = "true";
           window.dispatchEvent(new CustomEvent("adrig-hero-revealed"));

@@ -174,9 +174,9 @@ body {
 
 /* =================================================================== hero
    Ported from the approved hero.html "Industry City" trailer. The engine
-   (cinema-engine.ts) is driven by an autoplay clock instead of scroll — the
-   scene assembles itself once, like a video, and holds on the resolved
-   frame. Fixed 100svh, no scroll track, no pinning. */
+   (cinema-engine.ts) is scrubbed by scroll: a 320vh track with a sticky
+   100svh stage, where scroll position is the 0..1 timeline. The site nav
+   stays off screen until that timeline reaches its end. */
 
 .hero-scroll-track {
   position: relative;
@@ -202,7 +202,8 @@ body {
 
 /* Scrim: protected text column on the left — strong enough to guarantee
    legibility of every letterform, but the illustration stays visible at right.
-   The gradient stops at 55 vw so the city is fully visible in its right half. */
+   The gradient clears by 64 vw so the tower and its lit mark sit in open air, not
+   under a white wash. */
 .hero-scrim {
   position: absolute;
   inset: 0;
@@ -210,11 +211,11 @@ body {
   pointer-events: none;
   background: linear-gradient(90deg,
     rgba(247, 249, 252, .99) 0%,
-    rgba(247, 249, 252, .97) 22%,
-    rgba(247, 249, 252, .88) 38%,
-    rgba(247, 249, 252, .52) 50%,
-    rgba(247, 249, 252, .10) 60%,
-    rgba(247, 249, 252, 0)   68%);
+    rgba(247, 249, 252, .97) 20%,
+    rgba(247, 249, 252, .90) 36%,
+    rgba(247, 249, 252, .55) 46%,
+    rgba(247, 249, 252, .12) 56%,
+    rgba(247, 249, 252, 0)   64%);
 }
 @media (max-width: 900px) {
   .hero-scrim {
