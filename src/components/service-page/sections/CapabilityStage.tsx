@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 
 import { AnimatedBeam } from "@/components/ui/animated-beam";
+import { NodeIcon, isProductLabel } from "@/components/ds/node-icons";
+import { BadgeCheck } from "lucide-react";
 
 import type {
   CapabilityItem,
@@ -377,9 +379,12 @@ const Node = forwardRef<
     return (
       <div
         ref={ref}
-        className="relative z-20 flex min-h-[78px] min-w-[130px] max-w-[160px] items-center justify-center rounded-[18px] border border-[#1463FF]/40 bg-[#F4F7FF] px-4 text-center"
+        className="relative z-20 flex min-w-[130px] max-w-[170px] flex-col items-center justify-center gap-2 rounded-[18px] border border-[#1463FF]/40 bg-[#F4F7FF] px-4 py-4 text-center"
       >
-        <span className="text-xs font-semibold text-[#1463FF]">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--ds-accent)] text-white">
+          <BadgeCheck aria-hidden="true" className="h-4.5 w-4.5" />
+        </span>
+        <span className="text-[13px] font-semibold leading-tight text-[#1463FF]">
           {label}
         </span>
       </div>
@@ -389,9 +394,12 @@ const Node = forwardRef<
   return (
     <div
       ref={ref}
-      className="relative z-20 flex min-h-[58px] min-w-[110px] items-center justify-center rounded-[16px] border border-slate-200 bg-white px-4 text-center shadow-[0_7px_22px_rgba(15,23,42,0.035)]"
+      className="relative z-20 flex min-h-[52px] w-[168px] items-center gap-3 rounded-[14px] border border-slate-200 bg-white px-3 shadow-[0_7px_22px_rgba(15,23,42,0.035)]"
     >
-      <span className="text-[11px] font-medium text-slate-600">
+      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] ${isProductLabel(label) ? "border border-slate-200 bg-white" : "bg-[#EEF4FF]"}`}>
+        <NodeIcon label={label} className="h-4.5 w-4.5" />
+      </span>
+      <span className="text-[13px] font-medium leading-tight text-[var(--ds-ink)]">
         {label}
       </span>
     </div>
@@ -590,11 +598,11 @@ export function CapabilityStage({
   return (
     <section
       id="capabilities"
-      className="relative overflow-hidden border-b border-slate-200/70 bg-[#FAFCFF] py-20 sm:py-28"
+      className="ds-section"
     >
-      <Grid />
 
-      <div className="shell relative z-10 mx-auto max-w-7xl">
+
+      <div className="shell relative z-10">
         {/* INTRO */}
 
         <motion.div
@@ -614,16 +622,16 @@ export function CapabilityStage({
             duration: 0.75,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="mb-16 max-w-[950px]"
+          className="ds-head"
         >
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#1463FF]">
+          <p className="ds-eyebrow">
             Core capabilities
           </p>
 
-          <h2 className="mt-5 text-[clamp(3rem,5vw,5.8rem)] font-normal leading-[0.93] tracking-[-0.065em] text-slate-950">
-            Engineered capabilities.
-            <span className="block text-slate-500">
-              Visible as systems.
+          <h2 className="ds-h2 mt-5">
+            What we build.
+            <span className="block text-slate-400">
+              Each part solves one piece of the problem.
             </span>
           </h2>
         </motion.div>
@@ -670,7 +678,7 @@ export function CapabilityStage({
                     {active && (
                       <motion.div
                         layoutId="capability-active"
-                        className="absolute bottom-0 left-0 top-0 w-[3px] bg-[#1463FF]"
+                        className="absolute bottom-0 left-0 top-0 w-[3px] bg-[var(--ds-accent)]"
                         transition={{
                           duration: 0.35,
                           ease: [
@@ -695,20 +703,20 @@ export function CapabilityStage({
                       }}
                       className="grid grid-cols-[46px_1fr] gap-3"
                     >
-                      <span className="pt-1 font-mono text-[9px] text-[#1463FF]">
+                      <span className="ds-meta pt-1 tabular-nums text-[var(--ds-accent)]">
                         {String(
                           index + 1
-                        ).padStart(3, "0")}
+                        ).padStart(2, "0")}
                       </span>
 
                       <div>
-                        <h3 className="text-lg font-semibold leading-tight tracking-[-0.035em] text-slate-950 sm:text-xl">
+                        <h3 className="ds-title">
                           {
                             capability.title
                           }
                         </h3>
 
-                        <p className="mt-2 max-w-[440px] text-sm leading-6 text-slate-600">
+                        <p className="ds-body mt-2 max-w-[440px]">
                           {
                             capability.description
                           }
@@ -723,13 +731,13 @@ export function CapabilityStage({
 
           {/* RIGHT PANEL */}
 
-          <div className="overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-[0_25px_80px_rgba(15,23,42,0.045)]">
+          <div className="ds-card overflow-hidden">
             <div className="flex items-center justify-between border-b border-slate-200 px-6 py-5 sm:px-8">
-              <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-slate-400">
+              <span className="ds-meta">
                 System view
               </span>
 
-              <span className="font-mono text-[9px] text-[#1463FF]">
+              <span className="ds-meta tabular-nums text-[var(--ds-accent)]">
                 {String(
                   activeIndex + 1
                 ).padStart(2, "0")}
@@ -774,22 +782,22 @@ export function CapabilityStage({
 
                 <div className="grid gap-6 border-t border-slate-200 px-6 py-6 sm:grid-cols-[0.38fr_0.62fr] sm:px-8">
                   <div>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-400">
+                    <p className="ds-meta">
                       Performance
                     </p>
 
-                    <p className="mt-2 text-lg font-medium tracking-[-0.035em] text-[#1463FF]">
+                    <p className="ds-title mt-2 text-[var(--ds-accent)]">
                       {activeCapability.metrics ??
                         "Production ready"}
                     </p>
                   </div>
 
                   <div>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-400">
+                    <p className="ds-meta">
                       Operational outcome
                     </p>
 
-                    <p className="mt-2 text-sm leading-6 text-slate-700">
+                    <p className="ds-body mt-2">
                       {
                         activeCapability.outcome
                       }
@@ -802,15 +810,6 @@ export function CapabilityStage({
         </motion.div>
       </div>
     </section>
-  );
-}
-
-function Grid() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(20,99,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(20,99,255,0.035)_1px,transparent_1px)] [background-size:48px_48px]"
-    />
   );
 }
 

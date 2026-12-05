@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, stagger, useAnimate, useInView } from "motion/react";
+import { motion, stagger, useAnimate, useInView } from "framer-motion";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 

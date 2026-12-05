@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useId, useState, type RefObject } from "react"
-import { motion } from "motion/react"
+import { useEffect, useId, useRef, useState, type RefObject } from "react"
+import { motion, useInView } from "framer-motion"
 
 import { cn } from "@/lib/utils"
 
@@ -49,6 +49,10 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
   endYOffset = 0,
 }) => {
   const id = useId()
+  // The beam loops forever, so it only runs while it is near the viewport: off-screen
+  // beams would otherwise keep framer-motion's frame loop and style recalcs busy.
+  const svgRef = useRef<SVGSVGElement>(null)
+  const inView = useInView(svgRef, { margin: "200px" })
   const [pathD, setPathD] = useState("")
   const [svgDimensions, setSvgDimensions] = useState({ width: 0, height: 0 })
 
@@ -125,6 +129,7 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
 
   return (
     <svg
+      ref={svgRef}
       fill="none"
       width={svgDimensions.width}
       height={svgDimensions.height}
@@ -160,17 +165,21 @@ export const AnimatedBeam: React.FC<AnimatedBeamProps> = ({
             y1: "0%",
             y2: "0%",
           }}
-          animate={{
-            x1: gradientCoordinates.x1,
-            x2: gradientCoordinates.x2,
-            y1: gradientCoordinates.y1,
-            y2: gradientCoordinates.y2,
-          }}
+          animate={
+            inView
+              ? {
+                  x1: gradientCoordinates.x1,
+                  x2: gradientCoordinates.x2,
+                  y1: gradientCoordinates.y1,
+                  y2: gradientCoordinates.y2,
+                }
+              : { x1: "0%", x2: "0%", y1: "0%", y2: "0%" }
+          }
           transition={{
             delay,
             duration,
             ease: [0.16, 1, 0.3, 1], // https://easings.net/#easeOutExpo
-            repeat,
+            repeat: inView ? repeat : 0,
             repeatDelay,
           }}
         >

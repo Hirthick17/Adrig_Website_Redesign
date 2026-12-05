@@ -88,13 +88,13 @@ export function SlidingLogoMarquee({
       {enableBlur && (
         <>
           <div
-            className="pointer-events-none absolute inset-y-0 left-0 z-20 bg-gradient-to-r from-[#FAFCFF] via-[#FAFCFF]/80 to-transparent"
+            className="pointer-events-none absolute inset-y-0 left-0 z-20 bg-gradient-to-r from-[#F7F9FC] via-[#F7F9FC]/80 to-transparent"
             style={{
               width: `${Math.max(blurIntensity * 40, 80)}px`,
             }}
           />
           <div
-            className="pointer-events-none absolute inset-y-0 right-0 z-20 bg-gradient-to-l from-[#FAFCFF] via-[#FAFCFF]/80 to-transparent"
+            className="pointer-events-none absolute inset-y-0 right-0 z-20 bg-gradient-to-l from-[#F7F9FC] via-[#F7F9FC]/80 to-transparent"
             style={{
               width: `${Math.max(blurIntensity * 40, 80)}px`,
             }}

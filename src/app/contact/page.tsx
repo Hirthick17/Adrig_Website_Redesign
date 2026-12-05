@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import type { FormEvent } from "react";
+import CTASection from "@/components/ui/CTASection";
 import {
   ArrowUpRight,
   Check,
@@ -52,90 +52,36 @@ function ContactChannelsSection({
   return (
     <section
       id="contact"
-      className="
-        relative overflow-hidden
-        border-y border-[#DCE5F2]
-        bg-[#F7F9FC]
-        py-24 sm:py-28 lg:py-36
-      "
+      className="relative overflow-hidden pb-[var(--ds-section)] pt-32 sm:pt-40"
     >
       {/* -------------------------------------------------------------
           ADRIG GRID BACKGROUND
       ------------------------------------------------------------- */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute inset-0
-          bg-[linear-gradient(to_right,rgba(14,92,238,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(14,92,238,0.045)_1px,transparent_1px)]
-          bg-[size:72px_72px]
-          [mask-image:linear-gradient(to_bottom,transparent,#000_12%,#000_88%,transparent)]
-        "
-      />
 
-      <div
-        className="
-          relative z-10
-          mx-auto
-          w-full
-          max-w-[1560px]
-          px-6
-          sm:px-8
-          lg:px-12
-        "
-      >
+      <div className="shell relative z-10">
         {/* =========================================================
             INTRO
         ========================================================= */}
         <div
           className="
-            grid gap-10
-            border-b border-[#DCE5F2]
-            pb-14
-            lg:grid-cols-[0.42fr_1.58fr]
-            lg:items-end
-            lg:pb-16
+            grid gap-6 border-b border-[var(--ds-line)] pb-14 lg:pb-16
           "
         >
           <div>
-            <p
-              className="
-                text-[13px]
-                font-medium
-                tracking-[0.08em]
-                text-[#0E5CEE]
-              "
-            >
+            <p className="ds-eyebrow">
               Contact ADRIG
             </p>
           </div>
 
           <div>
-            <h2
-              className="
-                max-w-[1050px]
-                text-[clamp(3.1rem,5.4vw,6.4rem)]
-                font-normal
-                leading-[0.94]
-                tracking-[-0.065em]
-                text-[#0B1220]
-              "
-            >
+            <h1 className="ds-display contact-title max-w-[1050px]">
               Bring us the problem
-              <span className="block text-[#0E5CEE]">
+              <span className="ds-em block">
                 everyone keeps working around.
               </span>
-            </h2>
+            </h1>
 
-            <p
-              className="
-                mt-7 max-w-[690px]
-                text-[17px]
-                leading-8
-                tracking-[-0.015em]
-                text-slate-500
-                sm:text-lg
-              "
-            >
+            <p className="ds-lead mt-7 max-w-[690px]">
               Tell us what&apos;s slowing the team down. We&apos;ll help you
               figure out what should be automated, rebuilt, or simplified.
             </p>
@@ -197,14 +143,7 @@ function ContactChannelsSection({
 
               <a
                 href={`mailto:${email}`}
-                className="
-                  mt-3 block
-                  break-words
-                  text-[clamp(1.9rem,3vw,3.6rem)]
-                  font-medium
-                  leading-[1]
-                  tracking-[-0.045em]
-                "
+                className="ds-h3 mt-3 block break-words"
               >
                 {email}
               </a>
@@ -311,13 +250,7 @@ function ContactChannelsSection({
               </p>
 
               <h3
-                className="
-                  mt-3
-                  text-[clamp(2rem,2.7vw,3.1rem)]
-                  leading-[1]
-                  tracking-[-0.045em]
-                  text-[#0B1220]
-                "
+                className="ds-h3 mt-3"
               >
                 Chat with us.
               </h3>
@@ -378,13 +311,7 @@ function ContactChannelsSection({
               </p>
 
               <p
-                className="
-                  mt-3
-                  text-[clamp(1.9rem,2.6vw,3rem)]
-                  leading-[1]
-                  tracking-[-0.045em]
-                  text-[#0B1220]
-                "
+                className="ds-h3 mt-3"
               >
                 {phone}
               </p>
@@ -407,9 +334,7 @@ function ContactChannelsSection({
               min-h-[270px]
               overflow-hidden
               rounded-[30px]
-              bg-[#12263F]
-              p-8
-              text-white
+              bg-[var(--ds-accent-soft)] p-8 text-[var(--ds-ink)]
               transition-transform duration-300
               hover:-translate-y-1
               md:min-h-[300px]
@@ -427,7 +352,7 @@ function ContactChannelsSection({
                 h-[520px]
                 w-[520px]
                 rounded-full
-                border border-white/10
+                border border-[#1463FF]/15
               "
             />
 
@@ -440,7 +365,7 @@ function ContactChannelsSection({
                 h-[330px]
                 w-[330px]
                 rounded-full
-                border border-white/10
+                border border-[#1463FF]/15
               "
             />
 
@@ -451,24 +376,18 @@ function ContactChannelsSection({
                     flex h-12 w-12
                     items-center justify-center
                     rounded-full
-                    border border-white/15
-                    bg-white/10
+                    border border-[#1463FF]/15 bg-white text-[var(--ds-accent)]
                   "
                 >
                   <MapPin className="h-5 w-5" />
                 </div>
 
-                <p className="mt-12 text-[15px] text-white/50">
+                <p className="ds-meta mt-12">
                   Location
                 </p>
 
                 <h3
-                  className="
-                    mt-3
-                    text-[clamp(2.7rem,4.6vw,5.5rem)]
-                    leading-[0.95]
-                    tracking-[-0.055em]
-                  "
+                  className="ds-h2 mt-3"
                 >
                   {location}
                 </h3>
@@ -477,9 +396,7 @@ function ContactChannelsSection({
               <div
                 className="
                   inline-flex items-center gap-3
-                  text-[15px]
-                  font-medium
-                  text-white/80
+                  text-[15px] font-medium text-[var(--ds-accent)]
                 "
               >
                 Open in Google Maps
@@ -500,134 +417,93 @@ function ContactChannelsSection({
   );
 }
 
+const CONTACT_EMAIL = "contact@adrig.co.in";
+
 function ContactFormSection() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
 
-    setStatus("sending");
-    await new Promise((resolve) => window.setTimeout(resolve, 800));
+    // No form backend: hand the message to the visitor's mail client
+    // (Outlook on most business machines) as a ready-to-send draft.
+    const subject = `Project enquiry from ${name.trim()}`;
+    const body = `${message.trim()}\n\n${name.trim()}\n${email.trim()}`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setStatus("success");
   }
 
+  const field =
+    "mt-2 w-full rounded-[12px] border border-[var(--ds-line)] bg-white px-4 py-3 text-[15px] text-[var(--ds-ink)] outline-none transition-colors placeholder:text-slate-400 focus:border-[var(--ds-accent)] focus:ring-2 focus:ring-[var(--ds-accent-soft)]";
+
   return (
-    <section
-      id="contact-form"
-      className="relative w-full overflow-hidden bg-[#040E1E] px-4 py-20 sm:px-6 sm:py-28 lg:px-8"
-    >
-      <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
-        <div className="mb-12 flex flex-col gap-4 sm:mb-16 md:flex-row md:items-start md:gap-8">
-          <span className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-[#5B91F5]">
-            02.6
-          </span>
-          <div>
-            <h2 className="text-[clamp(2.6rem,5vw,5.2rem)] font-normal leading-[0.94] tracking-[-0.06em] text-white">
-              Contact — the close
-            </h2>
-            <p className="mt-4 max-w-[700px] text-base leading-7 text-slate-400 sm:text-lg">
-              Every path converges here, and this is the only place the site is allowed to ask directly. A split panel:
-              proof on the left, the form on the right, nothing else on the screen.
-            </p>
-          </div>
+    <section id="contact-form" className="ds-section scroll-mt-20 pt-0">
+      <div className="shell">
+        <div className="ds-head">
+          <p className="ds-eyebrow">Write to us</p>
+          <h2 className="ds-h2">
+            Tell us what <span className="ds-em">repeats.</span>
+          </h2>
+          <p className="ds-lead">
+            We&apos;ll tell you honestly whether it is worth automating, and
+            what it would take if it is.
+          </p>
         </div>
 
-        {/* Main Card Container */}
-        <div className="grid grid-cols-1 overflow-hidden rounded-[30px] border border-[#17325C] bg-[#071630] shadow-[0_30px_90px_rgba(2,9,22,0.85)] lg:grid-cols-12">
-          {/* Left Visual / Proof Panel */}
-          <div className="relative flex min-h-[480px] flex-col justify-end overflow-hidden bg-[#0B2A6B] p-6 sm:p-10 lg:col-span-6 lg:min-h-[620px] lg:p-12">
-            {/* Architectural Vector Scene */}
-            <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-              <svg
-                viewBox="0 0 520 640"
-                preserveAspectRatio="xMidYMid slice"
-                className="h-full w-full object-cover"
-              >
-                <defs>
-                  <pattern id="cxd" width="9" height="9" patternUnits="userSpaceOnUse">
-                    <circle cx="1.6" cy="1.6" r="1.6" fill="rgba(159,190,249,0.55)" />
-                  </pattern>
-                </defs>
-                <rect width="520" height="640" fill="#0B2A6B" />
-                <path
-                  d="M0 300 L120 190 L230 285 L330 175 L520 330 L520 640 L0 640Z"
-                  fill="url(#cxd)"
-                  opacity="0.6"
-                />
-                <path
-                  d="M0 380 L150 285 L270 360 L400 250 L520 340 L520 640 L0 640Z"
-                  fill="#123A8C"
-                  opacity="0.85"
-                />
-                <path
-                  d="M0 470 L170 385 L300 455 L430 370 L520 420 L520 640 L0 640Z"
-                  fill="#071C55"
-                />
-                <g stroke="rgba(159,190,249,0.4)" strokeWidth="1.2" fill="none">
-                  <path d="M0 470 L170 385 L300 455 L430 370 L520 420" />
-                  <path d="M0 380 L150 285 L270 360 L400 250 L520 340" />
-                </g>
-              </svg>
-            </div>
-
-            {/* Testimonial Quote Card */}
-            <figure className="relative z-10 rounded-[20px] border border-white/15 bg-[#051633]/85 p-6 sm:p-7 shadow-[0_16px_40px_rgba(0,0,0,0.4)] backdrop-blur-md">
-              <blockquote className="text-base font-semibold leading-relaxed text-white sm:text-lg">
-                “They didn&apos;t sell us AI. They asked what we did twice a day, and then made it stop.”
-              </blockquote>
-              <figcaption className="mt-5 flex items-center gap-3.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-[#122A54] font-mono text-xs font-semibold text-white">
-                  RP
-                </span>
-                <div className="text-xs">
-                  <span className="block font-semibold text-white">[ Real name ]</span>
-                  <span className="text-slate-400">[ Role ] · [ Company ]</span>
-                </div>
-              </figcaption>
-            </figure>
-          </div>
-
-          {/* Right Form Panel */}
-          <div className="relative z-10 flex flex-col justify-center bg-[#071630] p-6 sm:p-10 lg:col-span-6 lg:p-12">
-            {/* ADRIG Mark */}
-            <span className="mb-5 inline-block" aria-hidden="true">
-              <svg viewBox="163 178 274 244" fill="none" className="h-9 w-9">
-                <g stroke="#ffffff" strokeWidth="36" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M300 195 L180 405" />
-                  <path d="M300 195 L420 405" />
-                </g>
-                <path d="M247.5 345 H352.5" stroke="#5B91F5" strokeWidth="36" strokeLinecap="round" />
-              </svg>
-            </span>
-
-            <h3 className="text-3xl font-bold tracking-[-0.04em] text-white sm:text-4xl">
-              Contact us
-            </h3>
-
-            <p className="mt-3 text-sm leading-6 text-slate-400 sm:text-base">
-              Tell us what repeats. We will tell you honestly whether it is worth automating — and what it would cost if it is. Or email{" "}
+        <div className="ds-card grid overflow-hidden lg:grid-cols-12">
+          {/* What happens next */}
+          <div className="bg-[var(--ds-accent-soft)] p-6 sm:p-10 lg:col-span-5 lg:p-12">
+            <p className="ds-meta">What happens next</p>
+            <ol className="mt-8 space-y-8">
+              {[
+                ["We read it", "A person on the engineering team reads every message."],
+                ["We reply", "You get a reply about the problem itself, not a sales script."],
+                ["We map it", "If it is a fit, we map the workflow with you before anything is built."],
+              ].map(([title, body], i) => (
+                <li key={title} className="flex gap-5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-sm font-medium tabular-nums text-[var(--ds-accent)]">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="ds-title">{title}</h3>
+                    <p className="ds-body mt-1">{body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="ds-body mt-10">
+              Prefer email?{" "}
               <a
                 href="mailto:contact@adrig.co.in"
-                className="text-[#5B91F5] underline underline-offset-4 transition-colors hover:text-white"
+                className="text-[var(--ds-accent)] underline underline-offset-4"
               >
                 contact@adrig.co.in
               </a>
-              .
             </p>
+          </div>
 
+          {/* Form */}
+          <div className="p-6 sm:p-10 lg:col-span-7 lg:p-12">
             {status === "success" ? (
-              <div className="mt-8 rounded-[16px] border border-[#5B91F5]/30 bg-[#0C2248] p-7 text-center text-white">
-                <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#5B91F5]/20 text-lg font-bold text-[#5B91F5]">
+              <div className="flex h-full flex-col items-center justify-center py-10 text-center">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--ds-accent-soft)] text-lg text-[var(--ds-accent)]">
                   ✓
                 </span>
-                <h4 className="mt-3 text-xl font-medium">Message sent</h4>
-                <p className="mt-1.5 text-xs text-slate-300">
-                  We will review your inquiry and get back to you within one business day.
+                <h3 className="ds-h3 mt-4">Your email is ready</h3>
+                <p className="ds-body mt-2 max-w-[380px]">
+                  Your mail app (such as Outlook) has opened with the message
+                  filled in. Press send there and it reaches us at{" "}
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="text-[var(--ds-accent)] underline underline-offset-4"
+                  >
+                    {CONTACT_EMAIL}
+                  </a>
+                  .
                 </p>
                 <button
                   type="button"
@@ -637,15 +513,15 @@ function ContactFormSection() {
                     setMessage("");
                     setStatus("idle");
                   }}
-                  className="mt-4 text-xs font-semibold text-[#5B91F5] underline hover:text-white"
+                  className="ds-btn ds-btn--secondary mt-6"
                 >
                   Send another message
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="mt-7 space-y-4 sm:space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
-                  <label htmlFor="cxName" className="block text-xs font-semibold text-slate-300">
+                  <label htmlFor="cxName" className="ds-title block text-[15px]">
                     Name
                   </label>
                   <input
@@ -655,12 +531,11 @@ function ContactFormSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="mt-1.5 w-full rounded-[10px] border border-[#19335A] bg-[#0A1D3D] px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-[#5B91F5] focus:ring-1 focus:ring-[#5B91F5]"
+                    className={field}
                   />
                 </div>
-
                 <div>
-                  <label htmlFor="cxMail" className="block text-xs font-semibold text-slate-300">
+                  <label htmlFor="cxMail" className="ds-title block text-[15px]">
                     Work email
                   </label>
                   <input
@@ -670,31 +545,29 @@ function ContactFormSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="mt-1.5 w-full rounded-[10px] border border-[#19335A] bg-[#0A1D3D] px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-[#5B91F5] focus:ring-1 focus:ring-[#5B91F5]"
+                    className={field}
                   />
                 </div>
-
                 <div>
-                  <label htmlFor="cxMsg" className="block text-xs font-semibold text-slate-300">
+                  <label htmlFor="cxMsg" className="ds-title block text-[15px]">
                     What are you trying to fix?
                   </label>
                   <textarea
                     id="cxMsg"
-                    rows={4}
+                    rows={5}
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="The problem, not the spec."
-                    className="mt-1.5 w-full resize-none rounded-[10px] border border-[#19335A] bg-[#0A1D3D] px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-[#5B91F5] focus:ring-1 focus:ring-[#5B91F5]"
+                    className={`${field} resize-none`}
                   />
                 </div>
-
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="mt-3 flex min-h-[48px] w-full items-center justify-center rounded-[10px] bg-white px-6 text-sm font-semibold text-[#071630] shadow-[0_12px_30px_rgba(255,255,255,0.12)] transition-all duration-300 hover:bg-[#5B91F5] hover:text-white disabled:cursor-wait disabled:opacity-60"
+                  className="ds-btn ds-btn--primary w-full justify-center disabled:cursor-wait disabled:opacity-60"
                 >
-                  {status === "sending" ? "Sending message..." : "Send message"}
+                  {status === "sending" ? "Sending…" : "Send message"}
                 </button>
               </form>
             )}
@@ -730,49 +603,8 @@ const FAQ = [
 
 export default function ContactPage() {
   return (
-    <main className="overflow-x-clip bg-[#F8FBFF] text-slate-950">
-      <section className="relative flex min-h-[92svh] w-full items-center justify-center overflow-hidden bg-[#06162F] text-white">
-        <Image
-          src="/images/contact/contact-bg.webp"
-          alt="ADRIG AI Technologies"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-
-        <div className="absolute inset-0 bg-[#06162F]/60" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#06162F]/80" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_12%,rgba(0,0,0,0.50)_100%)]" />
-
-        <div className="shell relative z-10 flex min-h-[92svh] items-center justify-center py-24 sm:py-28">
-          <div className="mx-auto flex w-full max-w-[1180px] flex-col items-center text-center">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-blue-200 sm:text-xs">
-              Contact ADRIG
-            </p>
-
-            <h1 className="contact-title mt-7 max-w-[1150px] text-[clamp(3.6rem,7.4vw,8.4rem)] font-normal leading-[0.88] tracking-[-0.07em] text-white">
-              Tell us the real problem.
-              <span className="block text-[#75A8FF]">
-                We&apos;ll take it from there.
-              </span>
-            </h1>
-
-            <p className="mt-9 max-w-[760px] text-base leading-8 text-white/75 sm:text-lg lg:text-xl">
-              You don&apos;t need a perfect scope document. Tell us what is
-              slowing you down, what is not working, or what you want to build.
-              We&apos;ll turn the problem into a clear path forward.
-            </p>
-
-            <a
-              href="#contact-form"
-              className="mt-10 inline-flex min-h-[52px] items-center justify-center rounded-full bg-white px-7 text-sm font-semibold text-[#06162F] transition-transform duration-300 hover:-translate-y-0.5"
-            >
-              Start a conversation →
-            </a>
-          </div>
-        </div>
-      </section>
+    <main className="overflow-x-clip text-slate-950">
+      
 
       {/* Redesigned Contact Channels Grid */}
       <ContactChannelsSection />
@@ -780,14 +612,14 @@ export default function ContactPage() {
       {/* Split-Panel Contact Close */}
       <ContactFormSection />
 
-      <section className="border-y border-slate-200/70 bg-[#F8FBFF] py-20 sm:py-28">
+      <section className="ds-section">
         <div className="shell grid gap-12 lg:grid-cols-[0.65fr_1.35fr] lg:gap-[8vw]">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#1463FF]">
+            <p className="ds-eyebrow">
               Before you send
             </p>
 
-            <h2 className="mt-6 text-[clamp(3rem,4.6vw,5.3rem)] leading-[0.93] tracking-[-0.06em]">
+            <h2 className="ds-h2 mt-6">
               Questions we get
               <span className="block text-[#1463FF]">
                 before the first call.
@@ -823,33 +655,12 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[#06162F] py-24 text-white sm:py-32">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(circle at 82% 18%,rgba(52,119,255,.30),transparent 35%)",
-          }}
-        />
-
-        <div className="shell relative z-10">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-blue-300">
-            No polished brief required
-          </p>
-          <h2 className="mt-6 max-w-[1100px] text-[clamp(3.6rem,6.5vw,7.4rem)] leading-[0.88] tracking-[-0.07em]">
-            Bring the messy version.
-            <span className="block text-[#75A8FF]">
-              That&apos;s usually where the useful work starts.
-            </span>
-          </h2>
-          <a
-            href="#contact-form"
-            className="mt-10 inline-flex min-h-[52px] items-center gap-4 rounded-full bg-white px-6 text-sm font-semibold text-[#06162F]"
-          >
-            Start the conversation →
-          </a>
-        </div>
-      </section>
+      <CTASection
+        title="Bring the messy version."
+        description="That's usually where the useful work starts. No polished brief required."
+        primary={{ label: "Start the conversation", href: "#contact-form" }}
+        secondary={null}
+      />
 
       <style jsx global>{`
         .contact-title {

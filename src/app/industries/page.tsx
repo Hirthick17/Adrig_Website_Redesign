@@ -4,6 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import CTASection from "@/components/ui/CTASection";
+import { WORK_DEMO_SHORT } from "@/content/work-images";
 import {
   Train,
   Factory,
@@ -71,7 +73,7 @@ const SECTORS: IndustryDetail[] = [
     ],
     caseStudyName: "Southern Railways RBMS & AI Rule Clarifier",
     caseStudyHref: "/work/southern-railways",
-    image: "/images/work/RBMS.png",
+    image: "/images/work/southern-railways/cover.webp",
   },
   {
     id: "manufacturing",
@@ -98,7 +100,7 @@ const SECTORS: IndustryDetail[] = [
     ],
     caseStudyName: "Dagala Industrial Analytics",
     caseStudyHref: "/work/dagala-analytics",
-    image: "/images/work/dagala-analysis.png",
+    image: "/images/work/dagala-analytics/cover.webp",
   },
   {
     id: "fintech",
@@ -125,7 +127,7 @@ const SECTORS: IndustryDetail[] = [
     ],
     caseStudyName: "BillsApp Automated Financial Systems",
     caseStudyHref: "/work/billsapp",
-    image: "/images/work/Billsapp.png",
+    image: "/images/work/billsapp/cover.webp",
   },
   {
     id: "healthcare",
@@ -152,7 +154,7 @@ const SECTORS: IndustryDetail[] = [
     ],
     caseStudyName: "Miporis Healthcare Coordination",
     caseStudyHref: "/work/miporis",
-    image: "/images/work/miporis.png",
+    image: "/images/work/miporis/cover.webp",
   },
   {
     id: "logistics",
@@ -179,7 +181,7 @@ const SECTORS: IndustryDetail[] = [
     ],
     caseStudyName: "Track-On Fleet Intelligence",
     caseStudyHref: "/work/track-on",
-    image: "/images/work/track-on.png",
+    image: "/images/work/trackon/cover.webp",
   },
   {
     id: "enterprise",
@@ -206,7 +208,7 @@ const SECTORS: IndustryDetail[] = [
     ],
     caseStudyName: "Barron Tech-Serve Enterprise Platform",
     caseStudyHref: "/work/barron-tech-serve",
-    image: "/images/work/Barron-tech.png",
+    image: "/images/work/barron-tech-serve/cover.webp",
   },
 ];
 
@@ -291,123 +293,89 @@ export default function IndustriesPage() {
   };
 
   return (
-    <main className="overflow-x-clip bg-[#F7F9FC] text-[#07111F] [font-family:Inter,ui-sans-serif,system-ui,sans-serif]">
+    <main className="overflow-x-clip text-[#07111F]">
       {/* ================================================================= */}
       {/* 01 — HERO SECTION                                                */}
       {/* ================================================================= */}
-      <section className="relative overflow-hidden border-b border-[#D9E2EE] bg-white pb-16 pt-32 sm:pb-24 sm:pt-40 lg:pb-28 lg:pt-44">
-        {/* Technical Blueprint Grid */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(20,99,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(20,99,255,0.04)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_80%_65%_at_50%_40%,#000_65%,transparent_100%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-32 left-1/2 h-[520px] w-[800px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(20,99,255,0.08)_0%,transparent_70%)] blur-3xl"
-        />
-
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-4xl text-center">
-            {/* Eyebrow badge */}
+      <section className="relative pb-16 pt-32 sm:pb-20 sm:pt-36 lg:pb-24 lg:pt-40">
+        <div className="shell">
+          <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-[5vw]">
+            {/* Copy */}
             <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#CFE0FF] bg-[#F3F7FF] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#0D4FD7]"
-            >
-              <Cpu className="h-3.5 w-3.5 text-[#1463FF]" />
-              <span>Sector-Specific Operational Intelligence</span>
-            </motion.div>
-
-            {/* Display Headline */}
-            <motion.h1
               initial={reduceMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="mt-6 text-[clamp(2.5rem,5.2vw,4.5rem)] font-normal leading-[1.02] tracking-[-0.045em] text-[#07111F]"
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
-              Engineering intelligent systems built for{" "}
-              <span className="font-semibold text-[#1463FF]">
-                your industry's exact reality.
-              </span>
-            </motion.h1>
-
-            {/* Supporting paragraph */}
-            <motion.p
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="mx-auto mt-6 max-w-2xl text-base leading-[1.65] text-[#52627A] sm:text-lg sm:leading-[1.7]"
-            >
-              Generic software fails when operations have statutory regulations,
-              physical workflows, and zero tolerance for failure. We engineer
-              custom platforms around your operating rulebook.
-            </motion.p>
-
-            {/* CTAs */}
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
-            >
-              <Link
-                href="/contact"
-                className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#071A33] px-7 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(7,26,51,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1463FF]"
-              >
-                <span>Discuss your operation</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <a
-                href="#sector-showcase"
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#D9E2EE] bg-white px-7 text-sm font-semibold text-[#07111F] shadow-sm transition-all duration-200 hover:border-[#1463FF] hover:text-[#1463FF]"
-              >
-                Explore 6 Core Sectors
-              </a>
+              <p className="ds-eyebrow">Industries</p>
+              <h1 className="ds-display mt-5">Systems built for your industry&apos;s exact reality.</h1>
+              <p className="ds-lead mt-6 max-w-[560px]">
+                Generic software fails when operations have statutory rules, physical workflows and no room for
+                failure. We build custom platforms around your operating rulebook.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/contact" className="group ds-btn ds-btn--primary">
+                  Discuss your operation
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+                <a href="#sector-showcase" className="ds-btn ds-btn--secondary">
+                  See all {SECTORS.length} sectors
+                </a>
+              </div>
             </motion.div>
-          </div>
 
-          {/* Quick Sector Filter Chips */}
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-14 sm:mt-16"
-          >
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-              {SECTORS.map((sector) => {
-                const IconComponent = sector.icon;
-                const isActive = activeSector === sector.id;
-                return (
-                  <button
-                    key={sector.id}
-                    onClick={() => scrollToSector(sector.id)}
-                    className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${
-                      isActive
-                        ? "bg-[#071A33] text-white shadow-md"
-                        : "border border-[#D9E2EE] bg-white text-[#52627A] hover:border-[#1463FF] hover:text-[#1463FF]"
-                    }`}
-                  >
-                    <IconComponent className={`h-3.5 w-3.5 ${isActive ? "text-[#1463FF]" : "text-[#52627A]"}`} />
-                    <span>{sector.name}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </motion.div>
+            {/* Sector index: one row per sector, jumps to its detail */}
+            <motion.nav
+              aria-label="Sectors"
+              initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="ds-card overflow-hidden p-2"
+            >
+              <ul>
+                {SECTORS.map((sector) => {
+                  const IconComponent = sector.icon;
+                  const isActive = activeSector === sector.id;
+                  return (
+                    <li key={sector.id}>
+                      <button
+                        type="button"
+                        onClick={() => scrollToSector(sector.id)}
+                        className={`group flex w-full items-center gap-4 rounded-[14px] px-4 py-3.5 text-left transition-colors duration-200 ${
+                          isActive ? "bg-[#EEF4FF]" : "hover:bg-[#F5F8FD]"
+                        }`}
+                      >
+                        <span
+                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] transition-colors duration-200 ${
+                            isActive ? "bg-[var(--ds-accent)] text-white" : "bg-[#EAF2FF] text-[var(--ds-accent)]"
+                          }`}
+                        >
+                          <IconComponent className="h-5 w-5" strokeWidth={1.7} />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[15.5px] font-medium tracking-[-0.01em] text-[var(--ds-ink)]">{sector.name}</span>
+                          <span className="block truncate text-[13px] text-[var(--ds-text)]">{sector.tagline}</span>
+                        </span>
+                        <ArrowRight className="h-4 w-4 shrink-0 text-[var(--ds-accent)] opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </motion.nav>
+          </div>
         </div>
       </section>
 
       {/* ================================================================= */}
       {/* 02 — THE CORE INDUSTRY REALITY FRAMEWORK                          */}
       {/* ================================================================= */}
-      <section className="relative border-b border-[#D9E2EE] bg-[#F7F9FC] py-16 sm:py-20 lg:py-24">
+      <section className="relative py-16 sm:py-20 lg:py-24">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#1463FF]">
+            <span className="ds-eyebrow">
               Operational Reality
             </span>
-            <h2 className="mt-3 text-[clamp(2rem,3.4vw,3rem)] font-normal leading-[1.08] tracking-[-0.035em] text-[#07111F]">
+            <h2 className="ds-h3 mt-3">
               Your industry is <span className="font-semibold text-[#071A33]">not a generic template.</span>
             </h2>
             <p className="mt-4 text-base leading-[1.65] text-[#52627A]">
@@ -455,10 +423,10 @@ export default function IndustriesPage() {
       <section id="sector-showcase" className="relative py-16 sm:py-20 lg:py-24">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#1463FF]">
+            <span className="ds-eyebrow">
               Sector Capabilities
             </span>
-            <h2 className="mt-3 text-[clamp(2.2rem,3.8vw,3.4rem)] font-normal leading-[1.06] tracking-[-0.04em] text-[#07111F]">
+            <h2 className="ds-h2 mt-3">
               Proven systems engineered across <span className="font-semibold text-[#1463FF]">mission-critical sectors.</span>
             </h2>
             <p className="mt-4 text-base leading-[1.65] text-[#52627A]">
@@ -491,7 +459,7 @@ export default function IndustriesPage() {
                             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F3F7FF] text-[#1463FF]">
                               <SectorIcon className="h-4 w-4" />
                             </div>
-                            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#0D4FD7]">
+                            <span className="ds-eyebrow">
                               {sector.name}
                             </span>
                           </div>
@@ -501,7 +469,7 @@ export default function IndustriesPage() {
                         </div>
 
                         {/* Headline */}
-                        <h3 className="mt-5 text-[clamp(1.5rem,2.2vw,2.15rem)] font-normal leading-[1.14] tracking-[-0.035em] text-[#07111F]">
+                        <h3 className="ds-h3 mt-5">
                           {sector.headline}
                         </h3>
 
@@ -568,18 +536,19 @@ export default function IndustriesPage() {
                         isEven ? "lg:order-2 lg:border-l" : "lg:order-1 lg:border-r"
                       }`}
                     >
-                      <div className="relative flex h-full w-full flex-col justify-between overflow-hidden p-6 sm:p-8">
+                      <div className="relative flex h-full w-full flex-col justify-center overflow-hidden p-6 sm:p-8">
                         {/* Background Image Container */}
-                        <div className="relative h-[220px] w-full overflow-hidden rounded-[20px] border border-white/10 bg-slate-900 shadow-2xl sm:h-[280px] lg:h-[320px]">
+                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] border border-white/10 bg-slate-900 shadow-2xl">
                           <Image
                             src={sector.image}
-                            alt={`${sector.name} operational screenshot`}
+                            alt={`${sector.name}: illustrative project scene`}
                             fill
                             sizes="(max-width: 1024px) 100vw, 40vw"
-                            className="object-cover object-top transition-transform duration-500 hover:scale-105"
+                            className="object-cover transition-transform duration-500 hover:scale-[1.03]"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-[#071A33]/80 via-transparent to-transparent" />
                         </div>
+                        <p className="mt-2 text-[12px] text-white/55">{WORK_DEMO_SHORT}</p>
 
                         {/* Live Architecture Status Badge */}
                         <div className="mt-4 flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3 backdrop-blur-md">
@@ -606,13 +575,13 @@ export default function IndustriesPage() {
       {/* ================================================================= */}
       {/* 04 — CROSS-INDUSTRY MATRIX: WHAT CHANGES VS CONSTANTS             */}
       {/* ================================================================= */}
-      <section className="relative border-y border-[#D9E2EE] bg-white py-16 sm:py-20 lg:py-24">
+      <section className="relative py-16 sm:py-20 lg:py-24">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#1463FF]">
+            <span className="ds-eyebrow">
               Engineering Discipline
             </span>
-            <h2 className="mt-3 text-[clamp(2rem,3.4vw,3rem)] font-normal leading-[1.08] tracking-[-0.035em] text-[#07111F]">
+            <h2 className="ds-h3 mt-3">
               Different operational realities.{" "}
               <span className="font-semibold text-[#1463FF]">
                 Same engineering rigor.
@@ -627,7 +596,7 @@ export default function IndustriesPage() {
             {/* Left Card: What Changes (Navy Surface) */}
             <div className="relative overflow-hidden rounded-[28px] border border-[#0B213F] bg-[#071A33] p-7 text-white shadow-xl sm:p-9">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#6EA2FF]">
+                <span className="text-[13px] font-medium text-[#6EA2FF]">
                   Variables By Sector
                 </span>
                 <span className="text-xs font-mono text-white/50">WHAT CHANGES</span>
@@ -656,7 +625,7 @@ export default function IndustriesPage() {
             {/* Right Card: What Stays Constant (Clean White Surface) */}
             <div className="relative overflow-hidden rounded-[28px] border border-[#D9E2EE] bg-[#F7F9FC] p-7 shadow-xl sm:p-9">
               <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-                <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#1463FF]">
+                <span className="ds-eyebrow">
                   ADRIG Standard
                 </span>
                 <span className="text-xs font-mono text-[#52627A]">WHAT STAYS CONSTANT</span>
@@ -688,13 +657,13 @@ export default function IndustriesPage() {
       {/* ================================================================= */}
       {/* 05 — THE 4-STAGE ENGAGEMENT METHODOLOGY                           */}
       {/* ================================================================= */}
-      <section className="relative bg-[#F7F9FC] py-16 sm:py-20 lg:py-24">
+      <section className="relative py-16 sm:py-20 lg:py-24">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#1463FF]">
+            <span className="ds-eyebrow">
               Engagement Methodology
             </span>
-            <h2 className="mt-3 text-[clamp(2rem,3.4vw,3rem)] font-normal leading-[1.08] tracking-[-0.035em] text-[#07111F]">
+            <h2 className="ds-h3 mt-3">
               How we engineer for <span className="font-semibold text-[#071A33]">your operational domain.</span>
             </h2>
             <p className="mt-4 text-base leading-[1.65] text-[#52627A]">
@@ -724,7 +693,7 @@ export default function IndustriesPage() {
                   </p>
                 </div>
                 <div className="mt-6 border-t border-slate-100 pt-3">
-                  <span className="text-[11px] font-mono uppercase text-[#52627A]">
+                  <span className="ds-meta text-[#52627A]">
                     PHASE {step.step} / 04
                   </span>
                 </div>
@@ -737,52 +706,12 @@ export default function IndustriesPage() {
       {/* ================================================================= */}
       {/* 06 — FINAL HIGH-CONVICTION CTA                                    */}
       {/* ================================================================= */}
-      <section className="relative bg-[#071A33] py-20 sm:py-24 text-white">
-        {/* Subtle grid line work */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:48px_48px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[450px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(20,99,255,0.15)_0%,transparent_70%)] blur-3xl"
-        />
-
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <div className="mx-auto max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#6EA2FF]">
-              Engineering Consultation
-            </span>
-
-            <h2 className="mt-6 text-[clamp(2.4rem,4.5vw,4rem)] font-normal leading-[1.05] tracking-[-0.04em] text-white">
-              Tell us how your operation{" "}
-              <span className="font-semibold text-[#6EA2FF]">actually works.</span>
-            </h2>
-
-            <p className="mt-6 text-base leading-[1.7] text-white/75 sm:text-lg">
-              Bring the workflow, constraints, regulation, and operational problem.
-              We’ll determine what the right system should look like — and whether
-              we are the right engineering partner to build it.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex min-h-[50px] items-center gap-2.5 rounded-full bg-[#1463FF] px-8 text-sm font-semibold text-white shadow-[0_10px_25px_rgba(20,99,255,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-[#071A33]"
-              >
-                <span>Discuss your operation</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/work"
-                className="inline-flex min-h-[50px] items-center gap-2 rounded-full border border-white/20 bg-white/5 px-8 text-sm font-semibold text-white backdrop-blur-md transition-all duration-200 hover:border-white hover:bg-white/10"
-              >
-                View our client work
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CTASection
+        title="Tell us how your operation actually works."
+        description="Bring the workflow, constraints and operational problem. We'll work out what the right system looks like."
+        primary={{ label: "Discuss your operation", href: "/contact" }}
+        secondary={{ label: "View our client work", href: "/work" }}
+      />
     </main>
   );
 }

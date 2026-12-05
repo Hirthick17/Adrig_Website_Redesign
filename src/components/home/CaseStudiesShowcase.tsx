@@ -6,47 +6,48 @@ import { ArrowUpRight } from "lucide-react";
 import { LayoutGrid } from "../ui/layout-grid";
 import { InteractiveHoverButton } from "@/registry/magicui/interactive-hover-button";
 import { WORK_ITEMS } from "@/lib/site-data";
+import { WORK_DEMO_NOTE } from "@/content/work-images";
 
 
 const CASE_STUDY_ASSETS = [
   {
     keywords: ["southern-railways", "rbms", "rail", "railway", "train", "metro", "transport"],
-    image: "/images/work/RBMS.png",
+    image: "/images/work/southern-railways/cover.webp",
     label: "RBMS Railway Intelligence",
   },
   {
     keywords: ["rail-rules", "clarifier", "classifier", "rule", "rail rules"],
-    image: "/images/work/ai-rule-classifier.png",
+    image: "/images/work/rail-rules/cover.webp",
     label: "AI Rule Clarifier",
   },
   {
     keywords: ["trackon", "track-on", "track on", "tracking"],
-    image: "/images/work/track-on.png",
+    image: "/images/work/trackon/cover.webp",
     label: "TrackOn Operations",
   },
   {
     keywords: ["dagala-analytics", "dagala analysis", "analytics", "forecasting", "predictive"],
-    image: "/images/work/dagala-analysis.png",
+    image: "/images/work/dagala-analytics/cover.webp",
     label: "Dagala Analytics",
   },
   {
     keywords: ["dagala", "platform", "operations"],
-    image: "/images/work/dagala.png",
+    image: "/images/work/dagala/cover.webp",
     label: "Dagala Platform",
   },
   {
     keywords: ["miporis", "decision", "telemetry"],
-    image: "/images/work/miporis.png",
+    image: "/images/work/miporis/cover.webp",
     label: "Miporis Analytics",
   },
   {
     keywords: ["barron-tech-serve", "barron", "fintech", "mobile"],
-    image: "/images/work/Barron-tech.png",
+    image: "/images/work/barron-tech-serve/cover.webp",
     label: "Barron Tech Serve",
   },
   {
     keywords: ["billsapp", "billing", "invoice", "finance", "saas"],
-    image: "/images/work/Billsapp.png",
+    image: "/images/work/billsapp/cover.webp",
     label: "Billsapp Enterprise",
   },
 ];
@@ -193,8 +194,7 @@ export function CaseStudiesShowcase() {
         >
           <div className="pointer-events-none">
             <h2
-              className="
-                text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-slate-950 leading-[1.08] max-w-4xl mx-auto font-sans"
+              className="ds-h2 max-w-4xl mx-auto font-sans"
             >
               Work built around
               real operations.
@@ -219,6 +219,8 @@ export function CaseStudiesShowcase() {
         >
           <LayoutGrid cards={cards} />
         </div>
+
+        <p className="mt-4 px-1 text-[13px] text-[#8A97AD]">{WORK_DEMO_NOTE}</p>
 
         <div className="mt-6 flex justify-end md:hidden">
           <Link

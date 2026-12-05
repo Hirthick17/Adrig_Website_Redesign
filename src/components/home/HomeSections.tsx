@@ -6,7 +6,6 @@ import StrengthsFullScreenHero from "@/components/home/StrengthsFullScreenHero";
 import ProductsCarousel from "@/components/home/ProductsCarousel";
 import AdrigProcessSection from "@/components/sections/AdrigProcessSection";
 import { CaseStudiesShowcase } from "@/components/home/CaseStudiesShowcase";
-import { BackgroundLines } from "@/components/ui/background-lines";
 import { AnimatedTestimonials } from "@/components/ui/animated-testimonials";
 import { ArrowRight } from "lucide-react";
 import { InteractiveHoverButton } from "@/registry/magicui/interactive-hover-button";
@@ -132,32 +131,33 @@ export function TestimonialsSection() {
 }
 
 /* ============================================================ INDUSTRIES */
-import { Heading, Paragraph, Price, PricingWrapper } from "@/components/ui/pricing";
+import Link from "next/link";
+import { HeartPulse, Landmark, TrainFront, Truck, type LucideIcon } from "lucide-react";
 
-const FEATURED_INDUSTRIES = [
+const FEATURED_INDUSTRIES: { icon: LucideIcon; title: string; description: string; href: string }[] = [
   {
-    sector: "",
+    icon: TrainFront,
     title: "Railways & Mobility",
     description:
       "Autonomous block management, real-time telemetry, and predictive maintenance for high-traffic transport corridors.",
     href: "/industries",
   },
   {
-    sector: "",
+    icon: HeartPulse,
     title: "Clinical AI & Healthcare",
     description:
       "Air-gapped clinical knowledge retrieval, HIPAA-compliant patient triage, and automated multi-modal record synthesis.",
     href: "/industries",
   },
   {
-    sector: "",
+    icon: Landmark,
     title: "Financial Ledgers & Banking",
     description:
       "High-throughput transaction validation, autonomous compliance audits, and sovereign event ledgers.",
     href: "/industries",
   },
   {
-    sector: "",
+    icon: Truck,
     title: "Smart Logistics & Retail",
     description:
       "Sub-second ERP event routing, machine anomaly detection, and automated multimodal order dispatching.",
@@ -167,45 +167,35 @@ const FEATURED_INDUSTRIES = [
 
 export function IndustriesSection() {
   return (
-    <section
-      id="industries"
-      className="relative border-b border-slate-200/60 overflow-hidden"
-    >
-      <BackgroundLines className="w-full py-20 sm:py-28 bg-transparent">
-        <div className="shell relative z-10">
-          <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
-            <SectionHeading
-              title="Domain expertise across mission-critical sectors"
-            />
-            <InteractiveHoverButton
-              variant="secondary"
-              onClick={() => window.location.href = '/industries'}
-              className="text-[14px]"
-            >
-              <span>Explore all industries</span>
-              <ArrowRight className="w-4 h-4" />
-            </InteractiveHoverButton>
+    <section id="industries" className="ds-section">
+      <div className="shell">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="ds-eyebrow">Industries</p>
+            <h2 className="ds-h2 mt-5 max-w-[820px]">Domain expertise across mission-critical sectors.</h2>
           </div>
-
-          {/* PricingWrapper Crosses Grid with Motion */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {FEATURED_INDUSTRIES.map((ind) => (
-              <PricingWrapper
-                key={ind.title}
-                type="crosses"
-                contactHref={ind.href}
-                className="bg-white/95 backdrop-blur-xl"
-              >
-                <Heading>{ind.sector}</Heading>
-                <Price>{ind.title}</Price>
-                <Paragraph>{ind.description}</Paragraph>
-              </PricingWrapper>
-            ))}
-          </div>
-
-    
+          <Link href="/industries" className="group ds-btn ds-btn--secondary">
+            Explore all industries
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
-      </BackgroundLines>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {FEATURED_INDUSTRIES.map(({ icon: Icon, title, description, href }) => (
+            <Link key={title} href={href} className="group ds-card ds-card--interactive flex flex-col p-7">
+              <span className="flex h-12 w-12 items-center justify-center rounded-[12px] bg-[#EAF2FF] text-[var(--ds-accent)]">
+                <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.7} />
+              </span>
+              <h3 className="ds-title mt-6">{title}</h3>
+              <p className="ds-body mt-3 flex-1">{description}</p>
+              <span className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ds-accent)]">
+                Explore solutions
+                <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

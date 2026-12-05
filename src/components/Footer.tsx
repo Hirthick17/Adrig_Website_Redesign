@@ -62,7 +62,7 @@ export default function Footer() {
 
             <Link
               href="/contact"
-              className="group inline-flex min-h-[52px] w-fit items-center gap-4 rounded-full bg-[#08172D] px-6 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1463FF]"
+              className="ds-btn ds-btn--primary group w-fit"
             >
               <span>Let&apos;s Talk</span>
 

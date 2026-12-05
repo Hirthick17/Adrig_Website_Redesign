@@ -23,12 +23,6 @@ export type CapabilityItem = {
   metrics?: string;
 };
 
-export type ArchitectureNode = {
-  id: string;
-  label: string;
-  description: string;
-};
-
 export type UseCaseItem = {
   title: string;
   description: string;
@@ -65,10 +59,6 @@ export type ServiceConfig = {
     steps: ProblemStep[];
   };
   capabilities: CapabilityItem[];
-  architecture: {
-    title: string;
-    nodes: ArchitectureNode[];
-  };
   useCases: UseCaseItem[];
   proof?: ProofData;
 };
@@ -149,28 +139,18 @@ export const chatbotService: ServiceConfig = {
       metrics: "64% autonomous resolution rate",
     },
   ],
-  architecture: {
-    title: "From raw documentation to verified real-time answers.",
-    nodes: [
-      { id: "input", label: "Omnichannel Input", description: "WhatsApp, Web, or Slack query" },
-      { id: "intent", label: "Intent Parser", description: "Semantic classifier & entity extractor" },
-      { id: "vector", label: "Vector Search", description: "Cosine similarity across private embeddings" },
-      { id: "guardrails", label: "Governance Layer", description: "Hallucination and compliance filter" },
-      { id: "output", label: "Cited Response", description: "Context-aware answer with verified sources" },
-    ],
-  },
   useCases: [
     {
       title: "Enterprise Customer Support Agent",
       description: "Automate Tier-1 resolution across WhatsApp and web with real-time CRM integration.",
       impact: "74% reduction in first-response time",
-      image: "/services/Ai_consultation.png",
+      image: "/images/services/chatbot-development/usecase-1.webp",
     },
     {
       title: "Internal Technical Knowledge Bot",
       description: "Allow engineers and field workers to query internal architectural rules in natural language.",
       impact: "Zero dependency on senior engineer triage",
-      image: "/services/remove_bg/ChatGPT Image Aug 11, 2026, 07_43_47 PM (5).png",
+      image: "/images/services/chatbot-development/usecase-2.webp",
     },
   ],
   proof: {
@@ -194,9 +174,9 @@ export const llmService: ServiceConfig = {
     "/images/generative-ai/img3.png",
   ],
   problemImages: [
-    "/images/generative-ai-problems/Generative_AI_01_Hallucination_Risk.png",
-    "/images/generative-ai-problems/Generative_AI_02_Sensitive_Data_Exposure.png",
-    "/images/generative-ai-problems/Generative_AI_03_Lack_of_Domain_Context.png",
+    "/images/services/generative-ai-solutions/problem-1.webp",
+    "/images/services/generative-ai-solutions/problem-2.webp",
+    "/images/services/generative-ai-solutions/problem-3.webp",
   ],
   hero: {
     eyebrow: "Generative AI & LLM Systems",
@@ -254,28 +234,18 @@ export const llmService: ServiceConfig = {
       metrics: "Air-gapped compliance",
     },
   ],
-  architecture: {
-    title: "From domain corpora to deterministic enterprise execution.",
-    nodes: [
-      { id: "curation", label: "Data Curation", description: "Anonymized, cleaned domain dataset" },
-      { id: "tuning", label: "LoRA / QLoRA Tuning", description: "Quantized parameter-efficient fine-tuning" },
-      { id: "eval", label: "Benchmark Suite", description: "Deterministic factual verification" },
-      { id: "serving", label: "vLLM Inference", description: "High-throughput GPU inference cluster" },
-      { id: "api", label: "Enterprise API", description: "Secure RBAC endpoint for client systems" },
-    ],
-  },
   useCases: [
     {
       title: "Financial Audit & Clause Extraction",
       description: "Parse multi-hundred-page loan covenants and flag covenant breach risks automatically.",
       impact: "90% faster compliance reviews",
-      image: "/images/services/generative-ai.png",
+      image: "/images/services/generative-ai-solutions/usecase-1.webp",
     },
     {
       title: "Clinical Protocol Assistant",
       description: "Assist healthcare practitioners in retrieving treatment protocols grounded in medical journals.",
       impact: "100% auditable citation links",
-      image: "/images/generative-ai/img2.png",
+      image: "/images/services/generative-ai-solutions/usecase-2.webp",
     },
   ],
   proof: {
@@ -299,9 +269,9 @@ export const aiAutomationService: ServiceConfig = {
     "/images/ai automation/img3.png",
   ],
   problemImages: [
-    "/images/ai-automation-problems/AI_Automation_01_Unstructured_Document_Avalanche.png",
-    "/images/ai-automation-problems/AI_Automation_02_Linear_Headcount_Dependency.png",
-    "/images/ai-automation-problems/AI_Automation_03_Brittle_Exception_Handling.png",
+    "/images/services/ai-automation/problem-1.webp",
+    "/images/services/ai-automation/problem-2.webp",
+    "/images/services/ai-automation/problem-3.webp",
   ],
   hero: {
     eyebrow: "AI Automation",
@@ -312,26 +282,26 @@ export const aiAutomationService: ServiceConfig = {
     primaryCta: "Explore automation",
   },
   problem: {
-    title: "Manual operations cannot scale with exponential transaction volumes.",
+    title: "Your team is doing the work your tools should do.",
     description:
-      "When human operators must manually review unstructured invoices, claims, and tickets, operations bottleneck and error rates multiply.",
+      "Copying records between apps, repeating the same tasks every day and chasing follow-ups by hand slows every team down.",
     steps: [
       {
-        title: "Unstructured document avalanche",
+        title: "Disconnected apps, manual work",
         description:
-          "PDFs, scanned images, and emails require slow, error-prone manual transcription into core operational databases.",
+          "Customer details live in the CRM, the calendar and a spreadsheet, and someone copies them between all three by hand.",
         visualState: "manual_backlog",
       },
       {
-        title: "Linear headcount dependency",
+        title: "Repetitive tasks eat the day",
         description:
-          "Scaling the business requires hiring more clerical staff just to review, route, and process routine documents.",
+          "The same checklists, sheet updates and status emails are done by hand every day, leaving little time for real work.",
         visualState: "bottleneck",
       },
       {
-        title: "Brittle exception handling",
+        title: "Follow-ups slip through",
         description:
-          "Legacy rule-based automation breaks the moment an invoice or form changes slightly, requiring constant developer maintenance.",
+          "Reminders, callbacks and pending tasks live in heads and inboxes, so requests wait and customers have to chase.",
         visualState: "brittle_exceptions",
       },
     ],
@@ -359,28 +329,18 @@ export const aiAutomationService: ServiceConfig = {
       metrics: "100% auditable log trace",
     },
   ],
-  architecture: {
-    title: "From raw unstructured intake to verified ERP transaction.",
-    nodes: [
-      { id: "intake", label: "Document Ingestion", description: "PDFs, scans, emails, and API payloads" },
-      { id: "vision_agent", label: "Vision Extractor", description: "Spatial OCR & key-value mapping" },
-      { id: "rule_agent", label: "Policy Validator", description: "Cross-checks against compliance logic" },
-      { id: "hitl_node", label: "Confidence Gate", description: "Flags low-confidence scores for review" },
-      { id: "erp_exec", label: "ERP Integration", description: "Commits clean record into core ERP" },
-    ],
-  },
   useCases: [
     {
-      title: "Automated Accounts Payable Processing",
-      description: "Extract line items from 5,000+ monthly vendor invoices and auto-reconcile with purchase orders.",
-      impact: "82% reduction in processing cost",
-      image: "/images/services/ai-automation.png",
+      title: "Automated CRM Updates & Tasks",
+      description: "Calls, emails and form entries update the customer record and create the next tasks on their own, across CRM, calendar and sheets.",
+      impact: "No re-typing after every call",
+      image: "/images/services/ai-automation/usecase-1.webp",
     },
     {
-      title: "Insurance Claims Triage & Fraud Check",
-      description: "Auto-review medical bills, police reports, and damage photos for fraud indicators.",
-      impact: "Claims settlement down from 6 days to 4 hours",
-      image: "/images/ai automation/img2.png",
+      title: "Intelligent Request Routing",
+      description: "Incoming requests are read, sorted and sent to the right person, with a follow-up scheduled automatically.",
+      impact: "Every request gets an owner and a follow-up date",
+      image: "/images/services/ai-automation/usecase-2.webp",
     },
   ],
   proof: {
@@ -461,28 +421,18 @@ export const workflowService: ServiceConfig = {
       metrics: "99.99% message delivery SLA",
     },
   ],
-  architecture: {
-    title: "From operational event trigger to distributed execution.",
-    nodes: [
-      { id: "trigger", label: "Business Trigger", description: "Inventory threshold, webhook, or order" },
-      { id: "router", label: "Event Router", description: "Validates schema & deduplicates payloads" },
-      { id: "transform", label: "Data Transformer", description: "Normalizes formats between APIs" },
-      { id: "connector", label: "ERP Connector", description: "Executes atomic writes to core databases" },
-      { id: "audit", label: "Audit Ledger", description: "Immutable execution trace and replay log" },
-    ],
-  },
   useCases: [
     {
       title: "Multi-Zone Railway Block Operations",
       description: "Real-time coordination between station masters, track managers, and central dispatch.",
       impact: "Reduced operational train hold delays by 42%",
-      image: "/images/services/workflow-automation.png",
+      image: "/images/services/workflow-automation/usecase-1.webp",
     },
     {
       title: "Automated Supply Chain Reordering",
       description: "Trigger manufacturer purchase orders automatically when warehouse stock drops below safety buffers.",
       impact: "Zero stockouts across 18 regional hubs",
-      image: "/images/workflow_posters/img2.png",
+      image: "/images/services/workflow-automation/usecase-2.webp",
     },
   ],
   proof: {
@@ -499,16 +449,17 @@ export const workflowService: ServiceConfig = {
 export const dataAnalysisService: ServiceConfig = {
   key: "data-analysis",
   slug: "predictive-analytics",
-  aliases: ["data-analysis", "data-engineering", "data-analysis-predictive-analytics"],
+  // "data-engineering" must not be an alias here: it shadowed the Data Engineering service.
+  aliases: ["data-analysis", "data-analysis-predictive-analytics"],
   heroImages: [
-    "/images/data-analysis-predictive/img1.png",
-    "/images/data-analysis-predictive/img2.png",
-    "/images/data-analysis-predictive/img3.png",
+    "/images/services/predictive-analytics/hero-1.webp",
+    "/images/services/predictive-analytics/hero-2.webp",
+    "/images/services/predictive-analytics/hero-3.webp",
   ],
   problemImages: [
-    "/images/data-analysis-predictive-problems/Predictive_Analytics_01_Stale_Batch_Reporting.png",
-    "/images/data-analysis-predictive-problems/Predictive_Analytics_02_Unnoticed_Anomalies.png",
-    "/images/data-analysis-predictive-problems/Predictive_Analytics_03_Dashboard_Noise.png",
+    "/images/services/predictive-analytics/problem-1.webp",
+    "/images/services/predictive-analytics/problem-2.webp",
+    "/images/services/predictive-analytics/problem-3.webp",
   ],
   hero: {
     eyebrow: "Data Intelligence & Analytics",
@@ -566,28 +517,18 @@ export const dataAnalysisService: ServiceConfig = {
       metrics: "Live sub-minute refresh",
     },
   ],
-  architecture: {
-    title: "From telemetry stream to predictive decision execution.",
-    nodes: [
-      { id: "sensor", label: "Telemetry Stream", description: "IoT sensors, logs, and transaction streams" },
-      { id: "stream", label: "Stream Ingestion", description: "Kafka / Flink real-time transformation" },
-      { id: "lake", label: "Columnar Storage", description: "Partitioned high-speed analytical lakehouse" },
-      { id: "ml_model", label: "Inference Engine", description: "Time-series anomaly forecasting model" },
-      { id: "action", label: "Action Dispatch", description: "Automated work-order / executive alert" },
-    ],
-  },
   useCases: [
     {
       title: "Predictive Train Track Maintenance",
       description: "Analyze vibration and heat sensor feeds along rail corridors to schedule proactive repairs.",
       impact: "72 hours advance failure warning",
-      image: "/images/services/data-predictive-analysis.png",
+      image: "/images/services/predictive-analytics/usecase-1.webp",
     },
     {
       title: "Real-Time Retail Revenue Forecasting",
       description: "Aggregate point-of-sale data across 200+ stores with dynamic inventory allocation.",
       impact: "18% reduction in inventory holding costs",
-      image: "/images/data-analysis-predictive/img2.png",
+      image: "/images/services/predictive-analytics/usecase-2.webp",
     },
   ],
   proof: {
@@ -668,28 +609,18 @@ export const softwareService: ServiceConfig = {
       metrics: "100% documented endpoints",
     },
   ],
-  architecture: {
-    title: "From client interaction to distributed database replication.",
-    nodes: [
-      { id: "cdn", label: "Edge CDN / Gateway", description: "Global edge caching & SSL termination" },
-      { id: "frontend", label: "Next.js Interface", description: "Server-rendered, responsive UI layer" },
-      { id: "api_layer", label: "Microservices Core", description: "Stateless backend services & auth" },
-      { id: "cache", label: "Redis Cache Layer", description: "In-memory session and query caching" },
-      { id: "database", label: "Postgres Cluster", description: "Multi-region replicated database" },
-    ],
-  },
   useCases: [
     {
       title: "Enterprise Billing & Invoice Engine",
       description: "Multi-currency SaaS billing platform processing recurring subscriptions and automated GST invoices.",
       impact: "Processed $14M+ in annual transactions",
-      image: "/images/services/software-development.png",
+      image: "/images/services/software-development/usecase-1.webp",
     },
     {
       title: "Fleet & Asset Telemetry Dashboard",
       description: "Real-time interactive GPS and sensor mapping platform tracking industrial transport assets.",
       impact: "Sub-second live map updates for 2,400+ vehicles",
-      image: "/images/software posters/img2.png",
+      image: "/images/services/software-development/usecase-2.webp",
     },
   ],
   proof: {
@@ -713,9 +644,9 @@ export const consultationService: ServiceConfig = {
     "/images/aiml/img3.png",
   ],
   problemImages: [
-    "/images/ai-ml-problems/AI_ML_01_Hype_Driven_Prototyping.png",
-    "/images/ai-ml-problems/AI_ML_02_Costly_Production_Dead_Ends.png",
-    "/images/ai-ml-problems/AI_ML_03_Misaligned_ROI_Expectations.png",
+    "/images/services/ai-ml-development/problem-1.webp",
+    "/images/services/ai-ml-development/problem-2.webp",
+    "/images/services/ai-ml-development/problem-3.webp",
   ],
   hero: {
     eyebrow: "AI Consultation & Strategy",
@@ -773,28 +704,18 @@ export const consultationService: ServiceConfig = {
       metrics: "Guaranteed milestone timeline",
     },
   ],
-  architecture: {
-    title: "From initial operational audit to validated delivery plan.",
-    nodes: [
-      { id: "data_eval", label: "Data Quality Audit", description: "Evaluates completeness and governance" },
-      { id: "feasibility", label: "Feasibility Modeling", description: "Tests model options against latency" },
-      { id: "arch_design", label: "System Design", description: "Defines APIs, security, and scaling" },
-      { id: "cost_analysis", label: "Compute TCO", description: "Forecasts cloud and GPU budget" },
-      { id: "roadmap", label: "Execution Roadmap", description: "Deliverable timeline with risk registers" },
-    ],
-  },
   useCases: [
     {
       title: "Enterprise AI Readiness & Strategy",
       description: "Complete architectural review and technology selection for an international logistics provider.",
       impact: "Saved estimated $340k in misguided tooling purchases",
-      image: "/images/services/ai-ml.png",
+      image: "/images/services/ai-ml-development/usecase-1.webp",
     },
     {
       title: "Security & Sovereignty Review",
       description: "Audit compliance requirements for deploying proprietary LLMs in regulated financial environments.",
       impact: "Approved for production air-gapped deployment",
-      image: "/images/aiml/img2.png",
+      image: "/images/services/ai-ml-development/usecase-2.webp",
     },
   ],
   proof: {
@@ -813,14 +734,14 @@ export const blockchainService: ServiceConfig = {
   slug: "blockchain",
   aliases: ["blockchain-development", "web3", "smart-contracts"],
   heroImages: [
-    "/images/blockchain-problems/Blockchain_01_Opaque_Audit_Trails.png",
-    "/images/blockchain-problems/Blockchain_02_Intermediary_Friction.png",
-    "/images/blockchain-problems/Blockchain_03_Disputed_Source_of_Truth.png",
+    "/images/services/blockchain/hero-1.webp",
+    "/images/services/blockchain/hero-2.webp",
+    "/images/services/blockchain/hero-3.webp",
   ],
   problemImages: [
-    "/images/blockchain-problems/Blockchain_01_Opaque_Audit_Trails.png",
-    "/images/blockchain-problems/Blockchain_02_Intermediary_Friction.png",
-    "/images/blockchain-problems/Blockchain_03_Disputed_Source_of_Truth.png",
+    "/images/services/blockchain/problem-1.webp",
+    "/images/services/blockchain/problem-2.webp",
+    "/images/services/blockchain/problem-3.webp",
   ],
   hero: {
     eyebrow: "Blockchain & Smart Contracts",
@@ -878,28 +799,18 @@ export const blockchainService: ServiceConfig = {
       metrics: "Instant atomic settlement",
     },
   ],
-  architecture: {
-    title: "From transaction event to immutable consensus commit.",
-    nodes: [
-      { id: "tx_submit", label: "Signed Payload", description: "Cryptographically signed client transaction" },
-      { id: "mempool", label: "Consensus Layer", description: "IBFT 2.0 / PoS validator verification" },
-      { id: "evm", label: "Smart Contract Engine", description: "State transition & rule verification" },
-      { id: "state", label: "State Trie", description: "Merkle-Patricia cryptographic state commit" },
-      { id: "indexer", label: "Enterprise Subgraph", description: "Real-time indexer for ERP integration" },
-    ],
-  },
   useCases: [
     {
       title: "Multi-Carrier Supply Chain Provenance",
       description: "Track pharmaceutical cold-chain sensor data on an immutable distributed ledger.",
       impact: "Zero counterfeit or compromised batch disputes",
-      image: "/images/blockchain-problems/Blockchain_01_Opaque_Audit_Trails.png",
+      image: "/images/services/blockchain/usecase-1.webp",
     },
     {
       title: "Automated Royalty & Escrow Settlement",
       description: "Release vendor escrow payments automatically when milestone delivery webhooks fire.",
       impact: "Reduced dispute resolution cycle from 28 days to instantaneous",
-      image: "/images/blockchain-problems/Blockchain_02_Intermediary_Friction.png",
+      image: "/images/services/blockchain/usecase-2.webp",
     },
   ],
   proof: {
@@ -918,14 +829,14 @@ export const dataEngineeringService: ServiceConfig = {
   slug: "data-engineering",
   aliases: ["data-engineering-solutions", "lakehouse"],
   heroImages: [
-    "/images/data-engineering/img1.png",
-    "/images/data-engineering/img2.png",
-    "/images/data-engineering/img3.png",
+    "/images/services/data-engineering/hero-1.webp",
+    "/images/services/data-engineering/hero-2.webp",
+    "/images/services/data-engineering/hero-3.webp",
   ],
   problemImages: [
-    "/images/data-engineering/img1.png",
-    "/images/data-engineering/img2.png",
-    "/images/data-engineering/img3.png",
+    "/images/services/data-engineering/problem-1.webp",
+    "/images/services/data-engineering/problem-2.webp",
+    "/images/services/data-engineering/problem-3.webp",
   ],
   hero: {
     eyebrow: "Data Engineering",
@@ -980,28 +891,18 @@ export const dataEngineeringService: ServiceConfig = {
       metrics: "99.99% pipeline uptime",
     },
   ],
-  architecture: {
-    title: "From raw data ingestion to governed lakehouse consumption.",
-    nodes: [
-      { id: "ingest", label: "Source Ingestion", description: "Databases (CDC), logs, and webhook streams" },
-      { id: "kafka", label: "Kafka Event Hub", description: "Partitioned high-throughput message queue" },
-      { id: "spark", label: "Spark Transformation", description: "Schema validation & deduplication" },
-      { id: "iceberg", label: "Iceberg Lakehouse", description: "Columnar Parquet storage with time-travel" },
-      { id: "query", label: "Trino / ClickHouse", description: "Sub-second SQL query engine for BI/AI" },
-    ],
-  },
   useCases: [
     {
       title: "High-Throughput IoT Telemetry Pipeline",
       description: "Ingest and process 40,000 sensor telemetry messages per second from industrial machinery.",
       impact: "Zero message loss with 90ms query response",
-      image: "/images/services/data-engineering.png",
+      image: "/images/services/data-engineering/usecase-1.webp",
     },
     {
       title: "Real-Time Financial Transaction Aggregator",
       description: "Unified CDC pipeline synchronizing 12 regional core-banking databases into a central lakehouse.",
       impact: "Replaced 6-hour batch jobs with sub-minute continuous sync",
-      image: "/images/data-engineering/img2.png",
+      image: "/images/services/data-engineering/usecase-2.webp",
     },
   ],
   proof: {

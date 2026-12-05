@@ -2,28 +2,33 @@
 
 import React from "react";
 import type { ServiceConfig } from "@/content/services";
+import { HomeFlowEnvironment } from "@/components/home/HomeFlowEnvironment";
+import { FlowSection } from "@/components/home/FlowSection";
+import CTASection from "@/components/ui/CTASection";
 import { ServiceHero } from "./sections/ServiceHero";
 import { ProblemStory } from "./sections/ProblemStory";
 import { CapabilityStage } from "./sections/CapabilityStage";
 import { ArchitectureReveal } from "./sections/ArchitectureReveal";
 import { UseCaseGrid } from "./sections/UseCaseGrid";
 import { ProofSection } from "./sections/ProofSection";
-import { ServiceCTA } from "./sections/ServiceCTA";
 
+/**
+ * Service pages share the homepage's environment: one continuous background
+ * (HomeFlowEnvironment), the same section reveal (FlowSection) and the same
+ * closing CTA, so moving from home to a service never feels like a new site.
+ */
 export function ServicePage({ service }: { service: ServiceConfig }) {
-  const serviceDisplayName =
-    service.hero.eyebrow || service.hero.title || "this capability";
+  const serviceName = service.hero.eyebrow || "this system";
 
   return (
-    <div className="min-h-screen bg-[#FAFCFF] text-slate-950">
-      {/* 01. Hero with calm, mouse-depth parallax and editorial typography */}
+    <HomeFlowEnvironment>
       <ServiceHero
         serviceKey={service.key}
         content={service.hero}
         heroImages={service.heroImages}
       />
 
-      {/* 02. Problem Breakdown & Context */}
+      {/* The problem story pins while scrolling, so it is not wrapped in a reveal. */}
       <ProblemStory
         title={service.problem.title}
         description={service.problem.description}
@@ -32,30 +37,31 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
         problemImages={service.problemImages}
       />
 
-      {/* 03. Interactive Capabilities Stage */}
-      <CapabilityStage
-        capabilities={service.capabilities}
-        serviceKey={service.key}
-      />
+      <FlowSection>
+        <CapabilityStage capabilities={service.capabilities} serviceKey={service.key} />
+      </FlowSection>
 
-      {/* 04. Technical Architecture Pipeline */}
-      <ArchitectureReveal
-        architecture={service.architecture}
-        serviceKey={service.key}
-      />
+      <FlowSection>
+        <ArchitectureReveal serviceKey={service.key} />
+      </FlowSection>
 
-      {/* 05. Proven Use Cases */}
-      <UseCaseGrid
-        items={service.useCases}
-        serviceKey={service.key}
-      />
+      <FlowSection>
+        <UseCaseGrid items={service.useCases} serviceKey={service.key} />
+      </FlowSection>
 
-      {/* 06. Verified Outcome Proof (if available) */}
-      {service.proof && <ProofSection proof={service.proof} />}
+      {service.proof && (
+        <FlowSection>
+          <ProofSection proof={service.proof} />
+        </FlowSection>
+      )}
 
-      {/* 07. Enterprise Systems CTA */}
-      <ServiceCTA serviceName={serviceDisplayName} />
-    </div>
+      <FlowSection>
+        <CTASection
+          title="Tell us what's slowing your team down."
+          description={`We'll map the problem with you and show what a ${serviceName} system would change.`}
+        />
+      </FlowSection>
+    </HomeFlowEnvironment>
   );
 }
 

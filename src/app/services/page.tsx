@@ -15,7 +15,7 @@ import {
 
 import CTASection from "@/components/ui/CTASection";
 import ServicesHero from "@/components/services/ServicesHero";
-import { SERVICES } from "@/lib/site-data";
+import { SERVICES, BLOCKCHAIN } from "@/lib/site-data";
 
 /* ============================================================================
    ADRIG SERVICES
@@ -56,6 +56,9 @@ import { SERVICES } from "@/lib/site-data";
    ========================================================================== */
 
 type Service = (typeof SERVICES)[number];
+
+// The 8 core services plus Blockchain (Generative AI is already one of the 8).
+const LISTED_SERVICES: Service[] = [...SERVICES, BLOCKCHAIN];
 
 type GlyphType =
   | "chat"
@@ -171,6 +174,17 @@ function getServiceStory(service: Service): ServiceStory {
     };
   }
 
+  if (slug.includes("blockchain") || name.includes("blockchain")) {
+    return {
+      question: "Three partners, three spreadsheets. Which one is the real record?",
+      paragraph:
+        "When every party keeps its own copy, every dispute starts with reconciling them. ADRIG builds shared ledgers and smart contracts so partners work from one verifiable record.",
+      metricNumber: "1",
+      metricLabel: "Shared record every partner can verify",
+      glyph: "data",
+    };
+  }
+
   return {
     question: "Somebody is still doing work the system should understand.",
     paragraph:
@@ -187,7 +201,7 @@ function getServiceStory(service: Service): ServiceStory {
 
 export default function ServicesIndex() {
   return (
-    <main className="overflow-x-clip bg-white text-[#0B1220]">
+    <main className="overflow-x-clip text-[#0B1220]">
       <ServicesHero />
 
       <CraftProblemSection />
@@ -215,10 +229,7 @@ function CraftProblemSection() {
 
   return (
     <section
-      className="
-        services-craft relative border-b border-slate-300
-        bg-[#EEF5FF] py-24 sm:py-32 lg:py-40
-      "
+      className="services-craft relative border-slate-300 bg-[#EEF5FF] py-24 sm:py-32 lg:py-40"
     >
       <div className="mx-auto max-w-[1600px] px-6 sm:px-8 lg:px-12">
     
@@ -232,13 +243,7 @@ function CraftProblemSection() {
 
           <div className="self-start lg:sticky lg:top-28">
             <h2
-              className="
-                max-w-[900px]
-                text-[clamp(3.5rem,6.2vw,7rem)]
-                font-normal leading-[0.96]
-                tracking-[-0.066em]
-                text-[#0B1220]
-              "
+              className="ds-display max-w-[900px]"
             >
               {headline.split(" ").map((word, index) => (
                 <span
@@ -411,6 +416,11 @@ const SERVICE_ILLUSTRATIONS = [
       "Unified streaming data pipelines and high-performance lakehouse infrastructure",
   },
   {
+    match: ["blockchain"],
+    src: "/images/services/listing/spot-blockchain.webp",
+    alt: "Shared ledger that every business partner can verify",
+  },
+  {
     match: [
       "predictive",
       "data analysis",
@@ -449,16 +459,16 @@ function HorizontalServices() {
   const x = useTransform(
     scrollYProgress,
     [0, 1],
-    ["0%", `-${(SERVICES.length - 1) * 100}vw`],
+    ["0%", `-${(LISTED_SERVICES.length - 1) * 100}vw`],
   );
 
   return (
     <section
       ref={containerRef}
       id="capabilities"
-      className="services-real relative bg-white"
+      className="services-real relative"
       style={{
-        height: `${SERVICES.length * 100}vh`,
+        height: `${LISTED_SERVICES.length * 100}vh`,
       }}
     >
       <div className="sticky top-0 flex h-screen w-full items-center overflow-hidden">
@@ -466,7 +476,7 @@ function HorizontalServices() {
           style={{ x }}
           className="services-track flex h-full w-full"
         >
-          {SERVICES.map((service, index) => (
+          {LISTED_SERVICES.map((service, index) => (
             <ServiceSlide
               key={service.slug}
               service={service}
@@ -572,13 +582,7 @@ function ServiceSlide({
 
               {/* SERVICE */}
               <h3
-                className="
-                  mt-5 max-w-[700px]
-                  text-[clamp(2.4rem,4vw,4.8rem)]
-                  font-medium leading-[0.96]
-                  tracking-[-0.055em]
-                  text-[#0B1220]
-                "
+                className="ds-h2 mt-5 max-w-[700px]"
               >
                 {service.name}
               </h3>
@@ -664,7 +668,7 @@ function ServiceSlide({
                   src={illustration.src}
                   alt={illustration.alt}
                   fill
-                  className="object-contain drop-shadow-[0_24px_48px_rgba(14,92,238,0.08)]"
+                  className={`object-contain drop-shadow-[0_24px_48px_rgba(14,92,238,0.08)]${illustration.src.endsWith(".webp") ? " rounded-[20px]" : ""}`}
                   sizes="(max-width: 1280px) 440px, 480px"
                   priority={index === 0}
                 />
@@ -679,7 +683,7 @@ function ServiceSlide({
                 src={illustration.src}
                 alt={illustration.alt}
                 fill
-                className="object-contain drop-shadow-[0_16px_32px_rgba(14,92,238,0.08)]"
+                className={`object-contain drop-shadow-[0_16px_32px_rgba(14,92,238,0.08)]${illustration.src.endsWith(".webp") ? " rounded-[16px]" : ""}`}
                 sizes="(max-width: 640px) 240px, 280px"
               />
             </div>
@@ -697,11 +701,7 @@ function ServiceSlide({
 function RelatabilitySection() {
   return (
     <section
-      className="
-        services-relatable relative min-h-[100svh]
-        overflow-hidden border-y border-[#0E5CEE]/20
-        bg-[#EAF2FF]
-      "
+      className="services-relatable relative min-h-[100svh] overflow-hidden border-[#0E5CEE]/20 bg-[#EAF2FF]"
     >
       <div className="mx-auto flex min-h-[100svh] max-w-[1600px] items-center justify-center px-6 py-24 sm:px-8 lg:px-12">
         {/* floating cropped icon circles */}
@@ -769,7 +769,7 @@ function RelatabilitySection() {
         {/* central copy */}
 
         <div className="relative z-10 max-w-[1050px] text-center">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#0E5CEE]">
+          <p className="ds-eyebrow">
             Familiar?
           </p>
 
@@ -785,12 +785,7 @@ function RelatabilitySection() {
           </div>
 
           <h2
-            className="
-              mx-auto mt-10 max-w-[900px]
-              text-[clamp(2.5rem,4vw,4.5rem)]
-              font-normal leading-[1.02]
-              tracking-[-0.055em]
-            "
+            className="ds-h2 mx-auto mt-10 max-w-[900px]"
           >
             One change.
             <span className="block">
@@ -875,13 +870,7 @@ function ManifestoSection() {
   return (
     <section
       ref={sectionRef}
-      className="
-        services-manifesto
-        relative
-        h-[180vh]
-        border-y border-slate-200
-        bg-white
-      "
+      className="services-manifesto relative h-[180vh] border-slate-200"
     >
       {/* ================================================================
           ONE STICKY EDITORIAL CANVAS
@@ -942,14 +931,7 @@ function ManifestoSection() {
             <span className="h-px w-10 bg-[#0E5CEE]" />
 
             <p
-              className="
-                font-mono
-                text-[10px]
-                font-medium
-                uppercase
-                tracking-[0.2em]
-                text-[#0E5CEE]
-              "
+              className="ds-eyebrow"
             >
               The point
             </p>
@@ -970,14 +952,7 @@ function ManifestoSection() {
             className="mt-10 sm:mt-12"
           >
             <p
-              className="
-                max-w-[1480px]
-                text-[clamp(3.1rem,6.15vw,7.35rem)]
-                font-normal
-                leading-[0.96]
-                tracking-[-0.068em]
-                text-[#0B1220]
-              "
+              className="ds-display max-w-[1480px]"
             >
               {words.map((word, index) => (
                 <ManifestoWord
@@ -1256,12 +1231,7 @@ function AnimatedSystemPipeline() {
     <section
       ref={sectionRef}
       aria-label="How ADRIG changes the workflow"
-      className="
-        relative
-        h-[300vh]
-        border-y border-[#DCE3EC]
-        bg-white
-      "
+      className="relative h-[300vh] border-[#DCE3EC]"
     >
       <div
         className="
@@ -1996,17 +1966,7 @@ function StaticSystemPipeline() {
   return (
     <section
       aria-label="How ADRIG changes the workflow"
-      className="
-        relative
-        overflow-hidden
-        border-y border-[#DCE3EC]
-        bg-white
-        px-6
-        py-24
-        sm:px-8
-        lg:px-12
-        lg:py-32
-      "
+      className="relative overflow-hidden border-[#DCE3EC] px-6 py-24 sm:px-8 lg:px-12 lg:py-32"
     >
       <div
         className="

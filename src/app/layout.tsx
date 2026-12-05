@@ -1,25 +1,15 @@
 import type { Metadata } from "next";
-import { Inter, Poppins, Geist } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import CornerNav from "@/components/CornerNav";
 import Footer from "@/components/Footer";
+import { HomeFlowBackground } from "@/components/home/HomeFlowBackground";
+import { OffscreenAnimationPauser } from "@/components/OffscreenAnimationPauser";
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
-  display: "swap",
-});
+// The site's only typeface. Exposed as --font-sans; font-inter / font-poppins
+// utilities are aliased to it in globals.css.
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
   title: {
@@ -32,8 +22,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={cn(inter.variable, poppins.variable, "font-sans", geist.variable)}>
+    <html lang="en" className={cn("font-sans", geist.variable)}>
       <body className="font-sans antialiased">
+        {/* One shared background for every page (fixed, no layout footprint). */}
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 h-screen w-full overflow-hidden">
+          <HomeFlowBackground />
+        </div>
+        <OffscreenAnimationPauser />
         <CornerNav />
         <main>{children}</main>
         <Footer />
@@ -41,4 +36,3 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
-

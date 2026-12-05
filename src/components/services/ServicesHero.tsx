@@ -217,15 +217,7 @@ export default function ServicesHero() {
                 delay: 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="
-                mt-7
-                max-w-[680px]
-                text-[clamp(3rem,5.15vw,6.4rem)]
-                font-semibold
-                leading-[0.93]
-                tracking-[-0.058em]
-                text-[#102544]
-              "
+              className="ds-display mt-7 max-w-[680px] text-[#102544]"
             >
               Your team shouldn&apos;t
               <span className="block">
@@ -514,15 +506,17 @@ export default function ServicesHero() {
               lg:min-h-[580px]
             "
           >
-          <div className="relative w-full max-w-[640px] flex items-center justify-center">
-              <Image
-                src="/services/remove_bg/ChatGPT Image Aug 11, 2026, 07_43_44 PM (1).png"
-                alt="ADRIG AI — intelligent systems ready to handle your business operations"
-                width={900}
-                height={900}
-                priority
-                className="h-auto w-full max-w-[540px] object-contain drop-shadow-[0_32px_64px_rgba(14,92,238,0.10)]"
-              />
+          <div className="ds-frame w-full max-w-[560px]">
+              <div className="ds-media aspect-square w-full">
+                <Image
+                  src="/images/services/listing/hero.webp"
+                  alt="An office worker between several laptops, carrying papers from one tool to the next"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 90vw, 560px"
+                  className="object-cover"
+                />
+              </div>
             </div>
 
           </motion.div>

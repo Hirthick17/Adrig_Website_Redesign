@@ -1,411 +1,201 @@
 "use client";
 
-import React, {
-  createRef,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
-import {
-  AnimatePresence,
-  motion,
-} from "framer-motion";
+import { cn } from "@/lib/utils";
+import { BRANDS, LogoTag } from "@/components/ds/brands";
+import { PipelineStageVisual } from "@/components/ds/pipeline-visuals";
+import { PIPELINES } from "@/content/pipelines";
+import type { ServiceKey } from "@/content/services";
 
-import {
-  CheckCircle2,
-} from "lucide-react";
+const EASE = [0.22, 1, 0.36, 1] as const;
+const AUTO_MS = 7000;
 
-import { AnimatedBeam } from "@/components/ui/animated-beam";
+/**
+ * "How it works": five stages, each shown as a worked example (the message,
+ * record, query or block that stage handles), with the real tools that do the
+ * work. Auto-advances while in view until the visitor picks a stage.
+ */
+export function ArchitectureReveal({ serviceKey }: { serviceKey: ServiceKey }) {
+  const pipeline = PIPELINES[serviceKey];
+  const stages = pipeline.stages;
 
-import type {
-  ArchitectureNode,
-  ServiceKey,
-} from "@/content/services";
-
-export function ArchitectureReveal({
-  architecture,
-}: {
-  architecture: {
-    title: string;
-    nodes: ArchitectureNode[];
-  };
-  serviceKey?: ServiceKey;
-}) {
-  const [activeIndex, setActiveIndex] =
-    useState(0);
-
-  const [paused, setPaused] =
-    useState(false);
-
-  const containerRef =
-    useRef<HTMLDivElement>(null);
-
-  const nodeRefs = useMemo(
-    () =>
-      architecture.nodes.map(() =>
-        createRef<HTMLDivElement>()
-      ),
-    [architecture.nodes]
-  );
-
-  const activeNode =
-    architecture.nodes[activeIndex];
+  const [active, setActive] = useState(0);
+  const [held, setHeld] = useState(false); // hover / focus pauses
+  const [chosen, setChosen] = useState(false); // a click stops autoplay for good
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.4 });
+  const reduce = useReducedMotion();
 
   useEffect(() => {
-    if (
-      paused ||
-      architecture.nodes.length <= 1
-    ) {
-      return;
-    }
+    if (!inView || held || chosen || reduce || stages.length < 2) return;
+    const t = window.setTimeout(() => setActive((i) => (i + 1) % stages.length), AUTO_MS);
+    return () => window.clearTimeout(t);
+  }, [active, inView, held, chosen, reduce, stages.length]);
 
-    const timer =
-      window.setInterval(() => {
-        setActiveIndex((current) => {
-          return (
-            (current + 1) %
-            architecture.nodes.length
-          );
-        });
-      }, 4200);
+  const listRef = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const list = listRef.current;
+    const tab = list?.children[active + 2] as HTMLElement | undefined;
+    if (!list || !tab || list.scrollWidth <= list.clientWidth) return;
+    list.scrollTo({ left: tab.offsetLeft - 16, behavior: reduce ? "auto" : "smooth" });
+  }, [active, reduce]);
 
-    return () =>
-      window.clearInterval(timer);
-  }, [
-    paused,
-    architecture.nodes.length,
-  ]);
+  const go = (i: number) => {
+    setChosen(true);
+    setActive((i + stages.length) % stages.length);
+  };
 
-  if (!activeNode) return null;
+  const stage = stages[active];
+  const n = (i: number) => String(i + 1).padStart(2, "0");
 
   return (
-    <section
-      id="architecture"
-      className="relative overflow-hidden border-b border-slate-200/70 bg-white py-20 sm:py-28"
-    >
-      <Grid />
-
-      <div className="shell relative z-10 mx-auto max-w-7xl">
-        {/* INTRO */}
-
+    <section id="architecture" className="ds-section">
+      <div className="shell relative z-10">
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 30,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-            amount: 0.3,
-          }}
-          transition={{
-            duration: 0.75,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="mb-14 max-w-[900px]"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.75, ease: EASE }}
+          className="ds-head"
         >
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#1463FF]">
-            System architecture
-          </p>
-
-          <h2 className="mt-5 text-[clamp(3rem,5vw,5.7rem)] font-normal leading-[0.94] tracking-[-0.06em] text-slate-950">
-            {architecture.title}
-          </h2>
-
-          <p className="mt-6 max-w-[700px] text-base leading-8 text-slate-600 sm:text-lg">
-            Follow one continuous production
-            path from the first system event to
-            the final verified output.
-          </p>
+          <p className="ds-eyebrow">How it works</p>
+          <h2 className="ds-h2 mt-5">{pipeline.title}</h2>
+          <p className="ds-lead mt-6">{pipeline.lead}</p>
         </motion.div>
 
-        {/* MAIN SYSTEM */}
-
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 36,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-            amount: 0.1,
-          }}
-          transition={{
-            duration: 0.8,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          onMouseEnter={() =>
-            setPaused(true)
-          }
-          onMouseLeave={() =>
-            setPaused(false)
-          }
-          className="overflow-hidden rounded-[32px] border border-slate-200 bg-[#FAFCFF] shadow-[0_28px_90px_rgba(15,23,42,0.045)]"
+          ref={ref}
+          initial={{ opacity: 0, y: 36 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.8, ease: EASE }}
+          onMouseEnter={() => setHeld(true)}
+          onMouseLeave={() => setHeld(false)}
+          onFocusCapture={() => setHeld(true)}
+          onBlurCapture={() => setHeld(false)}
+          className="ds-card overflow-hidden"
         >
-          {/* SYSTEM CANVAS */}
-
-          <div
-            ref={containerRef}
-            className="relative min-h-[330px] overflow-hidden border-b border-slate-200 px-6 py-12 sm:px-10 lg:px-12"
-          >
-            <div className="absolute left-6 top-6 font-mono text-[9px] uppercase tracking-[0.18em] text-slate-400 sm:left-10">
-              Production pipeline
-            </div>
-
-            <div className="relative z-20 flex min-w-[760px] items-center justify-between gap-7 pt-10">
-              {architecture.nodes.map(
-                (node, index) => {
-                  const active =
-                    index === activeIndex;
-
-                  const passed =
-                    index < activeIndex;
-
-                  return (
+          {/* Stepper */}
+          <div className="border-b border-[var(--ds-line)] px-4 pt-6 sm:px-8 lg:px-10">
+            <ol ref={listRef} className="relative -mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-6 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible" role="tablist" aria-label="Pipeline stages">
+              <span aria-hidden="true" className="absolute left-[34px] right-[34px] top-[19px] hidden h-px bg-[var(--ds-line)] lg:block" />
+              <motion.span
+                aria-hidden="true"
+                className="absolute left-[34px] top-[19px] hidden h-px origin-left bg-[var(--ds-accent)] lg:block"
+                style={{ right: 34 }}
+                animate={{ scaleX: stages.length > 1 ? active / (stages.length - 1) : 1 }}
+                transition={{ duration: 0.5, ease: EASE }}
+              />
+              {stages.map((s, i) => {
+                const on = i === active;
+                const done = i < active;
+                return (
+                  <li key={s.id} className="relative min-w-[150px] snap-start lg:min-w-0">
                     <button
-                      key={node.id}
                       type="button"
-                      onClick={() =>
-                        setActiveIndex(index)
-                      }
-                      className="group flex flex-1 flex-col items-center"
+                      role="tab"
+                      aria-selected={on}
+                      aria-controls="pipeline-stage"
+                      onClick={() => go(i)}
+                      className={cn(
+                        "group flex w-full flex-col items-start rounded-[14px] p-2 text-left transition-colors duration-200",
+                        on ? "bg-[var(--ds-accent-soft)]" : "hover:bg-[#F5F8FC]"
+                      )}
                     >
-                      <motion.div
-                        ref={
-                          nodeRefs[index]
-                        }
-                        animate={{
-                          y: active
-                            ? -5
-                            : 0,
-                        }}
-                        transition={{
-                          duration: 0.35,
-                          ease: [
-                            0.22,
-                            1,
-                            0.36,
-                            1,
-                          ],
-                        }}
-                        className={`relative z-20 flex min-h-[125px] w-full max-w-[180px] flex-col items-center justify-center rounded-[26px] border px-5 text-center transition-colors duration-300 ${
-                          active
-                            ? "border-[#1463FF] bg-white shadow-[0_18px_50px_rgba(20,99,255,0.12)]"
-                            : passed
-                              ? "border-blue-200 bg-white"
-                              : "border-slate-200 bg-white"
-                        }`}
-                      >
-                        <span
-                          className={`font-mono text-[24px] ${
-                            active ||
-                            passed
-                              ? "text-[#1463FF]"
-                              : "text-slate-400"
-                          }`}
-                        >
-                          {String(
-                            index + 1
-                          ).padStart(
-                            2,
-                            "0"
-                          )}
-                        </span>
-
-                        <span
-                          className={`mt-3 text-[18px] font-Italic leading-tight tracking-[-0.01em] ${
-                            active
-                              ? "text-slate-950"
-                              : passed
-                                ? "text-slate-700"
-                                : "text-slate-400"
-                          }`}
-                        >
-                          {node.label}
-                        </span>
-
-                        {active && (
-                          <motion.span
-                            layoutId="active-pipeline-dot"
-                            className="absolute -bottom-1.5 h-3 w-3 rounded-full border-[3px] border-white bg-[#1463FF]"
-                          />
-                        )}
-                      </motion.div>
-
                       <span
-                        className={`mt-5 font-Italic uppercase text-[12px] ${
-                          active
-                            ? "text-[#1463FF]"
-                            : "text-slate-300"
-                        }`}
-                      >
-                        {node.id.replace(
-                          /_/g,
-                          " "
+                        className={cn(
+                          "relative z-10 flex h-[26px] min-w-[26px] items-center justify-center rounded-full border px-1.5 text-[12px] font-semibold tabular-nums transition-colors duration-300",
+                          on && "border-[var(--ds-accent)] bg-[var(--ds-accent)] text-white",
+                          done && "border-[#BFD4FF] bg-white text-[var(--ds-accent)]",
+                          !on && !done && "border-[var(--ds-line)] bg-white text-[#8A97AD]"
                         )}
+                      >
+                        {n(i)}
+                      </span>
+                      <span className={cn("mt-3 text-[15px] font-semibold leading-snug transition-colors", on ? "text-[var(--ds-ink)]" : done ? "text-[#3B4A63]" : "text-[#8A97AD] group-hover:text-[#3B4A63]")}>
+                        {s.label}
+                      </span>
+                      <span className="mt-2 flex h-4 items-center gap-1.5">
+                        {s.tools?.slice(0, 4).map((t) => {
+                          const { Icon, color, name } = BRANDS[t];
+                          return <Icon key={t} aria-label={name} className={cn("h-4 w-4 transition-opacity", on ? "opacity-100" : "opacity-45 grayscale group-hover:opacity-80")} style={{ color }} />;
+                        })}
                       </span>
                     </button>
-                  );
-                }
-              )}
-            </div>
-
-            {/* OPEN SOURCE BEAMS */}
-
-            {architecture.nodes
-              .slice(0, -1)
-              .map((_, index) => (
-                <AnimatedBeam
-                  key={`beam-${index}`}
-                  containerRef={
-                    containerRef
-                  }
-                  fromRef={
-                    nodeRefs[index]
-                  }
-                  toRef={
-                    nodeRefs[
-                      index + 1
-                    ]
-                  }
-                  duration={
-                    3.6 +
-                    index * 0.25
-                  }
-                  delay={
-                    index * 0.18
-                  }
-                  pathColor="#CBD5E1"
-                  pathOpacity={0.55}
-                  pathWidth={1.4}
-                  gradientStartColor={
-                    index <
-                    activeIndex
-                      ? "#1463FF"
-                      : "#94A3B8"
-                  }
-                  gradientStopColor={
-                    index <
-                    activeIndex
-                      ? "#75A8FF"
-                      : "#CBD5E1"
-                  }
-                />
-              ))}
+                  </li>
+                );
+              })}
+            </ol>
           </div>
 
-          {/* ACTIVE DETAIL */}
-
-          <div className="relative min-h-[260px] bg-white px-7 py-8 sm:px-10 sm:py-10">
-            <AnimatePresence mode="wait">
+          {/* Active stage */}
+          <div id="pipeline-stage" role="tabpanel" className="grid grid-cols-[minmax(0,1fr)] gap-8 px-5 py-8 sm:px-8 sm:py-10 lg:min-h-[470px] lg:grid-cols-12 lg:gap-12 lg:px-10">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
-                key={activeNode.id}
-                initial={{
-                  opacity: 0,
-                  y: 14,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                exit={{
-                  opacity: 0,
-                  y: -10,
-                }}
-                transition={{
-                  duration: 0.4,
-                  ease: [
-                    0.22,
-                    1,
-                    0.36,
-                    1,
-                  ],
-                }}
-                className="grid gap-8 lg:grid-cols-[0.62fr_1.38fr]"
+                key={`copy-${stage.id}`}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.35, ease: EASE }}
+                className="flex min-w-0 flex-col lg:col-span-5"
               >
-                {/* INDEX */}
+                <p className="ds-meta text-[var(--ds-accent)]">
+                  Stage {n(active)} of {n(stages.length - 1)}
+                </p>
+                <h3 className="ds-h3 mt-3">{stage.label}</h3>
+                <p className="ds-body mt-4">{stage.what}</p>
 
-                <div>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#1463FF]">
-                    Stage{" "}
-                    {String(
-                      activeIndex + 1
-                    ).padStart(2, "0")}
-                  </p>
-
-                  <h3 className="mt-3 text-2xl font-semibold tracking-[-0.045em] text-slate-950 sm:text-3xl">
-                    {activeNode.label}
-                  </h3>
-                </div>
-
-                {/* RESPONSIBILITY */}
-
-                <div className="grid gap-7 sm:grid-cols-[1fr_auto] sm:items-end">
-                  <div>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-400">
-                      Responsibility
-                    </p>
-
-                    <p className="mt-3 max-w-[620px] text-lg leading-8 tracking-[-0.025em] text-slate-700 sm:text-xl">
-                      {
-                        activeNode.description
-                      }
-                    </p>
+                <dl className="mt-7 grid grid-cols-[1fr_auto_1fr] items-stretch gap-2">
+                  <div className="rounded-[12px] border border-[var(--ds-line)] bg-white p-3">
+                    <dt className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#8A97AD]">In</dt>
+                    <dd className="mt-1 text-[14px] font-medium leading-snug text-[var(--ds-ink)]">{stage.input}</dd>
                   </div>
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 self-center text-[var(--ds-accent)]" />
+                  <div className="rounded-[12px] border border-[#BFD4FF] bg-[var(--ds-accent-soft)] p-3">
+                    <dt className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[var(--ds-accent)]">Out</dt>
+                    <dd className="mt-1 text-[14px] font-medium leading-snug text-[var(--ds-ink)]">{stage.output}</dd>
+                  </div>
+                </dl>
 
-                  <div className="min-w-[150px] border-l border-slate-200 pl-6">
-                    <div className="flex items-center gap-2 text-emerald-600">
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-
-                      <span className="font-mono text-[8px] uppercase tracking-[0.15em]">
-                        Active stage
-                      </span>
+                {stage.tools?.length ? (
+                  <div className="mt-6">
+                    <p className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#8A97AD]">Built with</p>
+                    <div className="mt-2.5 flex flex-wrap gap-2">
+                      {stage.tools.map((t) => (
+                        <LogoTag key={t} brand={t} size="sm" />
+                      ))}
                     </div>
-
-                    <p className="mt-3 text-sm text-slate-500">
-                      {activeIndex + 1} of{" "}
-                      {
-                        architecture.nodes
-                          .length
-                      }
-                    </p>
                   </div>
+                ) : null}
+
+                <div className="mt-8 flex items-center gap-2 lg:mt-auto lg:pt-8">
+                  <button type="button" onClick={() => go(active - 1)} aria-label="Previous stage" className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--ds-line)] bg-white text-[var(--ds-ink)] transition-colors hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent)]">
+                    <ArrowLeft className="h-4 w-4" />
+                  </button>
+                  <button type="button" onClick={() => go(active + 1)} aria-label="Next stage" className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--ds-line)] bg-white text-[var(--ds-ink)] transition-colors hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent)]">
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                  <span className="ml-2 text-[13px] text-[#8A97AD]">Next: {stages[(active + 1) % stages.length].label}</span>
                 </div>
               </motion.div>
             </AnimatePresence>
 
-            {/* MANUAL NAVIGATION */}
-
-            <div className="mt-9 flex gap-2">
-              {architecture.nodes.map(
-                (_, index) => (
-                  <button
-                    key={index}
-                    type="button"
-                    aria-label={`Show architecture stage ${
-                      index + 1
-                    }`}
-                    onClick={() =>
-                      setActiveIndex(index)
-                    }
-                    className={`h-1 rounded-full transition-all duration-500 ${
-                      index ===
-                      activeIndex
-                        ? "w-12 bg-[#1463FF]"
-                        : "w-5 bg-slate-200 hover:bg-slate-300"
-                    }`}
-                  />
-                )
-              )}
+            <div className="min-w-0 lg:col-span-7">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={`visual-${stage.id}`}
+                  initial={{ opacity: 0, scale: 0.985 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.01 }}
+                  transition={{ duration: 0.4, ease: EASE }}
+                  className="h-full"
+                >
+                  <PipelineStageVisual v={stage.visual} className="h-full" />
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </motion.div>
@@ -413,14 +203,3 @@ export function ArchitectureReveal({
     </section>
   );
 }
-
-function Grid() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(20,99,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(20,99,255,0.03)_1px,transparent_1px)] [background-size:48px_48px]"
-    />
-  );
-}
-
-export default ArchitectureReveal;
