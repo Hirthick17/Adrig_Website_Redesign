@@ -3,6 +3,8 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { WORK_ITEMS } from "@/lib/site-data";
+import CTASection from "@/components/ui/CTASection";
+import { WORK_DEMO_NOTE, WORK_DEMO_SHORT, WORK_IMAGES, workImages } from "@/content/work-images";
 
 export const metadata: Metadata = {
   title: "Our Work — ADRIG",
@@ -11,29 +13,6 @@ export const metadata: Metadata = {
 /* =============================================================================
    PROJECT VISUALS
 ============================================================================= */
-
-const WORK_IMAGE_MAP: Record<string, string> = {
-  "southern-railways": "/images/work/RBMS.png",
-  "rbms": "/images/work/RBMS.png",
-  "rail-rules": "/images/work/ai-rule-classifier.png",
-  "ai-rule-clarifier": "/images/work/ai-rule-classifier.png",
-  "trackon": "/images/work/track-on.png",
-  "track-on": "/images/work/track-on.png",
-  "miporis": "/images/work/miporis.png",
-  "dagala-analytics": "/images/work/dagala-analysis.png",
-  "dagala": "/images/work/dagala.png",
-  "barron-tech-serve": "/images/work/Barron-tech.png",
-  "barron": "/images/work/Barron-tech.png",
-  "billsapp": "/images/work/Billsapp.png",
-};
-
-const getProjectImage = (index: number, slug?: string) => {
-  if (slug && WORK_IMAGE_MAP[slug]) {
-    return WORK_IMAGE_MAP[slug];
-  }
-  const allImages = Object.values(WORK_IMAGE_MAP);
-  return allImages[index % allImages.length];
-};
 
 /* =============================================================================
    PROJECT SCREEN
@@ -79,12 +58,12 @@ const PROJECT_SCREEN_STYLE: CSSProperties = {
 export default function WorkIndex() {
   return (
     <>
-      <main className="overflow-x-clip bg-[#F9FBFF] text-slate-950">
+      <main className="overflow-x-clip text-slate-950">
         {/* ================================================================= */}
         {/* 01 — HERO                                                        */}
         {/* ================================================================= */}
 
-        <section className="relative min-h-[76svh] overflow-hidden border-b border-slate-200/70 bg-[#F9FBFF]">
+        <section className="relative min-h-[76svh] overflow-hidden">
           {/* Ambient background */}
 
           <div
@@ -140,11 +119,11 @@ export default function WorkIndex() {
             {/* ------------------------------------------------------------- */}
 
             <div>
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1463FF]">
+              <p className="ds-eyebrow">
                 Selected Work
               </p>
 
-              <h1 className="mt-6 max-w-[650px] text-[clamp(3.8rem,6.3vw,7rem)] font-normal leading-[0.87] tracking-[-0.07em]">
+              <h1 className="ds-display mt-6 max-w-[650px]">
                 Proven
                 <span className="block">deployments.</span>
 
@@ -157,6 +136,7 @@ export default function WorkIndex() {
                 AI, automation and software systems engineered around real
                 operational constraints.
               </p>
+
 
               <a
                 href="#deployments"
@@ -176,10 +156,10 @@ export default function WorkIndex() {
 
             <div className="relative mx-auto w-full max-w-[760px] [perspective:1200px]">
               <div className="work-hero-visual relative overflow-hidden rounded-[30px] border border-white bg-white p-1.5 shadow-[0_45px_110px_rgba(13,57,124,0.16)]">
-                <div className="relative aspect-[1.25/1] overflow-hidden rounded-[25px] bg-slate-950">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[25px] bg-slate-950">
                   <Image
-                    src={getProjectImage(0)}
-                    alt="ADRiG project interface"
+                    src={WORK_IMAGES["southern-railways"].cover}
+                    alt={WORK_IMAGES["southern-railways"].alt.cover}
                     fill
                     sizes="(max-width: 768px) 100vw, 760px"
                     className="object-cover"
@@ -191,7 +171,7 @@ export default function WorkIndex() {
                     <div className="flex items-end justify-between gap-8">
                       <div>
                         <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-blue-200">
-                          ADRiG / Deployment
+                          ADRIG / Selected work
                         </p>
 
                         <p className="mt-3 max-w-[470px] text-2xl font-normal leading-tight tracking-[-0.04em] text-white sm:text-3xl">
@@ -217,14 +197,14 @@ export default function WorkIndex() {
         {/* 02 — OVERVIEW                                                    */}
         {/* ================================================================= */}
 
-        <section className="overview-reveal-section relative h-[180vh] border-b border-slate-200/70 bg-[#F9FBFF]">
+        <section className="overview-reveal-section relative h-[180vh]">
   <div className="sticky top-0 flex h-screen items-center overflow-hidden">
     <div className="shell w-full">
       <div className="grid gap-10 lg:grid-cols-[180px_1fr] lg:gap-14">
         {/* Left utility rail */}
         <div className="flex flex-col justify-between py-4">
           <div>
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1463FF]">
+            <p className="ds-eyebrow">
               Our Work
             </p>
           </div>
@@ -236,7 +216,7 @@ export default function WorkIndex() {
 
         {/* Main text reveal area */}
         <div className="max-w-[1180px]">
-          <h2 className="text-[clamp(3rem,6vw,7rem)] font-normal leading-[0.92] tracking-[-0.065em]">
+          <h2 className="ds-display">
             <span className="overview-line-wrap block overflow-hidden">
               <span className="overview-line-animate overview-line-1 block text-slate-400">
                 We don&apos;t build technology
@@ -281,11 +261,11 @@ export default function WorkIndex() {
 
         <section
           id="deployments"
-          className="relative border-b border-slate-200/70 bg-[#F9FBFF] py-20 sm:py-28"
+          className="relative ds-section"
         >
           <div className="shell">
             <div className="flex flex-col gap-8 border-b border-slate-200 pb-10 lg:flex-row lg:items-end lg:justify-between">
-              <h2 className="max-w-[880px] text-[clamp(3rem,5.3vw,6rem)] font-normal leading-[0.92] tracking-[-0.06em]">
+              <h2 className="ds-h2 max-w-[880px]">
                 Real deployments.
                 <span className="block text-[#1463FF]">
                   One project at a time.
@@ -300,6 +280,7 @@ export default function WorkIndex() {
                 </p>
               </div>
             </div>
+            <p className="mt-5 text-[13px] text-[#8A97AD]">{WORK_DEMO_NOTE}</p>
           </div>
         </section>
 
@@ -331,7 +312,7 @@ export default function WorkIndex() {
                         {String(index + 1).padStart(2, "0")}
                       </span>
 
-                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">
+                      <span className="ds-meta text-slate-400">
                         {work.category}
                       </span>
                     </div>
@@ -344,7 +325,7 @@ export default function WorkIndex() {
                   {/* Center */}
 
                   <div className="my-auto py-10">
-                    <h3 className="max-w-[610px] text-[clamp(3rem,5vw,5.9rem)] font-normal leading-[0.89] tracking-[-0.065em] text-slate-950 transition-transform duration-500 ease-out group-hover:translate-x-2">
+                    <h3 className="ds-h2 max-w-[610px] transition-transform duration-500 ease-out group-hover:translate-x-2">
                       {work.name}
                     </h3>
 
@@ -378,52 +359,22 @@ export default function WorkIndex() {
                 {/* RIGHT PROJECT VISUAL                                      */}
                 {/* ========================================================= */}
 
-                <div className="relative h-[52vh] min-h-[420px] w-full overflow-hidden bg-[#E9F0FB] lg:h-auto lg:min-h-[calc(100svh-72px)]">
-                  <Image
-                    src={getProjectImage(index, work.slug)}
-                    alt={`${work.name} project`}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="project-entry-image object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.035]"
-                  />
-
-                  {/* Light tint */}
-
-                  <div className="absolute inset-0 bg-gradient-to-r from-white/5 via-transparent to-[#06162F]/10" />
-
-                  {/* Bottom readability */}
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#03142F]/45 via-transparent to-transparent" />
-
-                  {/* Upper counter */}
-
-                  <div className="absolute right-6 top-6 flex items-center gap-3 sm:right-8 sm:top-8">
-                    <span className="h-2 w-2 rounded-full bg-white shadow-[0_0_0_5px_rgba(255,255,255,0.15)]" />
-
-                    <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/80">
-                      Deployment {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-
-                  {/* Bottom information */}
-
-                  <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 lg:p-10">
-                    <div className="flex items-end justify-between gap-8 border-t border-white/20 pt-5">
-                      <div>
-                        <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/55">
-                          {work.category}
-                        </p>
-
-                        <p className="mt-2 max-w-[500px] text-2xl font-normal leading-tight tracking-[-0.04em] text-white sm:text-3xl">
-                          {work.name}
-                        </p>
-                      </div>
-
-                      <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-white backdrop-blur-sm sm:flex">
-                        ↗
-                      </span>
+                <div className="relative flex w-full flex-col justify-center bg-[#E9F0FB] p-5 sm:p-8 lg:min-h-[calc(100svh-72px)] lg:p-12">
+                  <div className="ds-frame w-full shadow-[0_30px_80px_rgba(13,57,124,0.12)]">
+                    <div className="ds-media aspect-[16/10] w-full">
+                      <Image
+                        src={workImages(work.slug)?.cover ?? WORK_IMAGES["southern-railways"].cover}
+                        alt={workImages(work.slug)?.alt.cover ?? `${work.name} project`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="project-entry-image object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.02]"
+                      />
                     </div>
                   </div>
+                  <p className="mt-4 flex items-center justify-between gap-4 text-[12.5px] text-[#8A97AD]">
+                    <span>Fig. {String(index + 1).padStart(2, "0")} · {work.name}</span>
+                    <span>{WORK_DEMO_SHORT}</span>
+                  </p>
                 </div>
               </Link>
             </div>
@@ -436,7 +387,7 @@ export default function WorkIndex() {
         {/* 06 — CLOSING STATEMENT                                           */}
         {/* ================================================================= */}
 
-        <section className="relative overflow-hidden border-b border-slate-200/70 bg-[#F9FBFF] py-24 sm:py-32">
+        <section className="relative overflow-hidden py-24 sm:py-32">
           <div
             className="pointer-events-none absolute inset-0"
             style={{
@@ -458,7 +409,7 @@ export default function WorkIndex() {
 
           <div className="shell relative z-10">
             <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-              <h2 className="max-w-[960px] text-[clamp(3.4rem,6vw,7rem)] font-normal leading-[0.9] tracking-[-0.065em]">
+              <h2 className="ds-display max-w-[960px]">
                 Different problems.
                 <span className="block text-[#1463FF]">
                   Same engineering discipline.
@@ -477,67 +428,12 @@ export default function WorkIndex() {
         {/* 07 — CTA                                                         */}
         {/* ================================================================= */}
 
-        <section className="relative overflow-hidden bg-[#06162F] py-24 text-white sm:py-32">
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background: `
-                radial-gradient(
-                  circle at 82% 15%,
-                  rgba(48,113,255,0.26),
-                  transparent 34%
-                ),
-
-                radial-gradient(
-                  circle at 12% 95%,
-                  rgba(35,103,255,0.14),
-                  transparent 32%
-                )
-              `,
-            }}
-          />
-
-          <div className="shell relative z-10">
-            <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
-              <h2 className="max-w-[1000px] text-[clamp(3.7rem,7vw,8rem)] font-normal leading-[0.87] tracking-[-0.07em]">
-                Let&apos;s build the
-                <span className="block text-[#75A8FF]">
-                  next success story.
-                </span>
-              </h2>
-
-              <div className="lg:pb-3">
-                <p className="max-w-[420px] text-base leading-7 text-white/55">
-                  Have a mission-critical project in mind? We&apos;re ready to
-                  engineer it.
-                </p>
-
-                <Link
-                  href="/contact"
-                  className="group mt-7 inline-flex min-h-[52px] items-center gap-4 rounded-full bg-white px-6 text-sm font-semibold text-[#06162F] transition-transform duration-300 hover:-translate-y-1"
-                >
-                  Start a project
-
-                  <span className="transition-transform duration-300 group-hover:translate-x-1">
-                    →
-                  </span>
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Huge background moving typography */}
-
-          <div className="cta-marquee pointer-events-none mt-20 flex w-max whitespace-nowrap opacity-[0.055]">
-            <span className="pr-16 text-[clamp(8rem,18vw,18rem)] font-semibold leading-none tracking-[-0.08em]">
-              BUILD WITH ADRIG
-            </span>
-
-            <span className="pr-16 text-[clamp(8rem,18vw,18rem)] font-semibold leading-none tracking-[-0.08em]">
-              BUILD WITH ADRIG
-            </span>
-          </div>
-        </section>
+        <CTASection
+          title="Let's build the next success story."
+          description="Have a mission-critical project in mind? We're ready to engineer it."
+          primary={{ label: "Start a project", href: "/contact" }}
+          secondary={null}
+        />
       </main>
 
       {/* =================================================================== */}

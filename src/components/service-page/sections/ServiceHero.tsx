@@ -4,11 +4,7 @@ import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 
 import type { ServiceKey } from "@/content/services";
 
@@ -20,33 +16,58 @@ type HeroContent = {
   primaryCta: string;
 };
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 const FALLBACK_IMAGES = [
-  "/services/Ai_consultation.png",
-  "/services/Ai_Automation.png",
-  "/services/SoftwareDevelopment.png",
+  "/images/chatbot posters/chatbot-meme-01-repetitive-faq-2x3.png",
+  "/images/chatbot posters/chatbot-meme-02-understands-but-cant-act-2x3.png",
+  "/images/chatbot posters/chatbot-meme-03-chatbot-support-team-2x3.png",
 ];
 
-function VisualImage({
+/**
+ * One poster in the newspaper spread: a 4px white mat with a hairline, the
+ * image cut to the slot (object-cover) so it fills the frame edge to edge.
+ * Posters are 2:3 (1200×1800).
+ */
+function Poster({
   src,
   alt,
-  className = "",
+  index,
   priority = false,
+  delay,
+  className = "",
 }: {
   src: string;
   alt: string;
-  className?: string;
+  index: number;
   priority?: boolean;
+  delay: number;
+  className?: string;
 }) {
   return (
-    <Image
-      src={src}
-      alt={alt}
-      fill
-      priority={priority}
-      sizes="(max-width: 1024px) 100vw, 60vw"
-      className={className}
-      unoptimized={src.startsWith("http")}
-    />
+    <motion.figure
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, delay, ease: EASE }}
+      className={`flex min-h-0 flex-col ${className}`}
+    >
+      <div className="ds-frame min-h-0 flex-1">
+        <div className="ds-media h-full w-full">
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            priority={priority}
+            sizes={priority ? "(max-width: 1024px) 66vw, 38vw" : "(max-width: 1024px) 33vw, 19vw"}
+            className="object-cover object-top"
+            unoptimized={src.startsWith("http")}
+          />
+        </div>
+      </div>
+      <figcaption className="mt-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ds-faint,rgba(11,18,32,.38))] tabular-nums">
+        Fig. {String(index).padStart(2, "0")}
+      </figcaption>
+    </motion.figure>
   );
 }
 
@@ -61,96 +82,50 @@ export function ServiceHero({
 }) {
   const sectionRef = useRef<HTMLElement>(null);
 
-  const images =
-    heroImages && heroImages.length
-      ? heroImages
-      : FALLBACK_IMAGES;
-
+  const images = heroImages && heroImages.length ? heroImages : FALLBACK_IMAGES;
   const mainImage = images[0] ?? FALLBACK_IMAGES[0];
   const secondaryImage = images[1] ?? mainImage;
   const tertiaryImage = images[2] ?? secondaryImage;
+  const label = content.eyebrow ?? serviceKey;
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
 
-  const mainY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [0, 38]
-  );
-
-  const secondaryY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [0, -30]
-  );
-
-  const tertiaryY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [0, 22]
-  );
+  /* One gentle drift for the whole spread; the columns stay locked together. */
+  const spreadY = useTransform(scrollYProgress, [0, 1], [0, 28]);
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative min-h-svh overflow-hidden border-b border-slate-200/70 bg-[#FAFCFF]"
-    >
-      <BlueprintBackground />
-
-      <div className="pointer-events-none absolute left-[8%] top-[18%] h-[420px] w-[420px] rounded-full bg-[#1463FF]/[0.07] blur-[120px]" />
-
-      <div className="relative z-10 mx-auto grid min-h-svh max-w-7xl grid-cols-1 items-center gap-14 px-6 pb-20 pt-40 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
-        {/* =========================
-            LEFT — EDITORIAL COPY
-        ========================== */}
-
+    <section ref={sectionRef} className="relative min-h-svh overflow-hidden">
+      <div className="shell relative z-10 grid min-h-svh grid-cols-1 items-center gap-14 pb-20 pt-36 lg:grid-cols-12 lg:gap-16 lg:pt-32">
+        {/* LEFT: editorial copy */}
         <div className="lg:col-span-5">
           {content.eyebrow && (
-            <motion.div
+            <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.55,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="mb-7 flex items-center gap-3"
+              transition={{ duration: 0.55, ease: EASE }}
+              className="ds-eyebrow mb-7"
             >
-              <span className="h-px w-8 bg-[#1463FF]" />
-
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#1463FF]">
-                {content.eyebrow}
-              </span>
-            </motion.div>
+              {content.eyebrow}
+            </motion.p>
           )}
 
           <motion.h1
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.05,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="max-w-[680px] text-[clamp(3.5rem,5.5vw,6.2rem)] font-normal leading-[0.93] tracking-[-0.065em] text-slate-950"
+            transition={{ duration: 0.7, delay: 0.05, ease: EASE }}
+            className="ds-display max-w-[680px]"
           >
-            {content.title}{" "}
-            <span className="text-[#1463FF]">
-              {content.emphasis}
-            </span>
+            {content.title} <span className="ds-em">{content.emphasis}</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.65,
-              delay: 0.14,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="mt-7 max-w-[570px] text-base leading-8 text-slate-600 sm:text-lg"
+            transition={{ duration: 0.65, delay: 0.14, ease: EASE }}
+            className="ds-lead mt-7 max-w-[560px]"
           >
             {content.description}
           </motion.p>
@@ -158,161 +133,60 @@ export function ServiceHero({
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.6,
-              delay: 0.22,
-            }}
+            transition={{ duration: 0.6, delay: 0.22 }}
             className="mt-9 flex flex-wrap gap-3"
           >
-            <Link
-              href="/contact"
-              className="inline-flex min-h-[50px] items-center gap-3 rounded-full bg-[#08142A] px-7 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#1463FF]"
-            >
+            <Link href="/contact" className="ds-btn ds-btn--primary">
               {content.primaryCta}
               <ArrowRight className="h-4 w-4" />
             </Link>
-
-            <a
-              href="#problem"
-              className="inline-flex min-h-[50px] items-center rounded-full border border-slate-300 bg-white/70 px-7 text-sm font-semibold text-slate-800 transition duration-300 hover:border-slate-400 hover:bg-white"
-            >
+            <a href="#problem" className="ds-btn ds-btn--secondary">
               See the problem
             </a>
           </motion.div>
-
-          {/* =========================
-              SYSTEM META
-          ========================== */}
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{
-              duration: 0.8,
-              delay: 0.3,
-            }}
-            className="mt-12 grid grid-cols-3 border-t border-slate-200 pt-6"
-          >
-            <div className="pr-4">
-              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-400">
-                Deployment
-              </p>
-
-              <p className="mt-2 text-xs font-medium text-slate-800 sm:text-sm">
-                Private / Cloud
-              </p>
-            </div>
-
-            <div className="border-x border-slate-200 px-4">
-              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-400">
-                Security
-              </p>
-
-              <p className="mt-2 text-xs font-medium text-slate-800 sm:text-sm">
-                Enterprise Ready
-              </p>
-            </div>
-
-            <div className="pl-4">
-              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-400">
-                Ownership
-              </p>
-
-              <p className="mt-2 text-xs font-medium text-slate-800 sm:text-sm">
-                Client Owned
-              </p>
-            </div>
-          </motion.div>
         </div>
 
-        {/* =========================
-            RIGHT — IMAGE SYSTEM
-        ========================== */}
+        {/* RIGHT: newspaper spread. A double rule on top, a lead poster over two
+            columns, two stacked posters in the third, hairline column rules. */}
+        <motion.div style={{ y: spreadY }} className="relative lg:col-span-7">
+          <div aria-hidden="true" className="border-t-[3px] border-[var(--ds-ink)] pt-[3px]">
+            <div className="border-t border-[var(--ds-ink)]" />
+          </div>
 
-        <div className="relative lg:col-span-7">
-          <div className="grid grid-cols-12 items-center gap-4 sm:gap-6">
-            {/* Main dominant visual */}
+          <div className="grid grid-cols-[2fr_1fr] pt-4">
+            <div className="border-r border-[var(--ds-line)] pr-4 sm:pr-5">
+              <Poster
+                src={mainImage}
+                alt={`${label}: main poster`}
+                index={1}
+                priority
+                delay={0.12}
+                className="[&>.ds-frame]:aspect-[2/3] [&>.ds-frame]:flex-none"
+              />
+            </div>
 
-            <motion.div
-              style={{ y: mainY }}
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.12,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="relative col-span-7 aspect-[2/3] w-full overflow-hidden rounded-[24px] border border-slate-200/90 bg-white p-[5%] shadow-[0_20px_44px_rgba(14,92,238,0.10)] transition-transform duration-300 hover:scale-[1.01]"
-            >
-              <div className="relative h-full w-full overflow-hidden rounded-[14px]">
-                <VisualImage
-                  src={mainImage}
-                  alt={`${content.eyebrow ?? serviceKey} main visual`}
-                  priority
-                  className="h-full w-full object-contain"
-                />
-              </div>
-            </motion.div>
-
-            {/* Right stacked supporting visuals */}
-            <div className="col-span-5 flex flex-col gap-4 sm:gap-6">
-              {/* Supporting visual 1 */}
-
-              <motion.div
-                style={{ y: secondaryY }}
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{
-                  duration: 0.75,
-                  delay: 0.2,
-                }}
-                className="relative aspect-[2/3] w-full overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-[5%] shadow-[0_16px_36px_rgba(14,92,238,0.08)] transition-transform duration-300 hover:scale-[1.01]"
-              >
-                <div className="relative h-full w-full overflow-hidden rounded-[12px]">
-                  <VisualImage
-                    src={secondaryImage}
-                    alt={`${content.eyebrow ?? serviceKey} supporting visual`}
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-              </motion.div>
-
-              {/* Supporting visual 2 */}
-
-              <motion.div
-                style={{ y: tertiaryY }}
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{
-                  duration: 0.75,
-                  delay: 0.27,
-                }}
-                className="relative aspect-[2/3] w-full overflow-hidden rounded-[20px] border border-slate-200/90 bg-white p-[5%] shadow-[0_16px_36px_rgba(14,92,238,0.08)] transition-transform duration-300 hover:scale-[1.01]"
-              >
-                <div className="relative h-full w-full overflow-hidden rounded-[12px]">
-                  <VisualImage
-                    src={tertiaryImage}
-                    alt={`${content.eyebrow ?? serviceKey} secondary supporting visual`}
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-              </motion.div>
+            <div className="flex flex-col pl-4 sm:pl-5">
+              <Poster
+                src={secondaryImage}
+                alt={`${label}: supporting poster`}
+                index={2}
+                delay={0.2}
+                className="flex-1 border-b border-[var(--ds-line)] pb-4"
+              />
+              <Poster
+                src={tertiaryImage}
+                alt={`${label}: second supporting poster`}
+                index={3}
+                delay={0.27}
+                className="flex-1 pt-4"
+              />
             </div>
           </div>
 
-          <div className="pointer-events-none absolute -bottom-8 -right-8 -z-10 h-[250px] w-[250px] rounded-full bg-[#1463FF]/10 blur-[80px]" />
-        </div>
+          <div aria-hidden="true" className="mt-4 border-t border-[var(--ds-ink)]" />
+        </motion.div>
       </div>
     </section>
-  );
-}
-
-function BlueprintBackground() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(20,99,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(20,99,255,0.045)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:linear-gradient(to_bottom,black_60%,transparent_100%)]"
-    />
   );
 }
 

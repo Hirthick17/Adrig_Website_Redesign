@@ -18,9 +18,8 @@ export default function ProductsPage() {
         headlineAccent="real enterprise operations."
         description="Every product emerged from solving a high-stakes operational problem — then engineered into an enterprise platform."
       />
-      <section className="py-20 sm:py-28 bg-[#FAFCFF] border-b border-slate-200/60 relative overflow-hidden">
-        {/* Subtle Blueprint grid overlay */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(14,92,238,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(14,92,238,0.03)_1px,transparent_1px)] bg-[size:48px_48px] pointer-events-none" />
+      <section className="ds-section relative overflow-hidden">
+
 
         <div className="shell relative z-10">
           <div className="mb-12">

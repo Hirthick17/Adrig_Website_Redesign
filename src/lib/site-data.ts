@@ -453,8 +453,9 @@ export const PRODUCTS: Product[] = [
   {
     slug: "aladdyn",
     name: "Aladdyn.io",
-    tagline: "AI-Powered Automation Platform",
-    description: "A platform for building and running AI-driven automation workflows.",
+    tagline: "Internal AI Sales & Marketing Assistant",
+    description:
+      "ADRIG's internal AI assistant for sales and marketing. It answers customer enquiries on Instagram, Facebook and WhatsApp, and connects to Shopify for product and order details.",
   },
   {
     slug: "track-on",
@@ -534,8 +535,8 @@ export const WORK_ITEMS: WorkItem[] = [
     slug: "miporis",
     name: "Miporis",
     client: "Miporis",
-    category: "Analytics",
-    summary: "An analytics engagement focused on real-time operational insight.",
+    category: "Governance & risk",
+    summary: "Real-time analytics for an AI-powered corporate governance and risk platform.",
     challenge: ["Data spread across disconnected tools", "No single source of truth for decisions"],
     solution: "A consolidated analytics layer with dashboards built around real decisions.",
     keyFeatures: ["Unified analytics", "Custom dashboards", "Automated reporting"],
@@ -577,12 +578,22 @@ export const WORK_ITEMS: WorkItem[] = [
   {
     slug: "aladdyn",
     name: "Aladdyn",
-    client: "Aladdyn.io",
-    category: "AI Automation",
-    summary: "The AI-powered automation platform product engagement.",
-    challenge: ["Manual, repetitive operational workflows"],
-    solution: "An AI automation platform orchestrating workflows end-to-end.",
-    keyFeatures: ["AI agents", "Workflow orchestration", "Integrations"],
+    client: "ADRIG · Internal product",
+    category: "AI Sales & Marketing",
+    summary:
+      "Our own internal AI sales and marketing assistant. It answers customer enquiries on Instagram, Facebook and WhatsApp, and uses Shopify for product and order details.",
+    challenge: [
+      "Customer enquiries spread across Instagram, Facebook and WhatsApp",
+      "The same product, price and order questions answered by hand",
+      "Interested buyers lost between the chat and the store",
+    ],
+    solution:
+      "One AI assistant that replies on every channel using live Shopify product and order data, and hands interested buyers to the sales team.",
+    keyFeatures: [
+      "Instagram, Facebook and WhatsApp in one place",
+      "Answers from Shopify products and orders",
+      "Lead capture and handover to sales",
+    ],
     technologies: ["Python", "LangChain", "AWS"],
   },
   {

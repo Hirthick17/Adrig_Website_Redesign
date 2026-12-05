@@ -3,13 +3,13 @@ import CTASection from "@/components/ui/CTASection";
 import { HomeFlowEnvironment } from "@/components/home/HomeFlowEnvironment";
 import { FlowSection } from "@/components/home/FlowSection";
 import StoryBridge from "@/components/home/StoryBridge";
+import ClientLogos from "@/components/home/ClientLogos";
 import {
   WhyAdrigSection,
   ServicesSection,
   ProductsSection,
   HowWeWorkSection,
   CaseStudiesSection,
-  TestimonialsSection,
   IndustriesSection,
   TechnologiesSection,
 } from "@/components/home/HomeSections";
@@ -56,17 +56,11 @@ export default function Home() {
           <CaseStudiesSection />
         </FlowSection>
 
-        <div className="snap-start">
-          <StoryBridge story="cases-to-testimonials" />
-        </div>
+        {/* Testimonials hidden until real, approved quotes and photos exist (CLAUDE.md §29). */}
 
         <FlowSection className="snap-start">
-          <TestimonialsSection />
+          <ClientLogos />
         </FlowSection>
-
-        <div className="snap-start">
-          <StoryBridge story="testimonials-to-industries" />
-        </div>
 
         <FlowSection className="snap-start">
           <IndustriesSection />

@@ -11,30 +11,35 @@ import {
   useSpring,
 } from "framer-motion";
 
-import type { ProblemStep } from "@/content/services";
+import type { ProblemStep, ServiceKey } from "@/content/services";
+import { PROBLEM_VISUALS } from "@/content/problem-visuals";
+import { ProblemInfographic } from "@/components/ds/problem-infographics";
 
-const FALLBACK_IMAGES = [
-  "/services/Ai_consultation.png",
-  "/services/Ai_Automation.png",
-  "/services/SoftwareDevelopment.png",
-];
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-function ResponsiveImage({
-  src,
-  alt,
-}: {
-  src: string;
-  alt: string;
-}) {
+/** Problem scenes are 16:10 (1600×1000). Thin 4px frame; the image fills it edge to edge. */
+function ProblemImage({ src, alt }: { src: string; alt: string }) {
   return (
-    <Image
-      src={src}
-      alt={alt}
-      fill
-      sizes="(max-width: 1024px) 100vw, 1100px"
-      className="object-contain"
-      unoptimized={src.startsWith("http")}
-    />
+    <div className="ds-frame w-full">
+      <div className="ds-media aspect-[16/10] w-full">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes="(max-width: 1024px) 100vw, 760px"
+          className="object-cover"
+          unoptimized={src.startsWith("http")}
+        />
+      </div>
+    </div>
+  );
+}
+
+function StepIndex({ index, total }: { index: number; total: number }) {
+  return (
+    <span className="ds-meta tabular-nums">
+      {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+    </span>
   );
 }
 
@@ -42,6 +47,7 @@ export function ProblemStory({
   title,
   description,
   steps,
+  serviceKey,
   problemImages,
 }: {
   title: string;
@@ -51,227 +57,111 @@ export function ProblemStory({
   problemImages?: string[];
 }) {
   const storyRef = useRef<HTMLDivElement>(null);
-
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const images =
-    problemImages && problemImages.length
-      ? problemImages
-      : FALLBACK_IMAGES;
-
-  const activeImage =
-    images[activeIndex % images.length] ??
-    FALLBACK_IMAGES[0];
-
-  const activeStep =
-    steps[activeIndex] ?? steps[0];
+  const images = problemImages?.length ? problemImages : [];
+  const imageFor = (i: number) => (images.length ? images[i % images.length] : undefined);
+  const activeStep = steps[activeIndex] ?? steps[0];
+  const activeImage = imageFor(activeIndex);
+  const visuals = serviceKey ? PROBLEM_VISUALS[serviceKey as ServiceKey] : undefined;
+  const visualFor = (i: number) => visuals?.[i];
 
   const { scrollYProgress } = useScroll({
     target: storyRef,
     offset: ["start start", "end end"],
   });
 
-  const smoothProgress = useSpring(
-    scrollYProgress,
-    {
-      stiffness: 90,
-      damping: 24,
-      mass: 0.35,
-    }
-  );
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 24,
+    mass: 0.35,
+  });
 
-  useMotionValueEvent(
-    scrollYProgress,
-    "change",
-    (progress) => {
-      if (!steps.length) return;
-
-      const rawIndex = Math.floor(
-        progress * steps.length
-      );
-
-      const nextIndex = Math.max(
-        0,
-        Math.min(
-          steps.length - 1,
-          rawIndex
-        )
-      );
-
-      setActiveIndex(nextIndex);
-    }
-  );
+  useMotionValueEvent(scrollYProgress, "change", (progress) => {
+    if (!steps.length) return;
+    const next = Math.max(0, Math.min(steps.length - 1, Math.floor(progress * steps.length)));
+    setActiveIndex(next);
+  });
 
   if (!steps.length) return null;
 
+  const jumpTo = (index: number) => {
+    const root = storyRef.current;
+    if (!root) return;
+    const available = root.offsetHeight - window.innerHeight;
+    const ratio = steps.length <= 1 ? 0 : index / (steps.length - 1);
+    window.scrollTo({ top: root.offsetTop + available * ratio, behavior: "smooth" });
+  };
+
   return (
-    <section
-      id="problem"
-      className="relative border-b border-slate-200/70 bg-white"
-    >
-      {/* =====================================================
-          INTRO
-      ====================================================== */}
-
-      <div className="shell mx-auto max-w-7xl px-6 pb-14 pt-20 sm:px-8 sm:pb-20 sm:pt-28 lg:px-12">
+    <section id="problem" className="relative">
+      {/* ── Intro ─────────────────────────────────────────── */}
+      <div className="shell pt-[var(--ds-section)]">
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 28,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-            amount: 0.35,
-          }}
-          transition={{
-            duration: 0.75,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="max-w-[940px]"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.6, ease: EASE }}
+          className="ds-head"
         >
-          <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#1463FF]">
-            Operational friction
-          </p>
-
-          <h2 className="mt-5 max-w-[920px] text-[clamp(3rem,5.3vw,6rem)] font-normal leading-[0.93] tracking-[-0.065em] text-slate-950">
-            {title}
-          </h2>
-
-          <p className="mt-7 max-w-[720px] text-base leading-8 text-slate-600 sm:text-lg">
-            {description}
-          </p>
+          <p className="ds-eyebrow">The problem</p>
+          <h2 className="ds-h2 mt-5">{title}</h2>
+          <p className="ds-lead mt-6">{description}</p>
         </motion.div>
       </div>
 
-      {/* =====================================================
-          DESKTOP STICKY STORY
-      ====================================================== */}
-
+      {/* ── Desktop: pinned story ─────────────────────────── */}
       <div
         ref={storyRef}
         className="relative hidden lg:block"
-        style={{
-          height: `${Math.max(
-            steps.length * 92,
-            276
-          )}vh`,
-        }}
+        style={{ height: `${Math.max(steps.length * 92, 276)}vh` }}
       >
-        <div className="sticky top-[88px] flex h-[calc(100svh-88px)] items-center py-8">
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 30,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-              amount: 0.15,
-            }}
-            transition={{
-              duration: 0.7,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="shell mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12"
-          >
-            <div className="mx-auto grid h-[calc(100svh-140px)] max-h-[760px] min-h-[580px] max-w-[1320px] grid-cols-1 overflow-hidden rounded-[32px] border border-[#C9D9F4] bg-white shadow-[0_30px_90px_rgba(14,92,238,0.10)] lg:grid-cols-12">
-              {/* =============================================
-                  LEFT CONTENT PANEL (Brand Blue + White Text)
-              ============================================== */}
-              <div className="relative flex flex-col justify-between bg-[#0E5CEE] p-8 text-white sm:p-10 lg:col-span-5 lg:p-12">
-                {/* TOP: Problem counter pill */}
-                <div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 backdrop-blur-sm">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
-                      Problem {String(activeIndex + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
-                    </span>
-                  </div>
-                </div>
+        <div className="sticky top-[88px] flex h-[calc(100svh-88px)] items-center">
+          <div className="shell w-full">
+            <div className="ds-card grid grid-cols-12 items-stretch gap-12 overflow-hidden p-10 xl:p-12">
+              {/* Copy */}
+              <div className="col-span-5 flex h-full min-h-[460px] flex-col">
+                <StepIndex index={activeIndex} total={steps.length} />
 
-                {/* MIDDLE: Animated Problem Narrative */}
-                <div className="my-auto py-6">
+                <div className="mt-5 mb-8">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeStep.title}
-                      initial={{
-                        opacity: 0,
-                        x: -16,
-                      }}
-                      animate={{
-                        opacity: 1,
-                        x: 0,
-                      }}
-                      exit={{
-                        opacity: 0,
-                        x: 16,
-                      }}
-                      transition={{
-                        duration: 0.38,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -14 }}
+                      transition={{ duration: 0.38, ease: EASE }}
                     >
-                      <span className="font-mono text-xs font-semibold tracking-[0.2em] text-white/70">
-                        {String(activeIndex + 1).padStart(3, "0")}
-                      </span>
-
-                      <h3 className="mt-3 text-[clamp(2rem,2.8vw,3.2rem)] font-medium leading-[1.04] tracking-[-0.05em] text-white">
-                        {activeStep.title}
-                      </h3>
-
-                      <p className="mt-5 text-base leading-8 text-white/85 sm:text-lg">
-                        {activeStep.description}
-                      </p>
+                      <h3 className="ds-h3">{activeStep.title}</h3>
+                      <p className="ds-body mt-3">{activeStep.description}</p>
+                      {visualFor(activeIndex) && (
+                        <ProblemInfographic v={visualFor(activeIndex)!} className="mt-8" />
+                      )}
                     </motion.div>
                   </AnimatePresence>
                 </div>
 
-                {/* BOTTOM: Progress bar & step switcher */}
-                <div>
-                  <div className="h-1 w-full overflow-hidden rounded-full bg-white/20">
+                <div className="mt-auto">
+                  <div className="h-[3px] w-full overflow-hidden rounded-full bg-[var(--ds-accent-soft)]">
                     <motion.div
-                      style={{
-                        scaleX: smoothProgress,
-                        transformOrigin: "left",
-                      }}
-                      className="h-full w-full bg-white"
+                      style={{ scaleX: smoothProgress, transformOrigin: "left" }}
+                      className="h-full w-full bg-[var(--ds-accent)]"
                     />
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between">
+                  <div className="mt-4 flex items-center gap-6">
                     {steps.map((step, index) => (
                       <button
                         key={`${step.title}-progress`}
                         type="button"
-                        onClick={() => {
-                          const root = storyRef.current;
-                          if (!root) return;
-                          const top = root.offsetTop;
-                          const available = root.offsetHeight - window.innerHeight;
-                          const ratio = steps.length <= 1 ? 0 : index / (steps.length - 1);
-                          window.scrollTo({
-                            top: top + available * ratio,
-                            behavior: "smooth",
-                          });
-                        }}
-                        className={`flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors duration-300 ${
+                        onClick={() => jumpTo(index)}
+                        aria-label={`Show problem ${index + 1}: ${step.title}`}
+                        className={`text-[13px] font-medium tabular-nums transition-colors duration-300 ${
                           index === activeIndex
-                            ? "font-bold text-white"
-                            : "text-white/50 hover:text-white"
+                            ? "text-[var(--ds-accent)]"
+                            : "text-slate-400 hover:text-slate-700"
                         }`}
                       >
-                        <span
-                          className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                            index === activeIndex ? "bg-white" : "bg-white/40"
-                          }`}
-                        />
                         {String(index + 1).padStart(2, "0")}
                       </button>
                     ))}
@@ -279,108 +169,54 @@ export function ProblemStory({
                 </div>
               </div>
 
-              {/* =============================================
-                  RIGHT IMAGE PANEL (Full Image, No Border Box)
-              ============================================== */}
-              <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-white p-4 sm:p-6 lg:col-span-7 lg:p-8">
+              {/* Image */}
+              <div className="col-span-7 self-center">
                 <AnimatePresence mode="wait">
-                  <motion.div
-                    key={`${activeIndex}-${activeImage}`}
-                    initial={{
-                      opacity: 0,
-                      scale: 0.98,
-                    }}
-                    animate={{
-                      opacity: 1,
-                      scale: 1,
-                    }}
-                    exit={{
-                      opacity: 0,
-                      scale: 1.02,
-                    }}
-                    transition={{
-                      duration: 0.45,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="relative z-10 flex h-full w-full items-center justify-center"
-                  >
-                    <div className="relative flex h-full w-full items-center justify-center overflow-hidden">
-                      <ResponsiveImage
-                        src={activeImage}
-                        alt={activeStep?.title ?? title}
-                      />
-                    </div>
-                  </motion.div>
+                  {activeImage && (
+                    <motion.div
+                      key={`${activeIndex}-${activeImage}`}
+                      initial={{ opacity: 0, scale: 0.985 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 1.015 }}
+                      transition={{ duration: 0.45, ease: EASE }}
+                    >
+                      <ProblemImage src={activeImage} alt={activeStep.title} />
+                    </motion.div>
+                  )}
                 </AnimatePresence>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
 
-      {/* =====================================================
-          MOBILE
-      ====================================================== */}
-
-      <div className="shell mx-auto max-w-7xl space-y-16 px-6 pb-20 sm:px-8 lg:hidden">
+      {/* ── Mobile / tablet: stacked panels ───────────────── */}
+      <div className="shell space-y-14 pb-[var(--ds-section)] lg:hidden">
         {steps.map((step, index) => {
-          const image =
-            images[index % images.length] ??
-            FALLBACK_IMAGES[0];
-
+          const image = imageFor(index);
           return (
             <motion.article
               key={step.title}
-              initial={{
-                opacity: 0,
-                y: 28,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              viewport={{
-                once: true,
-                amount: 0.2,
-              }}
-              transition={{
-                duration: 0.6,
-                ease: [
-                  0.22,
-                  1,
-                  0.36,
-                  1,
-                ],
-              }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, ease: EASE }}
+              className="ds-card p-5 sm:p-7"
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-[#EEF3F9]">
-                <ResponsiveImage
-                  src={image}
-                  alt={step.title}
-                />
-              </div>
-
-              <div className="mt-6 grid grid-cols-[45px_1fr] gap-4">
-                <span className="pt-1 font-mono text-[9px] tracking-[0.16em] text-[#1463FF]">
-                  {String(
-                    index + 1
-                  ).padStart(3, "0")}
-                </span>
-
-                <div>
-                  <h3 className="text-2xl font-medium leading-tight tracking-[-0.04em] text-slate-950">
-                    {step.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-7 text-slate-600">
-                    {step.description}
-                  </p>
-                </div>
+              {image && <ProblemImage src={image} alt={step.title} />}
+              <div className="mt-6">
+                <StepIndex index={index} total={steps.length} />
+                <h3 className="ds-title mt-2">{step.title}</h3>
+                <p className="ds-body mt-3">{step.description}</p>
+                {visualFor(index) && <ProblemInfographic v={visualFor(index)!} className="mt-7" />}
               </div>
             </motion.article>
           );
         })}
       </div>
+
+      {/* Desktop spacing after the pinned story */}
+      <div className="hidden h-[var(--ds-section)] lg:block" aria-hidden="true" />
     </section>
   );
 }

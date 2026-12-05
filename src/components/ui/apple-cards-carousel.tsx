@@ -378,7 +378,7 @@ export const BlurImage = ({
         className,
       )}
       onLoad={() => setLoading(false)}
-      src={src}
+      src={src.startsWith("/") ? "/_next/image?url=" + encodeURIComponent(src) + "&w=828&q=72" : src}
       width={fill ? undefined : (width ?? 500)}
       height={fill ? undefined : (height ?? 500)}
       loading="lazy"

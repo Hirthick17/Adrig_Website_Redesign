@@ -63,7 +63,6 @@ export default function Hero() {
 
   const targetTRef = useRef<number>(0);
   const currentTRef = useRef<number>(0);
-  const idleTimeRef = useRef<number>(0);
   const rafRef = useRef<number>(0);
 
   const [isReducedMotion, setIsReducedMotion] = useState(false);
@@ -224,10 +223,24 @@ export default function Hero() {
     currentTRef.current = initialT;
     cinema.render(initialT, 0);
     applyOverlay(initialT);
-    setScrollProgress(initialT);
+    setScrollProgress(initialT < 0.65 ? 0 : initialT < 0.75 ? 0.7 : 1);
+
+    // The scene is a pure function of scroll progress, so frames are drawn only while
+    // progress is still easing toward its target. At rest the loop stops completely and the
+    // next scroll restarts it: no idle redraws and no main-thread work once the user stops.
+    const bucket = (t: number) => (t < 0.65 ? 0 : t < 0.75 ? 0.7 : 1);
+    let running = false;
+    const kick = () => {
+      if (running) return;
+      running = true;
+      rafRef.current = requestAnimationFrame(frame);
+    };
 
     const handleScroll = () => {
-      targetTRef.current = getScrollProgress();
+      const next = getScrollProgress();
+      if (next === targetTRef.current && next === currentTRef.current) return;
+      targetTRef.current = next;
+      kick();
     };
 
     const handleResize = () => {
@@ -244,27 +257,24 @@ export default function Hero() {
 
     function frame() {
       const diff = targetTRef.current - currentTRef.current;
-      if (Math.abs(diff) > 0.0002) {
-        currentTRef.current += diff * 0.14;
-      } else {
-        currentTRef.current = targetTRef.current;
-      }
+      const settled = Math.abs(diff) <= 0.0002;
+      currentTRef.current = settled ? targetTRef.current : currentTRef.current + diff * 0.14;
 
       const t = clamp(currentTRef.current, 0, 1);
-      setScrollProgress(t);
-
-      // Subtle ambient zoom when static at end of track
-      idleTimeRef.current += 0.016;
-      const extraZoom = t >= 0.88 ? clamp(Math.sin(idleTimeRef.current * 0.4) * 0.012, 0, 0.03) : 0;
+      setScrollProgress(bucket(t));
 
       if (cinemaRef.current) {
-        cinemaRef.current.render(t, extraZoom);
+        cinemaRef.current.render(t, 0);
       }
       applyOverlay(t);
 
+      if (settled) {
+        running = false;
+        rafRef.current = 0;
+        return;
+      }
       rafRef.current = requestAnimationFrame(frame);
     }
-    rafRef.current = requestAnimationFrame(frame);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);

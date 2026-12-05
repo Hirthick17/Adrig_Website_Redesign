@@ -55,7 +55,7 @@ const SERVICE_STORIES: ServiceStory[] = [
     ],
 
     image:
-      "/visuals/services/meme-posters/01-chatbot.png",
+      "/images/home/card-chatbot.webp",
 
     hook:
       "Your support team has answered this question 847 times.",
@@ -75,7 +75,7 @@ const SERVICE_STORIES: ServiceStory[] = [
     ],
 
     image:
-      "/visuals/services/meme-posters/02-software-development.png",
+      "/images/home/card-software.webp",
 
     hook:
       "You fixed one bug. Apparently its entire family lives here now.",
@@ -94,7 +94,7 @@ const SERVICE_STORIES: ServiceStory[] = [
     ],
 
     image:
-      "/visuals/services/meme-posters/03-workflow-automation.png",
+      "/images/home/card-workflow.webp",
 
     hook:
       "Your PDF has travelled farther than most employees.",
@@ -113,7 +113,7 @@ const SERVICE_STORIES: ServiceStory[] = [
     ],
 
     image:
-      "/visuals/services/meme-posters/04-ai-automation.png",
+      "/images/home/card-ai-automation.webp",
 
     hook:
       "Eight tabs. Seven repetitive tasks. One very tired human API.",
@@ -133,7 +133,7 @@ const SERVICE_STORIES: ServiceStory[] = [
     ],
 
     image:
-      "/visuals/services/meme-posters/05-generative-ai.png",
+      "/images/home/card-generative-ai.webp",
 
     hook:
       "The AI sounds extremely sure. The documents strongly disagree.",
@@ -159,7 +159,7 @@ const SERVICE_STORIES: ServiceStory[] = [
     ],
 
     image:
-      "/visuals/services/meme-posters/07-ai-consultation.png",
+      "/images/home/card-ai-ml.webp",
 
     hook:
       "Everyone has an AI roadmap. Nobody can explain where it is going.",
@@ -181,7 +181,7 @@ const SERVICE_STORIES: ServiceStory[] = [
     ],
 
     image:
-      "/visuals/services/meme-posters/06-data-analysis.png",
+      "/images/home/card-data-engineering.webp",
 
     hook:
       "The pipeline ran successfully. Finding the data is a different story.",
@@ -201,7 +201,7 @@ const SERVICE_STORIES: ServiceStory[] = [
     ],
 
     image:
-      "/visuals/services/meme-posters/06-data-analysis.png",
+      "/images/home/card-data-analysis.webp",
 
     hook:
       "The insight is definitely here somewhere.",
@@ -220,7 +220,7 @@ const SERVICE_STORIES: ServiceStory[] = [
     ],
 
     image:
-      "/visuals/services/meme-posters/08-blockchain.png",
+      "/images/home/card-blockchain.webp",
 
     hook:
       "Everybody has the correct transaction. Somehow none of them match.",
@@ -493,14 +493,7 @@ export const Card = ({
                     1,
                   ],
                 }}
-                className="
-                  max-w-[600px]
-                  text-[clamp(1.5rem,2.3vw,2.35rem)]
-                  font-normal
-                  leading-[1.12]
-                  tracking-[-0.04em]
-                  text-[#0E5CEE]
-                "
+                className="ds-h3 max-w-[600px] text-[#0E5CEE]"
               >
                 {story.hook}
               </motion.h2>
@@ -615,16 +608,16 @@ export const Card = ({
                 h-[240px]
                 w-full
                 overflow-hidden
-                rounded-[20px]
-                sm:rounded-[24px]
-                lg:rounded-[26px]
+                rounded-[18px]
                 border
                 border-slate-200/80
-                bg-slate-50
+                bg-white
+                p-[4px]
                 sm:h-[290px]
                 lg:h-full
               "
             >
+              <div className="relative h-full w-full overflow-hidden rounded-[14px] bg-slate-50">
               <motion.div
                 style={{
                   scale:
@@ -666,21 +659,7 @@ export const Card = ({
                   to-transparent
                 "
               />
-
-              {/* INNER POSTER FRAME */}
-
-              <div
-                aria-hidden="true"
-                className="
-                  pointer-events-none
-                  absolute
-                  inset-[8px]
-                  rounded-[14px]
-                  sm:rounded-[18px]
-                  border
-                  border-slate-300/30
-                "
-              />
+              </div>
             </div>
           </div>
         </div>
@@ -762,19 +741,7 @@ const StackingCards =
                 sm:py-20
               "
             >
-              {/* Blueprint */}
 
-              <div
-                aria-hidden="true"
-                className="
-                  pointer-events-none
-                  absolute
-                  inset-0
-                  bg-[linear-gradient(to_right,rgba(20,99,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(20,99,255,0.05)_1px,transparent_1px)]
-                  bg-[size:48px_48px]
-                  [mask-image:radial-gradient(ellipse_75%_65%_at_50%_50%,#000_60%,transparent_100%)]
-                "
-              />
 
               <motion.div
                 initial={{
@@ -806,13 +773,7 @@ const StackingCards =
                 "
               >
                 <h2
-                  className="
-                    text-[clamp(3rem,5.2vw,6rem)]
-                    font-normal
-                    leading-[0.94]
-                    tracking-[-0.065em]
-                    text-slate-950
-                  "
+                  className="ds-h2"
                 >
                   {headingTitle ||
                     "Problems you probably recognise."}

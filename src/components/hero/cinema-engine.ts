@@ -85,9 +85,6 @@ const BG = "#F7F9FC";
 const INK = "11,18,32";
 const BLUE = "14,92,238";
 const BLUEL = "91,145,245";
-/* The mark's own gradient, sampled off public/logo.jpg: #153f91 → #0d4fd7 → #1463ff. */
-const MARK_DEEP = "21,63,145";
-const MARK_LIT = "20,99,255";
 /* Silhouette and border edges — medium ADRIG blue so all block outlines stay in the
    same blue family as the glass glow and never create a dark/black contrast. */
 const EDGE_INK = "100,152,228";
@@ -601,9 +598,9 @@ export class Cinema {
     /** Sized off the facade it is mounted on: 89% of the 16.2-wide setback at y 37–44,
         which leaves it overhanging the 12.6-wide setback above — the sign belongs to the
         shaft's shoulders rather than being tucked inside one floor of it. */
-    const W = 14.4;
+    const W = 22.5;
     const H = W / MARK_ASPECT;
-    const cy = 43.2;
+    const cy = 44.2;
     /** Distance from the tower axis to the sign's back plane. Setback 3's glass is at
         8.1 and setback 4's at 6.3, so the sign clears both and reads as mounted, not inlaid. */
     const back = 8.7;
@@ -641,30 +638,30 @@ export class Cinema {
     // This is how a polished extruded letter looks under a hard overhead key light:
     // brilliant catchlight at top, full-saturation hue in the middle two-thirds,
     // dark undercut at the base for weight and depth.
-    const faceTop    = rgba("255,255,255",        0.95 * a * solid); // overhead specular
-    const faceLitHi  = rgba("80,160,255",         0.90 * a * solid); // lit upper body
-    const faceBody   = rgba(MARK_LIT,             1.00 * a * solid); // #1463ff electric blue core
-    const faceBase   = rgba(MARK_DEEP,            0.92 * a * solid); // deep navy base — weight
+    const faceTop    = rgba("240,248,255",        1.00 * a * solid); // white-hot neon core
+    const faceLitHi  = rgba("130,200,255",        1.00 * a * solid); // bright cyan-blue
+    const faceBody   = rgba("50,140,255",         1.00 * a * solid); // electric blue
+    const faceBase   = rgba("30,110,255",         1.00 * a * solid); // lit blue base, never navy
     const face: string[] = [faceTop, faceLitHi, faceBody, faceBase];
 
     // Deep navy wall — reads as a real machined extrusion, not a coloured shadow.
-    const wall = rgba("4,18,52",                  0.95 * a * solid);
+    const wall = rgba("150,200,255",              0.95 * a * solid);
 
     // Two-tier halo: a wide soft outer corona + a tight bright inner ring.
     const halo: [string, string] = [
-      rgba("80,160,255",  (0.28 + live * 0.18) * a),  // wide soft corona
-      rgba("180,220,255", (0.42 + live * 0.22) * a),  // tight bright inner
+      rgba("90,175,255",  (0.40 + live * 0.20) * a),  // wide soft corona
+      rgba("200,232,255", (0.60 + live * 0.25) * a),  // tight bright inner
     ];
 
     // Crisp emissive rim — very bright at full live so it reads as a self-lit neon edge.
-    const rim = rgba("220,240,255", (0.96 + live * 0.04) * a * draw);
+    const rim = rgba("245,251,255", a * draw);
 
     // Bloom: much larger radius and stronger colour for Hollywood presence.
     // The wide pass creates the surrounding aura; the mark stays readable because
     // the solid face colour is opaque underneath it.
     const bloom: [string, number] | undefined = this._compact
-      ? [rgba(MARK_LIT, (0.60 + live * 0.25) * a), 12 + live * 10]
-      : [rgba("120,180,255", (0.70 + live * 0.30) * a), 24 + live * 22];
+      ? [rgba("90,170,255", (0.80 + live * 0.20) * a), 18 + live * 12]
+      : [rgba("90,170,255", (0.85 + live * 0.15) * a), 34 + live * 26];
 
 
     for (let o = 0; o < MARK_OUTLINES.length; o++) {
@@ -703,7 +700,7 @@ export class Cinema {
       for (let i = 0; i < n; i++) lip[i] = at(path[i].u * H, path[i].v * H, front + 0.05);
       lip[n] = lip[0];
       const keep = Math.max(2, Math.round((n + 1) * draw));
-      this._poly(keep >= n + 1 ? lip : lip.slice(0, keep), rim, 1.6, halo, bloom);
+      this._poly(keep >= n + 1 ? lip : lip.slice(0, keep), rim, 2.6, halo, bloom);
     }
 
     // The sign is mounted on the shaft, so its centroid depth sits inside the shaft's own

@@ -32,12 +32,10 @@ function IllustrationPipeline() {
         {['Ingest', 'Parse', 'Reason', 'Validate', 'Deploy'].map((label, i) => {
           const xs = [60, 130, 200, 270, 340];
           return (
-            <text key={label} x={xs[i]} y="128" textAnchor="middle" fontSize="9" fill="#52627A" fontFamily="Inter, sans-serif" letterSpacing="0.04em">{label}</text>
+            <text key={label} x={xs[i]} y="128" textAnchor="middle" fontSize="9" fill="#52627A" letterSpacing="0.04em">{label}</text>
           );
         })}
-        <circle r="4" fill="#1463FF" opacity="0.9">
-          <animateMotion dur="2.4s" repeatCount="indefinite" path="M60,100 L340,100" />
-        </circle>
+        <circle cx="60" cy="100" r="4" fill="#1463FF" opacity="0.9" className="svg-travel" />
       </g>
     </svg>
   );
@@ -60,7 +58,7 @@ function IllustrationArchitecture() {
       ].map(({ y, w, label, color, stroke }) => (
         <g key={label}>
           <rect x={(400 - w) / 2} y={y} width={w} height={36} rx="8" fill={color} stroke={stroke} strokeWidth="1" />
-          <text x="200" y={y + 22} textAnchor="middle" fontSize="10" fill="#0B213F" fontFamily="Inter, sans-serif" fontWeight="500">{label}</text>
+          <text x="200" y={y + 22} textAnchor="middle" fontSize="10" fill="#0B213F" fontWeight="500">{label}</text>
         </g>
       ))}
       <line x1="200" y1="76" x2="200" y2="90" stroke="#347DFF" strokeWidth="1.5" />
@@ -90,12 +88,9 @@ function IllustrationDeployment() {
       ))}
       <path d="M 180 80 C 240 80 240 110 300 110" stroke="#1463FF" strokeWidth="1.5" fill="none" strokeDasharray="5 3" />
       <circle cx="300" cy="110" r="18" fill="white" stroke="#A9C8FF" strokeWidth="1" />
-      <text x="300" y="115" textAnchor="middle" fontSize="9" fill="#0B213F" fontFamily="Inter, sans-serif" fontWeight="600">LIVE</text>
-      <circle cx="300" cy="110" r="26" fill="none" stroke="#1463FF" strokeWidth="1" opacity="0.4">
-        <animate attributeName="r" values="18;32;18" dur="2s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.4;0;0.4" dur="2s" repeatCount="indefinite" />
-      </circle>
-      <text x="300" y="155" textAnchor="middle" fontSize="9" fill="#52627A" fontFamily="Inter, sans-serif" letterSpacing="0.04em">99.9% UPTIME</text>
+      <text x="300" y="115" textAnchor="middle" fontSize="9" fill="#0B213F" fontWeight="600">LIVE</text>
+      <circle cx="300" cy="110" r="18" fill="none" stroke="#1463FF" strokeWidth="1" opacity="0.4" className="svg-ping" />
+      <text x="300" y="155" textAnchor="middle" fontSize="9" fill="#52627A" letterSpacing="0.04em">99.9% UPTIME</text>
     </svg>
   );
 }
@@ -127,7 +122,7 @@ function IllustrationSecurity() {
           <circle cx={pt.x} cy={pt.y} r="5" fill="white" stroke="#CFE0FF" strokeWidth="1" />
         </g>
       ))}
-      <text x="200" y="185" textAnchor="middle" fontSize="9" fill="#52627A" fontFamily="Inter, sans-serif" letterSpacing="0.05em">PRIVATE · AIR-GAPPED · SOVEREIGN</text>
+      <text x="200" y="185" textAnchor="middle" fontSize="9" fill="#52627A" letterSpacing="0.05em">PRIVATE · AIR-GAPPED · SOVEREIGN</text>
     </svg>
   );
 }
@@ -214,7 +209,7 @@ export function StrengthsFullScreenHero() {
           initial={{ opacity: 0, y: 25 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 }}
           transition={{ duration: 0.6, delay: 0.12 }}
-          className="text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-slate-950 leading-[1.08] max-w-4xl mx-auto font-sans"
+          className="ds-h2 max-w-4xl mx-auto font-sans"
         >
           Engineered for precision. Built for autonomous scale.
         </motion.h2>

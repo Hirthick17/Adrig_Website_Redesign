@@ -397,19 +397,6 @@ export default function StoryBridge({
             It should be felt, not noticed.
         ==================================================== */}
 
-        <div
-          aria-hidden="true"
-          className="
-            pointer-events-none
-            absolute inset-0
-
-            bg-[linear-gradient(to_right,rgba(14,92,238,0.026)_1px,transparent_1px),linear-gradient(to_bottom,rgba(14,92,238,0.026)_1px,transparent_1px)]
-
-            bg-[size:96px_96px]
-
-            [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,black_10%,transparent_92%)]
-          "
-        />
 
         {/* ====================================================
             TOP CONNECTOR
@@ -471,17 +458,9 @@ export default function StoryBridge({
                 y: line1Y,
 
                 fontFamily:
-                  'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+                  'var(--font-sans)',
               }}
-              className="
-                text-[clamp(2.6rem,5vw,5.35rem)]
-                font-medium
-                leading-[0.96]
-                tracking-[-0.058em]
-                text-[#0B1220]
-
-                [text-wrap:balance]
-              "
+              className="ds-display [text-wrap:balance]"
             >
               {
                 definition.line1
@@ -500,20 +479,9 @@ export default function StoryBridge({
               }
               style={{
                 fontFamily:
-                  'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+                  'var(--font-sans)',
               }}
-              className="
-                mt-2
-
-                text-[clamp(2.6rem,5vw,5.35rem)]
-                font-medium
-                leading-[0.96]
-                tracking-[-0.058em]
-
-                text-[#0E5CEE]
-
-                [text-wrap:balance]
-              "
+              className="ds-display mt-2 text-[#0E5CEE] [text-wrap:balance]"
             >
               {words.map(
                 (
@@ -981,14 +949,7 @@ function StaticBridge({
           "
         >
           <h2
-            className="
-              text-[clamp(2.6rem,5vw,5.35rem)]
-              font-medium
-              leading-[0.96]
-              tracking-[-0.058em]
-              text-[#0B1220]
-              [text-wrap:balance]
-            "
+            className="ds-display [text-wrap:balance]"
           >
             {
               definition.line1

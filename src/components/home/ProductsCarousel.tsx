@@ -4,6 +4,7 @@ import React from "react";
 import { Carousel, Card } from "@/components/ui/apple-cards-carousel";
 import { InteractiveHoverButton } from "@/registry/magicui/interactive-hover-button";
 import { PRODUCTS } from "@/lib/site-data";
+import { WORK_DEMO_NOTE } from "@/content/work-images";
 
 /* ---- Per-product expanded content ---- */
 
@@ -19,7 +20,7 @@ const PRODUCT_DETAILS: Record<
       "Live tracking dashboards with incident alerts",
     ],
     tech: ["React", "Node.js", "PostgreSQL", "AWS"],
-    image: "/images/work/RBMS.png",
+    image: "/images/work/southern-railways/screen-a.webp",
   },
   billsapp: {
     features: [
@@ -29,17 +30,17 @@ const PRODUCT_DETAILS: Record<
       "Compliance-ready audit trails and exportable records",
     ],
     tech: ["React", "Node.js", "PostgreSQL"],
-    image: "/images/work/Billsapp.png",
+    image: "/images/work/billsapp/screen-a.webp",
   },
   aladdyn: {
     features: [
-      "Visual workflow builder for AI-driven automation pipelines",
-      "Pre-built connectors for common enterprise systems",
-      "Rule engine with human-in-the-loop review steps",
-      "Usage analytics and execution history at every stage",
+      "Answers customer enquiries on Instagram, Facebook and WhatsApp",
+      "Connects to Shopify for products, prices, stock and order status",
+      "Captures interested buyers and hands them to the sales team",
+      "Built and used in-house as ADRIG's own internal product",
     ],
     tech: ["Python", "LangChain", "React", "AWS"],
-    image: "/images/work/dagala.png",
+    image: "/images/work/aladdyn/screen-a.webp",
   },
   "track-on": {
     features: [
@@ -49,7 +50,7 @@ const PRODUCT_DETAILS: Record<
       "Role-based dashboards for field, management, and executive teams",
     ],
     tech: ["React", "Node.js", "AWS"],
-    image: "/images/work/track-on.png",
+    image: "/images/work/trackon/screen-a.webp",
   },
   "dagala-analytics": {
     features: [
@@ -59,7 +60,7 @@ const PRODUCT_DETAILS: Record<
       "Embeddable dashboards for internal and client-facing use",
     ],
     tech: ["Python", "TensorFlow", "React", "AWS"],
-    image: "/images/work/dagala-analysis.png",
+    image: "/images/work/dagala-analytics/screen-a.webp",
   },
   "ai-rule-clarifier": {
     features: [
@@ -69,7 +70,7 @@ const PRODUCT_DETAILS: Record<
       "Deployable on-premise for secure, air-gapped environments",
     ],
     tech: ["Python", "LangChain", "OpenAI"],
-    image: "/images/work/ai-rule-classifier.png",
+    image: "/images/work/rail-rules/screen-a.webp",
   },
 };
 
@@ -151,12 +152,12 @@ function ProductContent({ slug }: { slug: string }) {
 
 /* ---- Card images matched per product ---- */
 const PRODUCT_IMAGES: Record<string, string> = {
-  rbms: "/images/work/RBMS.png",
-  billsapp: "/images/work/Billsapp.png",
-  aladdyn: "/images/work/dagala.png",
-  "track-on": "/images/work/track-on.png",
-  "dagala-analytics": "/images/work/dagala-analysis.png",
-  "ai-rule-clarifier": "/images/work/ai-rule-classifier.png",
+  rbms: "/images/work/southern-railways/cover.webp",
+  billsapp: "/images/work/billsapp/cover.webp",
+  aladdyn: "/images/work/aladdyn/cover.webp",
+  "track-on": "/images/work/trackon/cover.webp",
+  "dagala-analytics": "/images/work/dagala-analytics/cover.webp",
+  "ai-rule-clarifier": "/images/work/rail-rules/cover.webp",
 };
 
 /* ================================================================ Export */
@@ -178,13 +179,13 @@ export default function ProductsCarousel() {
   return (
     <section
       id="our-products"
-      className="border-b border-adrig-hairline bg-transparent py-20 sm:py-28"
+      className="border-b border-adrig-hairline bg-transparent ds-section"
     >
       {/* Section header — aligned to the shell container */}
       <div className="shell">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-2">
           <div className="max-w-2xl">
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-slate-950 leading-[1.08] max-w-4xl mx-auto font-sans">
+            <h2 className="ds-h2 max-w-4xl mx-auto font-sans">
               Platforms built from real operations
             </h2>
             <p className="mt-4 max-w-xl text-[15.5px] leading-[1.65] text-adrig-muted">
@@ -204,6 +205,9 @@ export default function ProductsCarousel() {
 
       {/* Carousel — full-bleed scroll, aligned to shell on left edge */}
       <Carousel items={cards} />
+      <div className="shell">
+        <p className="mt-2 text-[13px] text-[#8A97AD]">{WORK_DEMO_NOTE}</p>
+      </div>
     </section>
   );
 }

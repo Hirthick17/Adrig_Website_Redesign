@@ -1,7 +1,9 @@
 "use client";
 
 import React, {
+  createContext,
   forwardRef,
+  useContext,
   useMemo,
   useRef,
   type ComponentType,
@@ -29,7 +31,7 @@ import {
   Workflow,
 } from "lucide-react";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 import { Timeline } from "@/components/ui/timeline";
 import { AnimatedBeam } from "@/components/ui/animated-beam";
@@ -82,6 +84,20 @@ type Stage = {
    ROOT
 ============================================================================ */
 
+/** True while a stage's visual is near the viewport. Looping motion (scanner, connector
+    dots) runs only then, so off-screen stages cost nothing between frames. */
+const LoopCtx = createContext(true);
+
+function LoopWhenVisible({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { margin: "200px" });
+  return (
+    <div ref={ref}>
+      <LoopCtx.Provider value={inView}>{children}</LoopCtx.Provider>
+    </div>
+  );
+}
+
 export default function AdrigProcessSection() {
   const reduceMotion = useReducedMotion();
 
@@ -97,7 +113,7 @@ export default function AdrigProcessSection() {
           "A scoped problem with evidence, owners, and success measures.",
         duration: "1–2 weeks",
         outputs: ["Operational map", "Data inventory", "Decision brief"],
-        content: <DiscoverSystem reduceMotion={Boolean(reduceMotion)} />,
+        content: <LoopWhenVisible><DiscoverSystem reduceMotion={Boolean(reduceMotion)} /></LoopWhenVisible>,
       },
       {
         number: "02",
@@ -109,7 +125,7 @@ export default function AdrigProcessSection() {
           "An architecture the business and engineering teams can both verify.",
         duration: "1–2 weeks",
         outputs: ["System architecture", "Integration plan", "Risk register"],
-        content: <ArchitectSystem reduceMotion={Boolean(reduceMotion)} />,
+        content: <LoopWhenVisible><ArchitectSystem reduceMotion={Boolean(reduceMotion)} /></LoopWhenVisible>,
       },
       {
         number: "03",
@@ -121,7 +137,7 @@ export default function AdrigProcessSection() {
           "Tested modules with visible progress and accountable decisions.",
         duration: "2-week cycles",
         outputs: ["Working increments", "Evaluation results", "Technical record"],
-        content: <BuildSystem reduceMotion={Boolean(reduceMotion)} />,
+        content: <LoopWhenVisible><BuildSystem reduceMotion={Boolean(reduceMotion)} /></LoopWhenVisible>,
       },
       {
         number: "04",
@@ -133,7 +149,7 @@ export default function AdrigProcessSection() {
           "An observable production system your team can operate confidently.",
         duration: "Release + handover",
         outputs: ["Production release", "Observability pack", "Runbook & handover"],
-        content: <DeploySystem reduceMotion={Boolean(reduceMotion)} />,
+        content: <LoopWhenVisible><DeploySystem reduceMotion={Boolean(reduceMotion)} /></LoopWhenVisible>,
       },
     ],
     [reduceMotion],
@@ -150,10 +166,6 @@ export default function AdrigProcessSection() {
       aria-labelledby="adrig-process-heading"
       className="relative overflow-hidden border-y border-slate-200/70 bg-[#FAFCFF]"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(20,99,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(20,99,255,0.035)_1px,transparent_1px)] [background-size:72px_72px]"
-      />
 
       <div className="relative z-10 mx-auto max-w-[1600px] px-5 pb-8 pt-24 sm:px-8 sm:pt-32 lg:px-12">
         <motion.div
@@ -167,7 +179,7 @@ export default function AdrigProcessSection() {
 
           <h2
             id="adrig-process-heading"
-            className="mt-5 text-[clamp(3rem,5.3vw,5.9rem)] font-normal leading-[0.93] tracking-[-0.065em] text-[#071126]"
+            className="ds-h2 mt-5"
           >
             One engineering process.
             <span className="block text-[#1463FF]">
@@ -228,7 +240,7 @@ function StageContent({ stage }: { stage: Stage }) {
             </span>
           </div>
 
-          <h3 className="mt-7 max-w-[620px] text-[clamp(2.45rem,4.2vw,4.95rem)] font-normal leading-[0.96] tracking-[-0.06em] text-[#071126]">
+          <h3 className="ds-h2 mt-7 max-w-[620px]">
             {stage.title}
           </h3>
 
@@ -291,7 +303,7 @@ function ArchitectStageContent({
             <span className="text-[#657995]">{stage.duration}</span>
           </div>
 
-          <h3 className="mt-6 text-[clamp(2.65rem,4.25vw,5rem)] font-normal leading-[0.95] tracking-[-0.06em] text-[#071126]">
+          <h3 className="ds-h2 mt-6">
             {stage.title}
           </h3>
 
@@ -345,6 +357,7 @@ function EngineeringScanner({
     "h-10 w-10 sm:h-12 sm:w-12",
   ];
 
+  const still = reduceMotion || !useContext(LoopCtx);
   return (
     <div className="relative isolate min-h-[250px] overflow-hidden py-6 sm:min-h-[290px] sm:py-8">
       {/* radial engineering field */}
@@ -362,8 +375,8 @@ function EngineeringScanner({
             <motion.div
               key={`${item.label}-${index}`}
               animate={
-                reduceMotion
-                  ? undefined
+                still
+                  ? { y: 0, scale: 1 }
                   : {
                       y: [0, index === 2 ? -5 : -3, 0],
                       scale: [1, index === 2 ? 1.035 : 1.02, 1],
@@ -371,7 +384,7 @@ function EngineeringScanner({
               }
               transition={{
                 duration: 4.8,
-                repeat: Infinity,
+                repeat: still ? 0 : Infinity,
                 ease: "easeInOut",
                 delay: index * 0.16,
               }}
@@ -413,7 +426,7 @@ function EngineeringScanner({
       </div>
 
       {/* moving scanner + pixel trail */}
-      {!reduceMotion ? (
+      {!still ? (
         <motion.div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-7 left-1/2 z-30 w-full -translate-x-1/2"
@@ -447,7 +460,7 @@ function EngineeringScanner({
       <div className="relative z-10 mx-auto mt-12 flex max-w-[860px] items-center px-4 sm:mt-16">
         <span className="h-2.5 w-2.5 shrink-0 rounded-full border-2 border-[#1463FF] bg-white" />
         <div className="h-px flex-1 bg-[#CFE0FA]" />
-        <span className="mx-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#7890B8]">
+        <span className="ds-meta mx-3 text-[#7890B8]">
           {centerLabel ?? "system scan"}
         </span>
         <div className="h-px flex-1 bg-[#CFE0FA]" />
@@ -536,11 +549,7 @@ function DesktopArchitectureMap({
 }) {
   return (
     <div className="relative mx-auto min-h-[480px] w-full max-w-[780px] overflow-hidden bg-transparent px-2 py-6">
-      {/* Light engineering grid */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(20,99,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(20,99,255,0.045)_1px,transparent_1px)] [background-size:38px_38px] [mask-image:radial-gradient(ellipse_92%_92%_at_50%_50%,black_30%,transparent_100%)]"
-      />
+
 
       {/* ------------------------------------------------------------------
           TOP RUNTIME LAYERS
@@ -647,10 +656,6 @@ function MobileArchitectureMap({
 }) {
   return (
     <div className="relative mx-auto max-w-[440px] py-4">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(20,99,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(20,99,255,0.04)_1px,transparent_1px)] [background-size:32px_32px]"
-      />
 
       <div className="relative z-10 py-2">
         <div>
@@ -688,7 +693,7 @@ function MobileArchitectureMap({
 
         <div className="my-6 flex items-center gap-3">
           <div className="h-px flex-1 bg-[#CFE0FA]" />
-          <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7891B6]">
+          <span className="text-[13px] font-medium text-[#7891B6]">
             Control plane
           </span>
           <div className="h-px flex-1 bg-[#CFE0FA]" />
@@ -797,6 +802,7 @@ function DesktopHorizontalConnector({
   reduceMotion: boolean;
   delay: number;
 }) {
+  const loop = useContext(LoopCtx);
   return (
     <div className={`absolute z-10 h-px bg-[#CFE0FA] ${className}`}>
       <span className="absolute -left-1 -top-[3px] h-2 w-2 rounded-full border border-white bg-[#1463FF]" />
@@ -806,7 +812,7 @@ function DesktopHorizontalConnector({
         {label}
       </span>
 
-      {!reduceMotion ? (
+      {!reduceMotion && loop ? (
         <motion.span
           className="absolute -top-[3px] h-2 w-2 rounded-full bg-[#1463FF]"
           animate={{ left: ["0%", "100%", "0%"] }}
@@ -833,6 +839,7 @@ function DesktopVerticalConnector({
   reduceMotion: boolean;
   delay: number;
 }) {
+  const loop = useContext(LoopCtx);
   return (
     <div className={`absolute z-10 w-px bg-[#CFE0FA] ${className}`}>
       <span className="absolute -left-[3px] -top-1 h-2 w-2 rounded-full border border-white bg-[#1463FF]" />
@@ -842,7 +849,7 @@ function DesktopVerticalConnector({
         {label}
       </span>
 
-      {!reduceMotion ? (
+      {!reduceMotion && loop ? (
         <motion.span
           className="absolute -left-[3px] h-2 w-2 rounded-full bg-[#1463FF]"
           animate={{ top: ["0%", "100%", "0%"] }}
@@ -867,13 +874,14 @@ function MobileConnector({
   reduceMotion: boolean;
   delay: number;
 }) {
+  const loop = useContext(LoopCtx);
   return (
     <div className="relative mx-auto h-12 w-px bg-[#9DBCF0]">
       <span className="absolute left-3 top-1/2 -translate-y-1/2 whitespace-nowrap font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-[#6F8EBB]">
         {label}
       </span>
 
-      {!reduceMotion ? (
+      {!reduceMotion && loop ? (
         <motion.span
           className="absolute -left-[3px] h-2 w-2 rounded-full bg-[#1463FF]"
           animate={{ top: ["0%", "100%", "0%"] }}
@@ -995,7 +1003,7 @@ function BuildSystem({ reduceMotion }: { reduceMotion: boolean }) {
         <div className="mt-10 flex items-center gap-4 border-t border-[#DCE8F8] pt-5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#1463FF]" />
           <div className="h-px flex-1 bg-[#CFE0FA]" />
-          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6F88AF]">
+          <span className="text-[13px] font-medium text-[#6F88AF]">
             working increment → review → release
           </span>
         </div>
@@ -1038,10 +1046,6 @@ function DeploySystem({
             No card/background enclosure. Just enough geometry to make
             the pipeline readable.
         ---------------------------------------------------- */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(20,99,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(20,99,255,0.035)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,black_20%,transparent_90%)]"
-        />
 
         {/* ---------------------------------------------------
             PIPELINE

@@ -25,7 +25,7 @@ export default function PageHero({
               {eyebrow}
             </p>
           )}
-          <h1 className="text-[clamp(2.2rem,5vw,3.8rem)] font-bold leading-[1.05] tracking-[-.035em] text-adrig-ink">
+          <h1 className="ds-display">
             {headline} {headlineAccent && <span className="text-adrig-blue">{headlineAccent}</span>}
           </h1>
           {description && (
