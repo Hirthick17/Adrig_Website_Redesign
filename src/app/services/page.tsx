@@ -1132,8 +1132,8 @@ function ManifestoWord({
       <span
         className={`
           mr-[0.21em]
-          inline
-          ${isConclusion ? "text-[#0E5CEE]" : ""}
+          inline-block
+          ${isConclusion ? "text-[#0E5CEE]" : "text-[#0B1220]"}
         `}
       >
         {word}

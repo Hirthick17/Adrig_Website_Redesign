@@ -100,7 +100,7 @@ export function NavBody({
   return (
     <div
       className={cn(
-        "hidden md:flex w-full items-center justify-between gap-6",
+        "hidden lg:flex w-full items-center justify-between gap-6",
         className
       )}
     >
@@ -393,7 +393,7 @@ export function MobileNav({
   scrolled?: number;
 }) {
   return (
-    <div className={cn("flex md:hidden w-full flex-col", className)}>
+    <div className={cn("flex lg:hidden w-full flex-col", className)}>
       {children}
     </div>
   );
@@ -518,7 +518,7 @@ export function MobileNavMenu({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[48] bg-[#06162F]/25 md:hidden"
+            className="fixed inset-0 z-[48] bg-[#06162F]/25 lg:hidden"
           />
           <motion.nav
             key="mobile-nav-panel"
@@ -529,7 +529,7 @@ export function MobileNavMenu({
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
-              "fixed inset-x-3 top-[84px] z-[49] flex max-h-[calc(100dvh-96px)] sm:top-[92px] sm:max-h-[calc(100dvh-104px)] flex-col gap-1 overflow-y-auto overscroll-contain rounded-2xl border border-slate-200/90 bg-white p-4 text-slate-800 shadow-xl md:hidden",
+              "fixed inset-x-3 top-[84px] z-[49] flex max-h-[calc(100dvh-96px)] sm:top-[92px] sm:max-h-[calc(100dvh-104px)] flex-col gap-1 overflow-y-auto overscroll-contain rounded-2xl border border-slate-200/90 bg-white p-4 text-slate-800 shadow-xl lg:hidden",
               className
             )}
           >
