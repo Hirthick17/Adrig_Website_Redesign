@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 
 import { FOOTER_LINKS } from "@/lib/site-data";
+import { OFFICE, SOCIAL_LINKS } from "@/content/company";
 
 /* ============================================================
    FOOTER NAVIGATION
@@ -18,8 +19,6 @@ const EXPLORE_LINKS = [
   ...FOOTER_LINKS.resources,
 ];
 
-/* Add real profile URLs here, e.g. { label: "LinkedIn", short: "in", href: "https://..." }. */
-const SOCIAL_LINKS: { label: string; short: string; href: string }[] = [];
 
 const LEGAL_LINKS = [
   {
@@ -96,7 +95,17 @@ export default function Footer() {
               designed around real operating constraints.
             </p>
 
-            {/* Social links: listed only once real profile URLs exist. */}
+            <a
+              href={OFFICE.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex min-h-[44px] items-center gap-2 text-sm text-slate-600 transition-colors hover:text-[#1463FF]"
+            >
+              <MapPin className="h-4 w-4 text-[#1463FF]" />
+              {OFFICE.name}, {OFFICE.city}
+            </a>
+
+            {/* Social links (src/content/company.ts) */}
             {SOCIAL_LINKS.length > 0 && (
               <div className="mt-8 flex items-center gap-2">
                 {SOCIAL_LINKS.map((item) => (

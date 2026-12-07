@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import CTASection from "@/components/ui/CTASection";
+import { OFFICE } from "@/content/company";
 import {
   ArrowUpRight,
   Check,
@@ -32,8 +33,8 @@ function ContactChannelsSection({
   phoneHref = `tel:${PHONE_LINK}`,
   whatsappHref = `https://wa.me/${WHATSAPP_LINK.replace("+", "")}?text=${encodeURIComponent("Hi, I found ADRIG through your website and I'd like to discuss a project.")}`,
   email = EMAIL,
-  location = "Chennai, India",
-  mapsHref = "https://www.google.com/maps/search/?api=1&query=Chennai%2C%20India",
+  location = OFFICE.city,
+  mapsHref = OFFICE.mapsUrl,
 }: ContactSectionProps) {
   const [copied, setCopied] = useState(false);
 
@@ -325,18 +326,13 @@ function ContactChannelsSection({
           {/* =======================================================
               LOCATION
           ======================================================= */}
-          <a
-            href={mapsHref}
-            target="_blank"
-            rel="noreferrer"
+          <div
             className="
               group relative
               min-h-[270px]
               overflow-hidden
               rounded-[30px]
               bg-[var(--ds-accent-soft)] p-8 text-[var(--ds-ink)]
-              transition-transform duration-300
-              hover:-translate-y-1
               md:min-h-[300px]
               md:p-10
               xl:col-span-12
@@ -369,7 +365,8 @@ function ContactChannelsSection({
               "
             />
 
-            <div className="relative z-10 flex h-full flex-col justify-between gap-14 md:flex-row md:items-end">
+            <div className="relative z-10 grid h-full gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-stretch md:gap-10">
+              <div className="flex flex-col justify-between gap-10">
               <div>
                 <div
                   className="
@@ -391,11 +388,15 @@ function ContactChannelsSection({
                 >
                   {location}
                 </h3>
+                <p className="mt-3 text-[15px] text-slate-500">{OFFICE.name}</p>
               </div>
 
-              <div
+              <a
+                href={mapsHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="
-                  inline-flex items-center gap-3
+                  inline-flex min-h-[44px] w-fit items-center gap-3
                   text-[15px] font-medium text-[var(--ds-accent)]
                 "
               >
@@ -408,9 +409,20 @@ function ContactChannelsSection({
                     group-hover:translate-x-1
                   "
                 />
+              </a>
+              </div>
+
+              <div className="relative min-h-[260px] overflow-hidden rounded-[22px] border border-[#1463FF]/15 bg-white md:min-h-[320px]">
+                <iframe
+                  title={`Map: ${OFFICE.name}, ${OFFICE.city}`}
+                  src={OFFICE.embedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="absolute inset-0 h-full w-full border-0"
+                />
               </div>
             </div>
-          </a>
+          </div>
         </div>
       </div>
     </section>
