@@ -872,3 +872,27 @@ body {
   font-size: max(12px, 0.8125rem);
   font-weight: 500;
 }
+
+/* FocalImage: cover-fit with a chosen point kept centred (see ui/FocalImage.tsx) */
+.focal-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+.focal-img {
+  --cover: max(100cqw, 100cqh * var(--a));
+  /* zoom only as far as needed to centre the focus point, capped at --zmax */
+  --dw: min(max(calc(var(--cover) * var(--z)), calc(50cqw / var(--m))), calc(var(--cover) * var(--zmax)));
+  --dh: calc(var(--dw) / var(--a));
+  position: absolute;
+  width: var(--dw);
+  height: var(--dh);
+  left: clamp(calc(100cqw - var(--dw)), calc(50cqw - var(--fx) * var(--dw)), 0px);
+  top: clamp(calc(100cqh - var(--dh)), calc(100cqh * var(--ay) - var(--fy) * var(--dh)), 0px);
+}
+
+/* /services "1 → 5": the floating icon orbs overlap the headline on phones. Text only below 768px. */
+@media (max-width: 767px) {
+  .services-relatable .relatable-orb { display: none !important; }
+}

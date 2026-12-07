@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   Navbar,
   NavBody,
@@ -17,6 +18,9 @@ import Link from "next/link";
 
 export default function CornerNav() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setIsMobileMenuOpen(false), []);
+  const pathname = usePathname();
+  useEffect(() => closeMenu(), [pathname, closeMenu]);
 
   return (
     <Navbar>
@@ -43,14 +47,14 @@ export default function CornerNav() {
 
         <MobileNavMenu
           isOpen={isMobileMenuOpen}
-          onClose={() => setIsMobileMenuOpen(false)}
+          onClose={closeMenu}
         >
           {NAV_LINKS.map((item, idx) => (
             <div key={`mobile-nav-${idx}`} className="flex flex-col">
               <Link
                 href={item.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="rounded-xl px-3 py-2 text-[15px] font-semibold text-[#0E5CEE] transition hover:bg-blue-50"
+                className="rounded-xl px-3 py-3 text-[15px] font-semibold text-[#0E5CEE] transition hover:bg-blue-50"
               >
                 {item.label}
               </Link>
@@ -61,7 +65,7 @@ export default function CornerNav() {
                       key={`mobile-sub-${cIdx}`}
                       href={child.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-medium text-slate-600 transition hover:text-[#0E5CEE] hover:bg-blue-50"
+                      className="rounded-lg px-2.5 py-2.5 text-[14px] font-medium text-slate-600 transition hover:text-[#0E5CEE] hover:bg-blue-50"
                     >
                       {child.label}
                     </Link>

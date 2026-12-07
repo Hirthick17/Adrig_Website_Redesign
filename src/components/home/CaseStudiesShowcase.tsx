@@ -1,86 +1,18 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { LayoutGrid } from "../ui/layout-grid";
 import { InteractiveHoverButton } from "@/registry/magicui/interactive-hover-button";
 import { WORK_ITEMS } from "@/lib/site-data";
-import { WORK_DEMO_NOTE } from "@/content/work-images";
+import { WORK_DEMO_NOTE, workImages } from "@/content/work-images";
 
 
-const CASE_STUDY_ASSETS = [
-  {
-    keywords: ["southern-railways", "rbms", "rail", "railway", "train", "metro", "transport"],
-    image: "/images/work/southern-railways/cover.webp",
-    label: "RBMS Railway Intelligence",
-  },
-  {
-    keywords: ["rail-rules", "clarifier", "classifier", "rule", "rail rules"],
-    image: "/images/work/rail-rules/cover.webp",
-    label: "AI Rule Clarifier",
-  },
-  {
-    keywords: ["trackon", "track-on", "track on", "tracking"],
-    image: "/images/work/trackon/cover.webp",
-    label: "TrackOn Operations",
-  },
-  {
-    keywords: ["dagala-analytics", "dagala analysis", "analytics", "forecasting", "predictive"],
-    image: "/images/work/dagala-analytics/cover.webp",
-    label: "Dagala Analytics",
-  },
-  {
-    keywords: ["dagala", "platform", "operations"],
-    image: "/images/work/dagala/cover.webp",
-    label: "Dagala Platform",
-  },
-  {
-    keywords: ["miporis", "decision", "telemetry"],
-    image: "/images/work/miporis/cover.webp",
-    label: "Miporis Analytics",
-  },
-  {
-    keywords: ["barron-tech-serve", "barron", "fintech", "mobile"],
-    image: "/images/work/barron-tech-serve/cover.webp",
-    label: "Barron Tech Serve",
-  },
-  {
-    keywords: ["billsapp", "billing", "invoice", "finance", "saas"],
-    image: "/images/work/billsapp/cover.webp",
-    label: "Billsapp Enterprise",
-  },
-];
-
-function resolveVisual(
-  work: {
-    slug?: string;
-    name?: string;
-    client?: string;
-    summary?: string;
-  },
-  index: number,
-) {
-  const text = [
-    work.slug,
-    work.name,
-    work.client,
-    work.summary,
-  ]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
-
-  return (
-    CASE_STUDY_ASSETS.find((item) =>
-      item.keywords.some((keyword) =>
-        text.includes(keyword),
-      ),
-    ) ??
-    CASE_STUDY_ASSETS[
-      index % CASE_STUDY_ASSETS.length
-    ]
-  );
+/** Each card shows its own project's cover, resolved by slug (never by keyword, which
+    matched every rail project to the RBMS cover). */
+function resolveVisual(work: { slug: string; name: string }) {
+  const set = workImages(work.slug);
+  return { image: set?.cover ?? "", alt: set?.alt.cover ?? work.name };
 }
 
 function CaseStudyContent({
@@ -135,7 +67,7 @@ export function CaseStudiesShowcase() {
   const featured = WORK_ITEMS.filter((w) => w.slug !== "miporis").slice(0, 3);
 
   const cards = featured.map((work, index) => {
-    const visual = resolveVisual(work, index);
+    const visual = resolveVisual(work);
 
     const layoutClasses = [
       "md:col-span-2",
@@ -158,6 +90,7 @@ export function CaseStudiesShowcase() {
       className: layoutClasses[index] || "col-span-1",
 
       thumbnail: visual.image,
+      alt: visual.alt,
     };
   });
 
@@ -182,8 +115,11 @@ export function CaseStudiesShowcase() {
             z-20
             mb-8
             flex
+            flex-col
             items-start
-            justify-between
+            gap-5
+            sm:flex-row
+            sm:justify-between
             px-5
             pt-5
             sm:mb-10
@@ -203,9 +139,9 @@ export function CaseStudiesShowcase() {
 
           <InteractiveHoverButton
             onClick={() => window.location.href = '/work'}
-            className="text-[14px] mt-2"
+            className="mt-2 shrink-0 whitespace-nowrap text-[14px]"
           >
-            Explore all case studies
+            Explore work
           </InteractiveHoverButton>
         </div>
 
@@ -221,24 +157,6 @@ export function CaseStudiesShowcase() {
         </div>
 
         <p className="mt-4 px-1 text-[13px] text-[#8A97AD]">{WORK_DEMO_NOTE}</p>
-
-        <div className="mt-6 flex justify-end md:hidden">
-          <Link
-            href="/work"
-            className="
-              inline-flex
-              items-center
-              gap-2
-              font-inter
-              text-[14px]
-              font-medium
-              text-slate-800
-            "
-          >
-            Explore all work
-            <ArrowUpRight className="h-4 w-4 text-[#0E5CEE]" />
-          </Link>
-        </div>
       </div>
     </section>
   );

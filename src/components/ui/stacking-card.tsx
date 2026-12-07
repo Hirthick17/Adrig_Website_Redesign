@@ -377,7 +377,8 @@ export const Card = ({
         items-start
         justify-center
         px-4
-        pt-[96px]
+        pt-[84px]
+        sm:pt-[96px]
         sm:px-6
         lg:px-8
       "
@@ -390,7 +391,8 @@ export const Card = ({
         className="
           relative
           flex
-          h-[min(560px,72svh)]
+          h-[min(560px,80svh)]
+          sm:h-[min(560px,72svh)]
           w-full
           max-w-[1080px]
           origin-top
@@ -415,7 +417,8 @@ export const Card = ({
             min-h-0
             flex-1
             grid-cols-1
-            gap-6
+            gap-4
+            sm:gap-6
             p-6
             sm:p-7
             lg:grid-cols-12
@@ -523,8 +526,10 @@ export const Card = ({
                 }}
                 className="
                   mt-3
+                  line-clamp-3
                   max-w-[560px]
                   text-[13.5px]
+                  sm:line-clamp-none
                   sm:text-[14.5px]
                   leading-[1.58]
                   text-slate-600
@@ -605,7 +610,7 @@ export const Card = ({
             <div
               className="
                 relative
-                h-[240px]
+                h-[clamp(120px,22svh,200px)]
                 w-full
                 overflow-hidden
                 rounded-[18px]

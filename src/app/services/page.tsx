@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -449,8 +449,23 @@ function getServiceIllustration(serviceName: string, slug: string) {
    03 — REAL-STYLE HORIZONTAL SERVICES
    ========================================================================== */
 
+/** Pinned horizontal scroll is a desktop treatment only. Below lg the slides are taller
+    than the screen, so they stack vertically instead of sliding under a pinned frame. */
+function useIsDesktop() {
+  const [desktop, setDesktop] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const on = () => setDesktop(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return desktop;
+}
+
 function HorizontalServices() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const desktop = useIsDesktop();
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
@@ -467,14 +482,12 @@ function HorizontalServices() {
       ref={containerRef}
       id="capabilities"
       className="services-real relative"
-      style={{
-        height: `${LISTED_SERVICES.length * 100}vh`,
-      }}
+      style={desktop ? { height: `${LISTED_SERVICES.length * 100}vh` } : undefined}
     >
-      <div className="sticky top-0 flex h-screen w-full items-center overflow-hidden">
+      <div className={desktop ? "sticky top-0 flex h-screen w-full items-center overflow-hidden" : "w-full"}>
         <motion.div
-          style={{ x }}
-          className="services-track flex h-full w-full"
+          style={desktop ? { x } : undefined}
+          className={desktop ? "services-track flex h-full w-full" : "services-track flex w-full flex-col"}
         >
           {LISTED_SERVICES.map((service, index) => (
             <ServiceSlide
@@ -511,7 +524,7 @@ function ServiceSlide({
         duration: 0.72,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="service-motion-slide relative flex h-screen w-screen flex-none items-center justify-center overflow-hidden border-r border-slate-200 bg-white"
+      className="service-motion-slide relative flex w-full flex-none items-center justify-center overflow-hidden border-b border-slate-200 bg-white lg:h-screen lg:w-screen lg:border-b-0 lg:border-r"
     >
       <Link
         href={`/services/${service.slug}`}
@@ -588,7 +601,7 @@ function ServiceSlide({
               </h3>
 
               {/* RESULT + EXPLANATION */}
-              <div className="mt-8 flex max-w-[720px] gap-6 sm:gap-8">
+              <div className="mt-8 flex max-w-[720px] flex-col gap-4 sm:flex-row sm:gap-8">
                 {/* Metric block */}
                 {story.metricNumber && (
                   <div className="flex flex-none flex-col">
@@ -706,6 +719,7 @@ function RelatabilitySection() {
       <div className="mx-auto flex min-h-[100svh] max-w-[1600px] items-center justify-center px-6 py-24 sm:px-8 lg:px-12">
         {/* floating cropped icon circles */}
 
+        {/* Decorative orbs collide with the copy on narrow screens: desktop/tablet only. */}
         <div
           className="
             relatable-orb orb-left absolute
@@ -1247,13 +1261,9 @@ function AnimatedSystemPipeline() {
             ============================================================== */}
 
         <div className="relative h-full w-full md:hidden">
-          <MobilePipelineSVG
+          <MobilePipeline
             progress={lineProgress}
             scrollProgress={scrollYProgress}
-          />
-
-          <MobilePipelineContent
-            progress={scrollYProgress}
           />
         </div>
 
@@ -1542,164 +1552,89 @@ function DesktopPipelineContent({
 
    ========================================================================== */
 
-function MobilePipelineSVG({
+function MobilePipeline({
   progress,
   scrollProgress,
 }: {
   progress: MotionValue<number>;
   scrollProgress: MotionValue<number>;
 }) {
+  const lines = [
+    <>No more copy.<br />Chase. Re-enter.</>,
+    <>The workflow remembers<br />what happens next.</>,
+    <>Work moves.<br />People decide.</>,
+  ];
+
+  /* One column: a rail on the left, statements beside it. Rail and text share
+     the same box, so they can never drift apart at any screen size. */
   return (
-    <svg
-      viewBox="0 0 390 800"
-      preserveAspectRatio="xMidYMid meet"
-      aria-hidden="true"
-      className="
-        pointer-events-none
-        absolute
-        inset-0
-        h-full
-        w-full
-      "
-    >
-      {/* GUIDE */}
+    <div className="flex h-full items-center px-6 pt-[76px]">
+      <div className="relative w-full max-w-[460px]">
+        <div aria-hidden="true" className="absolute bottom-3 left-[9px] top-3 w-[2px] bg-[#0B1220]/10">
+          <motion.div
+            style={{ scaleY: progress, transformOrigin: "top" }}
+            className="h-full w-full bg-[#0B1220]"
+          />
+        </div>
 
-      <path
-        d="
-          M 52 55
-          V 210
-          H 72
-          V 395
-          H 52
-          V 580
-          H 72
-          V 745
-        "
-        fill="none"
-        stroke="#0B1220"
-        strokeOpacity="0.12"
-        strokeWidth="2"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-
-      {/* DRAW */}
-
-      <motion.path
-        d="
-          M 52 55
-          V 210
-          H 72
-          V 395
-          H 52
-          V 580
-          H 72
-          V 745
-        "
-        fill="none"
-        stroke="#0B1220"
-        strokeWidth="2"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-        style={{
-          pathLength: progress,
-        }}
-      />
-
-      <MobileMarker
-        cx={72}
-        cy={210}
-        progress={scrollProgress}
-        enter={0.18}
-        exit={0.52}
-      />
-
-      <MobileMarker
-        cx={52}
-        cy={395}
-        progress={scrollProgress}
-        enter={0.47}
-        exit={0.82}
-      />
-
-      <MobileMarker
-        cx={72}
-        cy={580}
-        progress={scrollProgress}
-        enter={0.78}
-        exit={1}
-        final
-      />
-    </svg>
+        <ol className="flex flex-col gap-12">
+          {PIPELINE_POINTS.map((point, i) => (
+            <li key={point.statement} className="relative pl-12">
+              <MobileDot
+                progress={scrollProgress}
+                enter={point.enter}
+                exit={point.recedeEnd}
+                final={"final" in point}
+              />
+              <PipelineStatement
+                progress={scrollProgress}
+                enter={point.enter}
+                focusEnd={point.focusEnd}
+                recedeEnd={point.recedeEnd}
+                final={"final" in point}
+                mobile
+              >
+                {lines[i]}
+              </PipelineStatement>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
   );
 }
 
-/* ============================================================================
-   MOBILE CONTENT
-   ========================================================================== */
-
-function MobilePipelineContent({
+function MobileDot({
   progress,
+  enter,
+  exit,
+  final = false,
 }: {
   progress: MotionValue<number>;
+  enter: number;
+  exit: number;
+  final?: boolean;
 }) {
+  const start = Math.max(0, enter - 0.055);
+  const opacity = useTransform(
+    progress,
+    final ? [start, enter] : [start, enter, exit - 0.06, exit],
+    final ? [0.3, 1] : [0.3, 1, 1, 0.45],
+  );
+  const borderColor = useTransform(
+    progress,
+    final ? [start, enter] : [start, enter, exit - 0.06, exit],
+    final ? ["#0B1220", "#0E5CEE"] : ["#0B1220", "#0E5CEE", "#0E5CEE", "#0B1220"],
+  );
+
+  /* Opaque white backing so the rail never shows through a faded dot. */
   return (
-    <>
-      <PipelineStatement
-        progress={progress}
-        enter={PIPELINE_POINTS[0].enter}
-        focusEnd={PIPELINE_POINTS[0].focusEnd}
-        recedeEnd={PIPELINE_POINTS[0].recedeEnd}
-        className="
-          absolute
-          left-[24%]
-          right-[7%]
-          top-[16%]
-        "
-        mobile
-      >
-        No more copy.
-        <br />
-        Chase.
-        <br />
-        Re-enter.
-      </PipelineStatement>
-
-      <PipelineStatement
-        progress={progress}
-        enter={PIPELINE_POINTS[1].enter}
-        focusEnd={PIPELINE_POINTS[1].focusEnd}
-        recedeEnd={PIPELINE_POINTS[1].recedeEnd}
-        className="
-          absolute
-          left-[24%]
-          right-[7%]
-          top-[42%]
-        "
-        mobile
-      >
-        The workflow remembers what happens next.
-      </PipelineStatement>
-
-      <PipelineStatement
-        progress={progress}
-        enter={PIPELINE_POINTS[2].enter}
-        focusEnd={PIPELINE_POINTS[2].focusEnd}
-        recedeEnd={PIPELINE_POINTS[2].recedeEnd}
-        final
-        className="
-          absolute
-          left-[24%]
-          right-[7%]
-          top-[70%]
-        "
-        mobile
-      >
-        Work moves.
-        <br />
-        People decide.
-      </PipelineStatement>
-    </>
+    <span aria-hidden="true" className="absolute left-0 top-[0.55em] z-10 h-5 w-5 rounded-full bg-white">
+      <motion.span
+        style={{ opacity, borderColor }}
+        className="block h-full w-full rounded-full border-2"
+      />
+    </span>
   );
 }
 
@@ -1789,17 +1724,18 @@ function PipelineStatement({
         ${className ?? ""}
 
         font-normal
-        tracking-[-0.06em]
 
         ${
           mobile
             ? `
-              text-[clamp(1.9rem,7.5vw,2.8rem)]
-              leading-[1.02]
+              text-[clamp(1.75rem,7vw,2.6rem)]
+              leading-[1.1]
+              tracking-[-0.04em]
             `
             : `
               text-[clamp(2.2rem,3.2vw,3.6rem)]
               leading-[1.02]
+              tracking-[-0.06em]
             `
         }
       `}
@@ -1870,78 +1806,6 @@ function DesktopMarker({
       cx={cx}
       cy={cy}
       r="10"
-      fill="white"
-      strokeWidth="2"
-      style={{
-        opacity,
-        scale,
-        stroke,
-      }}
-    />
-  );
-}
-
-/* ============================================================================
-   MOBILE MARKER
-   ========================================================================== */
-
-function MobileMarker({
-  cx,
-  cy,
-  progress,
-  enter,
-  exit,
-  final = false,
-}: {
-  cx: number;
-  cy: number;
-  progress: MotionValue<number>;
-  enter: number;
-  exit: number;
-  final?: boolean;
-}) {
-  const start = Math.max(0, enter - 0.055);
-
-  const finalOpacity = useTransform(
-    progress,
-    [start, enter],
-    [0.25, 1],
-  );
-  const standardOpacity = useTransform(
-    progress,
-    [start, enter, exit - 0.06, exit],
-    [0.25, 1, 1, 0.38],
-  );
-  const opacity = final ? finalOpacity : standardOpacity;
-
-  const scale = useTransform(
-    progress,
-    [start, enter],
-    [0.65, 1],
-  );
-
-  const finalStroke = useTransform(
-    progress,
-    [start, enter],
-    ["#0B1220", "#0E5CEE"],
-  );
-  const standardStroke = useTransform(
-    progress,
-    [start, enter, exit - 0.06, exit],
-    [
-      "#0B1220",
-      "#0E5CEE",
-      "#0E5CEE",
-      "#0B1220",
-    ],
-  );
-  const stroke = final ? finalStroke : standardStroke;
-
-  return (
-    <motion.circle
-      cx={cx}
-      cy={cy}
-      r="9"
       fill="white"
       strokeWidth="2"
       style={{

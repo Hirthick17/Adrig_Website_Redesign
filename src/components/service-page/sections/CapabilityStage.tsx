@@ -362,7 +362,7 @@ const Node = forwardRef<
     return (
       <div
         ref={ref}
-        className="relative z-20 flex min-h-[108px] min-w-[150px] max-w-[180px] flex-col items-center justify-center rounded-[24px] border border-[#1463FF] bg-white px-5 text-center shadow-[0_18px_50px_rgba(20,99,255,0.10)]"
+        className="relative z-20 flex min-h-[96px] min-w-[96px] max-w-[180px] flex-col items-center justify-center rounded-[20px] border border-[#1463FF] bg-white px-2 text-center sm:min-h-[108px] sm:min-w-[150px] sm:rounded-[24px] sm:px-5 shadow-[0_18px_50px_rgba(20,99,255,0.10)]"
       >
         <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EEF4FF] text-[#1463FF]">
           {icon}
@@ -379,7 +379,7 @@ const Node = forwardRef<
     return (
       <div
         ref={ref}
-        className="relative z-20 flex min-w-[130px] max-w-[170px] flex-col items-center justify-center gap-2 rounded-[18px] border border-[#1463FF]/40 bg-[#F4F7FF] px-4 py-4 text-center"
+        className="relative z-20 flex min-w-[88px] max-w-[170px] flex-col items-center justify-center gap-2 rounded-[18px] border border-[#1463FF]/40 bg-[#F4F7FF] px-2 py-3 text-center sm:min-w-[130px] sm:px-4 sm:py-4"
       >
         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--ds-accent)] text-white">
           <BadgeCheck aria-hidden="true" className="h-4.5 w-4.5" />
@@ -394,12 +394,12 @@ const Node = forwardRef<
   return (
     <div
       ref={ref}
-      className="relative z-20 flex min-h-[52px] w-[168px] items-center gap-3 rounded-[14px] border border-slate-200 bg-white px-3 shadow-[0_7px_22px_rgba(15,23,42,0.035)]"
+      className="relative z-20 flex min-h-[48px] w-[118px] items-center gap-2 rounded-[14px] border border-slate-200 bg-white px-2 shadow-[0_7px_22px_rgba(15,23,42,0.035)] sm:min-h-[52px] sm:w-[168px] sm:gap-3 sm:px-3"
     >
       <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] ${isProductLabel(label) ? "border border-slate-200 bg-white" : "bg-[#EEF4FF]"}`}>
         <NodeIcon label={label} className="h-4.5 w-4.5" />
       </span>
-      <span className="text-[13px] font-medium leading-tight text-[var(--ds-ink)]">
+      <span className="text-[12px] font-medium leading-tight text-[var(--ds-ink)] sm:text-[13px]">
         {label}
       </span>
     </div>

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -471,8 +472,12 @@ export function MobileNavToggle({
 
 /* ========================================================= MobileNavMenu */
 
+/* Rendered in a portal: the header is fixed, 76px tall and transformed, so a menu
+   inside it grew upward off-screen and could not scroll. The panel now hangs from
+   just under the header, scrolls on its own, and a tap outside (or Esc) closes it. */
 export function MobileNavMenu({
   isOpen,
+  onClose,
   children,
   className,
 }: {
@@ -481,22 +486,58 @@ export function MobileNavMenu({
   children: React.ReactNode;
   className?: string;
 }) {
-  return (
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const html = document.documentElement;
+    const prev = html.style.overflow;
+    html.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose?.();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      html.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen, onClose]);
+
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -8, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -8, scale: 0.98 }}
-          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className={cn(
-            "flex flex-col gap-2 rounded-2xl border border-slate-200/90 bg-white/95 p-4 shadow-xl backdrop-blur-xl mt-3 text-slate-800",
-            className
-          )}
-        >
-          {children}
-        </motion.div>
+        <>
+          <motion.div
+            key="mobile-nav-backdrop"
+            aria-hidden="true"
+            onClick={onClose}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[48] bg-[#06162F]/25 md:hidden"
+          />
+          <motion.nav
+            key="mobile-nav-panel"
+            aria-label="Site navigation"
+            data-lenis-prevent
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className={cn(
+              "fixed inset-x-3 top-[84px] z-[49] flex max-h-[calc(100dvh-96px)] sm:top-[92px] sm:max-h-[calc(100dvh-104px)] flex-col gap-1 overflow-y-auto overscroll-contain rounded-2xl border border-slate-200/90 bg-white p-4 text-slate-800 shadow-xl md:hidden",
+              className
+            )}
+          >
+            {children}
+          </motion.nav>
+        </>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

@@ -20,7 +20,10 @@ export const metadata: Metadata = {
 ============================================================================= */
 
 const PROJECT_SCREEN_STYLE: CSSProperties = {
-  width: "1440px",
+  // Width comes from .project-screen-entry (min(1440px, 100%)); a fixed inline
+  // width here overrode it and pushed every project panel to 1440px on phones.
+  width: "100%",
+  maxWidth: "1440px",
   height: "min-content",
 
   display: "flex",

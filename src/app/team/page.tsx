@@ -1,22 +1,44 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Reveal from "@/components/ui/Reveal";
 import CTASection from "@/components/ui/CTASection";
+import FocalImage from "@/components/ui/FocalImage";
 
 /* =============================================================================
    DATA
 ============================================================================= */
 
 /* Real ADRIG team (photos and roles from adrig.co.in/team). */
-const HERO_PEOPLE = [
-  { image: "/images/team/vijay.webp", label: "Vijay Murugadoss · Founder & CEO", className: "col-span-7 row-span-7 sm:col-span-5 sm:row-span-8 lg:col-span-5" },
-  { image: "/images/team/sneha.webp", label: "Sneha · Director", className: "col-span-5 row-span-4 sm:col-span-3 sm:row-span-4 lg:col-span-3" },
-  { image: "/images/team/jerome.webp", label: "Jerome Ignatius · Director", className: "col-span-5 row-span-3 sm:col-span-4 sm:row-span-4 lg:col-span-4" },
-  { image: "/images/team/nishaanth.webp", label: "Nishaanth M S · Senior Architect", className: "col-span-6 row-span-4 sm:col-span-4 sm:row-span-4 lg:col-span-4" },
-  { image: "/images/team/jagatheswar.webp", label: "Jagatheswar R V · Sr. Data Analyst", className: "col-span-6 row-span-4 sm:col-span-4 sm:row-span-4 lg:col-span-4" },
+/* Face position in each photo (fractions of the 640×800 image). FocalImage
+   zooms only as much as needed to centre the face, up to maxZoom; zoom is a
+   minimum, used where the face is small in the frame. */
+type Person = { name: string; role: string; image: string; focus: [number, number]; zoom?: number; maxZoom: number };
+
+const PEOPLE: Record<string, Person> = {
+  vijay: { name: "Vijay Murugadoss", role: "Founder & CEO", image: "/images/team/vijay.webp", focus: [0.24, 0.16], maxZoom: 1.35 },
+  sneha: { name: "Sneha", role: "Director", image: "/images/team/sneha.webp", focus: [0.54, 0.37], maxZoom: 1.2 },
+  jerome: { name: "Jerome Ignatius", role: "Director", image: "/images/team/jerome.webp", focus: [0.39, 0.44], maxZoom: 1.3 },
+  nishaanth: { name: "Nishaanth M S", role: "Senior Architect", image: "/images/team/nishaanth.webp", focus: [0.41, 0.3], maxZoom: 1.3 },
+  devadharsan: { name: "Devadharsan P", role: "Sr. Project Manager", image: "/images/team/devadharsan.webp", focus: [0.46, 0.36], zoom: 1.25, maxZoom: 1.4 },
+  sarakesh: { name: "Sarakesh Ramesh", role: "Sr. Project Manager", image: "/images/team/sarakesh.webp", focus: [0.37, 0.37], maxZoom: 1.3 },
+  jagatheswar: { name: "Jagatheswar R V", role: "Sr. Data Analyst", image: "/images/team/jagatheswar.webp", focus: [0.44, 0.48], maxZoom: 1.3 },
+  rohan: { name: "Rohan Murmu", role: "Senior Developer", image: "/images/team/rohan.webp", focus: [0.37, 0.46], maxZoom: 1.3 },
+};
+
+/* Hero bento: every team member. Auto-placed, so the order sets the layout:
+   desktop 4×3, phone 3×4, no empty cells. */
+const HERO_PEOPLE: { person: Person; className: string; maxZoom?: number }[] = [
+  { person: PEOPLE.vijay, className: "col-span-2 row-span-2" },
+  { person: PEOPLE.sneha, className: "" },
+  { person: PEOPLE.jerome, className: "" },
+  { person: PEOPLE.nishaanth, className: "" },
+  { person: PEOPLE.jagatheswar, className: "" },
+  { person: PEOPLE.devadharsan, className: "" },
+  { person: PEOPLE.sarakesh, className: "" },
+  { person: PEOPLE.rohan, className: "col-span-2", maxZoom: 1 }, // wide tile: no extra zoom
 ];
 
 const STORY_BEATS = [
@@ -42,19 +64,10 @@ const STORY_BEATS = [
   },
 ];
 
-const LEADERSHIP = [
-  { name: "Vijay Murugadoss", role: "Founder & CEO", image: "/images/team/vijay.webp" },
-  { name: "Sneha", role: "Director", image: "/images/team/sneha.webp" },
-  { name: "Jerome Ignatius", role: "Director", image: "/images/team/jerome.webp" },
-];
+const LEADERSHIP = [PEOPLE.vijay, PEOPLE.sneha, PEOPLE.jerome];
 
-const TEAM = [
-  { name: "Nishaanth M S", role: "Senior Architect", image: "/images/team/nishaanth.webp" },
-  { name: "Devadharsan P", role: "Sr. Project Manager", image: "/images/team/devadharsan.webp" },
-  { name: "Sarakesh Ramesh", role: "Sr. Project Manager", image: "/images/team/sarakesh.webp" },
-  { name: "Jagatheswar R V", role: "Sr. Data Analyst", image: "/images/team/jagatheswar.webp" },
-  { name: "Rohan Murmu", role: "Senior Developer", image: "/images/team/rohan.webp" },
-];
+/* "Different disciplines" shows the whole team, leadership included. */
+const TEAM = [PEOPLE.vijay, PEOPLE.sneha, PEOPLE.jerome, PEOPLE.nishaanth, PEOPLE.devadharsan, PEOPLE.sarakesh, PEOPLE.jagatheswar, PEOPLE.rohan];
 
 const COMPARISON = [
   {
@@ -86,8 +99,22 @@ const IMPACT = [
    STORY TRACK COMPONENT (Container-Scoped, Natural Scroll)
 ============================================================================= */
 
+/** Pinned horizontal story on desktop; stacked chapters below lg (phones and tablets). */
+function useIsDesktop() {
+  const [desktop, setDesktop] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const on = () => setDesktop(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return desktop;
+}
+
 function StoryTrack() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const desktop = useIsDesktop();
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
@@ -100,20 +127,20 @@ function StoryTrack() {
   return (
     <section
       ref={containerRef}
-      className="story-track relative h-[300vh]"
+      className={desktop ? "story-track relative h-[300vh]" : "story-track relative py-16"}
     >
-      <div className="sticky top-0 h-screen overflow-hidden">
-        <div className="absolute left-6 top-8 z-20 sm:left-10 lg:left-[6vw]">
+      <div className={desktop ? "sticky top-0 h-screen overflow-hidden" : "relative"}>
+        <div className={desktop ? "absolute left-6 top-8 z-20 sm:left-10 lg:left-[6vw]" : "px-6 sm:px-10"}>
           <p className="ds-eyebrow">
             Our Story
           </p>
         </div>
 
-        <motion.div style={{ x }} className="flex h-full w-[400vw]">
+        <motion.div style={desktop ? { x } : undefined} className={desktop ? "flex h-full w-[400vw]" : "flex flex-col"}>
           {STORY_BEATS.map((beat) => (
             <article
               key={beat.number}
-              className="story-panel flex h-screen w-screen shrink-0 items-center px-6 sm:px-10 lg:px-[8vw]"
+              className={desktop ? "story-panel flex h-screen w-screen shrink-0 items-center px-6 sm:px-10 lg:px-[8vw]" : "story-panel border-b border-[var(--ds-line)] px-6 py-12 last:border-b-0 sm:px-10"}
             >
               <div className="grid w-full gap-10 lg:grid-cols-[180px_1fr] lg:items-end">
                 <span className="font-mono text-[clamp(4rem,8vw,8rem)] leading-none tracking-[-0.08em] text-[var(--ds-accent)]/15">
@@ -134,7 +161,7 @@ function StoryTrack() {
           ))}
         </motion.div>
 
-        <div className="absolute bottom-8 left-6 right-6 z-20 sm:left-10 sm:right-10 lg:left-[6vw] lg:right-[6vw]">
+        <div className={desktop ? "absolute bottom-8 left-6 right-6 z-20 sm:left-10 sm:right-10 lg:left-[6vw] lg:right-[6vw]" : "hidden"}>
           <div className="h-px overflow-hidden bg-[var(--ds-line)]">
             <motion.div
               style={{ width: progressWidth }}
@@ -208,25 +235,29 @@ export default function TeamPage() {
             </div>
 
             {/* BENTO PEOPLE GRID */}
-            <div className="team-bento grid h-[610px] grid-cols-12 grid-rows-12 gap-3">
-              {HERO_PEOPLE.map((person, index) => (
+            <div className="team-bento grid h-[560px] grid-cols-3 grid-rows-4 gap-2.5 sm:h-[660px] sm:gap-3 lg:h-[610px] lg:grid-cols-4 lg:grid-rows-3">
+              {HERO_PEOPLE.map(({ person, className, maxZoom }, index) => (
                 <div
-                  key={index}
-                  className={`${person.className} team-bento-cell group relative overflow-hidden rounded-[24px] bg-[#EAF1FC]`}
+                  key={person.name}
+                  className={`${className} team-bento-cell group relative overflow-hidden rounded-[18px] bg-[#EAF1FC] sm:rounded-[24px]`}
                 >
-                  <Image
+                  <FocalImage
                     src={person.image}
-                    alt={person.label}
-                    fill
-                    sizes="(max-width: 768px) 50vw, 33vw"
-                    className="object-cover grayscale transition-all duration-700 ease-out group-hover:scale-[1.045] group-hover:grayscale-0"
+                    alt={`${person.name} · ${person.role}`}
+                    focus={person.focus}
+                    zoom={person.zoom}
+                    maxZoom={maxZoom ?? person.maxZoom}
+                    anchorY={0.45}
+                    priority={index < 3}
+                    sizes={index === 0 ? "(max-width: 1024px) 66vw, 30vw" : "(max-width: 1024px) 33vw, 15vw"}
+                    className="grayscale transition-all duration-700 ease-out group-hover:scale-[1.045] group-hover:grayscale-0"
                   />
 
                   <div className="absolute inset-0 bg-gradient-to-t from-[#06162F]/60 via-transparent to-transparent opacity-70" />
 
-                  <div className="absolute bottom-4 left-4 translate-y-2 opacity-0 transition-all duration-400 group-hover:translate-y-0 group-hover:opacity-100">
-                    <span className="text-[13px] font-medium rounded-full border border-white/30 bg-slate-950/20 px-3 py-1.5 text-white backdrop-blur-md">
-                      {person.label}
+                  <div className="absolute bottom-3 left-3 right-3 translate-y-2 opacity-0 transition-all duration-400 group-hover:translate-y-0 group-hover:opacity-100">
+                    <span className="inline-block rounded-full border border-white/30 bg-slate-950/20 px-3 py-1.5 text-[12px] font-medium text-white backdrop-blur-md">
+                      {person.name}
                     </span>
                   </div>
                 </div>
@@ -265,22 +296,21 @@ export default function TeamPage() {
               {LEADERSHIP.map((member, index) => (
                 <Reveal key={index} delay={index * 0.08}>
                   <article className="leadership-card group relative min-h-[580px] overflow-hidden rounded-[26px] bg-[#06162F] shadow-lg">
-                    <Image
+                    <FocalImage
                       src={member.image}
                       alt={member.name}
-                      fill
+                      focus={member.focus}
+                      zoom={member.zoom}
+                      maxZoom={member.maxZoom}
+                      anchorY={0.42}
                       sizes="(max-width: 1024px) 100vw, 33vw"
-                      className="object-cover grayscale transition-all duration-700 group-hover:scale-[1.035] group-hover:grayscale-0"
+                      className="grayscale transition-all duration-700 group-hover:scale-[1.035] group-hover:grayscale-0"
                     />
 
                     <div className="absolute inset-0 bg-gradient-to-t from-[#06162F]/95 via-[#06162F]/15 to-transparent" />
 
                     <div className="absolute inset-x-0 bottom-0 p-7">
-                      <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-blue-200">
-                        Leadership / 0{index + 1}
-                      </span>
-
-                      <h3 className="mt-4 text-3xl tracking-[-0.045em] text-white">
+                      <h3 className="text-3xl tracking-[-0.045em] text-white">
                         {member.name}
                       </h3>
 
@@ -311,24 +341,27 @@ export default function TeamPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {TEAM.map((member, index) => (
                 <Reveal key={index} delay={(index % 4) * 0.04}>
                   <article
                     className={`team-cell group relative overflow-hidden rounded-2xl bg-[#EDF3FC] aspect-[4/5]`}
                   >
-                    <Image
+                    <FocalImage
                       src={member.image}
                       alt={member.name}
-                      fill
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                      className="object-cover grayscale transition-all duration-500 group-hover:scale-[1.04] group-hover:grayscale-0"
+                      focus={member.focus}
+                      zoom={member.zoom}
+                      maxZoom={Math.min(member.maxZoom, 1.2)}
+                      anchorY={0.38}
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                      className="grayscale transition-all duration-500 group-hover:scale-[1.04] group-hover:grayscale-0"
                     />
 
                     <div className="absolute inset-0 bg-gradient-to-t from-[#06162F]/90 via-[#06162F]/10 to-transparent" />
 
-                    <div className="absolute inset-x-0 bottom-0 p-5">
-                      <h3 className="text-lg font-medium tracking-[-0.03em] text-white">
+                    <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                      <h3 className="text-[15px] font-medium leading-tight tracking-[-0.02em] text-white sm:text-lg">
                         {member.name}
                       </h3>
 

@@ -34,7 +34,7 @@ export const LayoutGrid: React.FC<LayoutGridProps> = ({ cards }) => {
             } ${card.className}`}
             whileHover={{ y: -4 }}
           >
-            <div className={`flex min-h-[180px] flex-col ${isWide ? "md:h-full md:min-h-[320px] md:py-2 md:pl-2" : ""}`}>
+            <div className={`flex flex-col sm:min-h-[180px] [&>div]:gap-5 ${isWide ? "md:h-full md:min-h-[320px] md:py-2 md:pl-2" : ""}`}>
               {card.content}
             </div>
 
