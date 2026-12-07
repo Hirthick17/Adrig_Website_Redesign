@@ -42,7 +42,7 @@ export default function TechnologiesPage() {
                       {tech}
                     </p>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-400 font-medium">
+                  <span className="text-[12px] font-mono text-slate-400 font-medium">
                     PROD
                   </span>
                 </div>

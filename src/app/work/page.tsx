@@ -168,25 +168,26 @@ export default function WorkIndex() {
                     className="object-cover"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#03142F]/80 via-transparent to-transparent" />
+                  <div className="absolute inset-0 hidden bg-gradient-to-t from-[#03142F]/80 via-transparent to-transparent sm:block" />
+                </div>
 
-                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                    <div className="flex items-end justify-between gap-8">
-                      <div>
-                        <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-blue-200">
-                          ADRIG / Selected work
-                        </p>
+                {/* Phones: caption sits below the image. Larger screens: overlaid on it. */}
+                <div className="px-4 pb-4 pt-4 sm:absolute sm:inset-x-1.5 sm:bottom-1.5 sm:p-8">
+                  <div className="flex items-end justify-between gap-8">
+                    <div>
+                      <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-[#1463FF] sm:text-blue-200">
+                        ADRIG / Selected work
+                      </p>
 
-                        <p className="mt-3 max-w-[470px] text-2xl font-normal leading-tight tracking-[-0.04em] text-white sm:text-3xl">
-                          Systems designed around the operation — not around a
-                          template.
-                        </p>
-                      </div>
-
-                      <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/30 text-xl text-white sm:flex">
-                        ↗
-                      </span>
+                      <p className="mt-2 max-w-[470px] text-xl font-normal leading-tight tracking-[-0.04em] text-[#0D1F3C] sm:mt-3 sm:text-3xl sm:text-white">
+                        Systems designed around the operation — not around a
+                        template.
+                      </p>
                     </div>
+
+                    <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/30 text-xl text-white sm:flex">
+                      ↗
+                    </span>
                   </div>
                 </div>
               </div>
@@ -311,7 +312,7 @@ export default function WorkIndex() {
 
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                      <span className="font-mono text-[10px] text-[#1463FF]">
+                      <span className="font-mono text-[12px] text-[#1463FF]">
                         {String(index + 1).padStart(2, "0")}
                       </span>
 
@@ -320,7 +321,7 @@ export default function WorkIndex() {
                       </span>
                     </div>
 
-                    <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-300">
+                    <span className="font-mono text-[12px] uppercase tracking-[0.16em] text-slate-300">
                       ADRiG / Work
                     </span>
                   </div>
@@ -352,7 +353,7 @@ export default function WorkIndex() {
                       </span>
                     </div>
 
-                    <span className="hidden font-mono text-[9px] uppercase tracking-[0.18em] text-slate-300 sm:block">
+                    <span className="hidden font-mono text-[12px] uppercase tracking-[0.18em] text-slate-300 sm:block">
                       Scroll / Explore
                     </span>
                   </div>

@@ -39,7 +39,7 @@ export default function Card({
       >
         {/* eyebrow / index */}
         {(eyebrow || index) && (
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[.2em] text-[#1463FF]">
+          <span className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[.2em] text-[#1463FF]">
             <span className="w-1 h-1 rounded-full bg-[#1463FF]" />
             {eyebrow || index}
           </span>

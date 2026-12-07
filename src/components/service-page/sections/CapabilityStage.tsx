@@ -695,7 +695,7 @@ export function CapabilityStage({
                       animate={{
                         opacity: active
                           ? 1
-                          : 0.36,
+                          : 0.62,
                         x: active ? 10 : 0,
                       }}
                       transition={{

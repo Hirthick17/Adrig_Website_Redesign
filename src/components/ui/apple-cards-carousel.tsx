@@ -315,32 +315,40 @@ export const Card = ({
       <motion.button
         layoutId={layout ? `card-${card.title}` : undefined}
         onClick={handleOpen}
-        className="group relative z-10 flex h-80 w-64 flex-col items-start justify-start overflow-hidden rounded-3xl bg-adrig-ink p-6 md:h-[420px] md:w-96 md:p-8"
+        className="group relative z-10 flex h-80 w-64 flex-col overflow-hidden rounded-3xl border border-[#DCE5F2] bg-[#F4F8FF] text-left shadow-[0_20px_50px_-24px_rgba(7,26,51,0.18)] transition-shadow duration-300 hover:shadow-[0_28px_60px_-24px_rgba(14,92,238,0.28)] md:h-[420px] md:w-96"
       >
-        {/* Image */}
-        <BlurImage
-          src={card.src}
-          alt={card.title}
-          fill
-          className="absolute inset-0 z-0 object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-        />
-        {/* Gradient from top for text legibility */}
-        <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#071a33]/90 via-[#071a33]/40 to-transparent" />
+        {/* Text at top, on its own panel (covers are 16:10 scenes, never cropped behind text) */}
+        <div className="flex flex-1 flex-col justify-between p-6 md:p-8">
+          <div>
+            <motion.p
+              layoutId={layout ? `category-${card.category}` : undefined}
+              className="mb-2 text-[12px] font-semibold uppercase leading-snug tracking-[.14em] text-[#0E5CEE]"
+            >
+              {card.category}
+            </motion.p>
+            <motion.p
+              layoutId={layout ? `title-${card.title}` : undefined}
+              className="text-xl font-semibold tracking-tight text-[#0D1F3C] md:text-[28px]"
+            >
+              {card.title}
+            </motion.p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0E5CEE]">
+            View details
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5">
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+        </div>
 
-        {/* Text at top */}
-        <div className="relative z-10 text-left">
-          <motion.p
-            layoutId={layout ? `category-${card.category}` : undefined}
-            className="mb-2 text-[11px] font-bold uppercase tracking-[.18em] text-[#a9c8ff]"
-          >
-            {card.category}
-          </motion.p>
-          <motion.p
-            layoutId={layout ? `title-${card.title}` : undefined}
-            className="text-lg font-semibold tracking-tight text-white md:text-2xl"
-          >
-            {card.title}
-          </motion.p>
+        {/* Full image, uncropped */}
+        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden border-t border-[#DCE5F2] bg-white">
+          <BlurImage
+            src={card.src}
+            alt={card.title}
+            fill
+            className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+          />
         </div>
       </motion.button>
     </>

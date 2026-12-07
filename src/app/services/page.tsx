@@ -15,6 +15,7 @@ import {
 
 import CTASection from "@/components/ui/CTASection";
 import ServicesHero from "@/components/services/ServicesHero";
+import { useSnapToSlides } from "@/lib/useSnapToSlides";
 import { SERVICES, BLOCKCHAIN } from "@/lib/site-data";
 
 /* ============================================================================
@@ -328,7 +329,7 @@ function RelatableCard({
       <ProblemGlyph type={glyph} />
 
       <div>
-        <span className="font-mono text-[9px] tracking-[0.17em] text-[#0E5CEE]">
+        <span className="font-mono text-[12px] tracking-[0.17em] text-[#0E5CEE]">
           {number}
         </span>
 
@@ -466,6 +467,7 @@ function useIsDesktop() {
 function HorizontalServices() {
   const containerRef = useRef<HTMLDivElement>(null);
   const desktop = useIsDesktop();
+  useSnapToSlides(containerRef, LISTED_SERVICES.length, desktop);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
@@ -575,7 +577,7 @@ function ServiceSlide({
               {/* INDEX */}
               <div className="flex items-center gap-4">
                 <span className="h-px w-10 bg-[#0E5CEE]" />
-                <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#0E5CEE]">
+                <span className="font-mono text-[12px] font-semibold tracking-[0.2em] text-[#0E5CEE]">
                   {String(index + 1).padStart(3, "0")}
                 </span>
               </div>
@@ -832,6 +834,9 @@ const MANIFESTO_TEXT =
 function ManifestoSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
+  /* Below 1024px the blurred, scroll-revealed sentence reads as broken: show it whole. */
+  const isDesktop = useIsDesktop();
+  const still = Boolean(reduceMotion) || !isDesktop;
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -884,19 +889,19 @@ function ManifestoSection() {
   return (
     <section
       ref={sectionRef}
-      className="services-manifesto relative h-[180vh] border-slate-200"
+      className={`services-manifesto relative border-slate-200 ${still ? "" : "h-[180vh]"}`}
     >
       {/* ================================================================
           ONE STICKY EDITORIAL CANVAS
          ================================================================ */}
 
       <div
-        className="
-          sticky top-0
-          flex h-[100svh]
+        className={`
+          flex
           items-center
           overflow-hidden
-        "
+          ${still ? "" : "sticky top-0 h-[100svh]"}
+        `}
       >
         {/* restrained ambient blue */}
         <div
@@ -933,7 +938,7 @@ function ManifestoSection() {
 
           <motion.div
             style={
-              reduceMotion
+              still
                 ? undefined
                 : {
                     opacity: labelOpacity,
@@ -957,7 +962,7 @@ function ManifestoSection() {
 
           <motion.div
             style={
-              reduceMotion
+              still
                 ? undefined
                 : {
                     y: statementY,
@@ -975,7 +980,7 @@ function ManifestoSection() {
                   index={index}
                   total={words.length}
                   progress={smoothProgress}
-                  reducedMotion={Boolean(reduceMotion)}
+                  reducedMotion={Boolean(still)}
                 />
               ))}
             </p>
@@ -986,7 +991,7 @@ function ManifestoSection() {
 
             <motion.div
               style={
-                reduceMotion
+                still
                   ? undefined
                   : {
                       opacity: supportOpacity,
@@ -1037,7 +1042,7 @@ function ManifestoSection() {
             SCROLL PROGRESS
            ============================================================== */}
 
-        {!reduceMotion && (
+        {!still && (
           <div
             aria-hidden="true"
             className="

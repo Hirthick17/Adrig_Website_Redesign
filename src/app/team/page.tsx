@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Reveal from "@/components/ui/Reveal";
 import CTASection from "@/components/ui/CTASection";
 import FocalImage from "@/components/ui/FocalImage";
+import { useSnapToSlides } from "@/lib/useSnapToSlides";
 
 /* =============================================================================
    DATA
@@ -115,6 +116,7 @@ function useIsDesktop() {
 function StoryTrack() {
   const containerRef = useRef<HTMLDivElement>(null);
   const desktop = useIsDesktop();
+  useSnapToSlides(containerRef, STORY_BEATS.length, desktop);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
@@ -396,13 +398,13 @@ export default function TeamPage() {
             <div className="mt-14 overflow-hidden border-y border-slate-200">
               <div className="grid grid-cols-[1fr_1fr] border-b border-slate-200">
                 <div className="border-r border-slate-200 px-5 py-4 sm:px-8">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-slate-400">
+                  <span className="font-mono text-[12px] uppercase tracking-[0.18em] text-slate-400">
                     Typical delivery model
                   </span>
                 </div>
 
                 <div className="px-5 py-4 sm:px-8">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#1463FF]">
+                  <span className="font-mono text-[12px] uppercase tracking-[0.18em] text-[#1463FF]">
                     ADRIG
                   </span>
                 </div>
@@ -439,7 +441,7 @@ export default function TeamPage() {
               {IMPACT.map(([value, label], index) => (
                 <Reveal key={label} delay={index * 0.05}>
                   <div className="impact-cell min-h-[220px] border-b border-slate-200 p-6 sm:border-r lg:border-b-0">
-                    <span className="font-mono text-[9px] text-slate-400">
+                    <span className="font-mono text-[12px] text-slate-400">
                       0{index + 1}
                     </span>
 
@@ -465,7 +467,7 @@ export default function TeamPage() {
           <div className="shell">
             <div className="flex flex-col gap-8 border-y border-slate-200 py-8 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#1463FF]">
+                <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-[#1463FF]">
                   Careers / Opening Soon
                 </p>
 

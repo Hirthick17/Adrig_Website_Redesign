@@ -414,7 +414,7 @@ function EngineeringScanner({
 
               <span
                 className={[
-                  "mt-3 max-w-[110px] text-center text-[11px] font-semibold leading-4 sm:text-xs",
+                  "mt-3 max-w-[110px] text-center text-[12px] font-semibold leading-4",
                   index === 2 ? "text-[#164EA9]" : "text-[#6D7D95]",
                 ].join(" ")}
               >

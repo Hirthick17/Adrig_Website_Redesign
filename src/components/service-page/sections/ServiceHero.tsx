@@ -64,7 +64,7 @@ function Poster({
           />
         </div>
       </div>
-      <figcaption className="mt-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ds-faint,rgba(11,18,32,.38))] tabular-nums">
+      <figcaption className="mt-2 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--ds-faint,rgba(11,18,32,.38))] tabular-nums">
         Fig. {String(index).padStart(2, "0")}
       </figcaption>
     </motion.figure>

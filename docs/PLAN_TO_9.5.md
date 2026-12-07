@@ -6,20 +6,70 @@ This continues `docs/UI_AUDIT_2026-12-07.md`. Part 1 lists what changed in this 
 
 ## Score
 
-| Area | Audit start | Round 1 | Round 2 (now) | Target |
-|---|---|---|---|---|
-| Visual identity and polish (desktop) | 8.0 | 8.0 | 8.5 | 9.5 |
-| Desktop layout and spacing | 7.5 | 7.5 | 7.5 | 9.5 |
-| Mobile layout | 4.5 | 6.5 | 7.8 | 9.5 |
-| Typography and readability | 6.5 | 6.5 | 7.0 | 9.5 |
-| Motion and interaction | 6.5 | 7.0 | 7.5 | 9.5 |
-| Consistency across pages | 7.0 | 7.0 | 7.0 | 9.5 |
-| Performance | 6.0 | 8.0 | 8.0 | 9.5 |
-| **Overall** | **6.2** | **7.0** | **7.6** | **9.5** |
+| Area | Audit start | Round 1 | Round 2 | Round 3 (now) | Target |
+|---|---|---|---|---|---|
+| Visual identity and polish (desktop) | 8.0 | 8.0 | 8.5 | 9.0 | 9.5 |
+| Desktop layout and spacing | 7.5 | 7.5 | 7.5 | 8.8 | 9.5 |
+| Mobile layout | 4.5 | 6.5 | 7.8 | 9.0 | 9.5 |
+| Typography and readability | 6.5 | 6.5 | 7.0 | 8.6 | 9.5 |
+| Motion and interaction | 6.5 | 7.0 | 7.5 | 8.8 | 9.5 |
+| Consistency across pages | 7.0 | 7.0 | 7.0 | 8.7 | 9.5 |
+| Performance | 6.0 | 8.0 | 8.0 | 8.5 | 9.5 |
+| **Overall** | **6.2** | **7.0** | **7.6** | **8.8** | **9.5** |
+
+Phone audit after round 3, on 11 key pages:
+- no sideways overflow
+- no console errors
+- tap targets under 32px: 0 on most pages (was 14–15 on every page)
+- text under 12px: only in the home hero (left untouched on purpose) and in the small dashboard mock-ups, where tiny text imitates a real interface
 
 ---
 
-## Part 1: what changed in this round
+## Round 3: what changed
+
+- **New product images** (`public/images/Work_Home_Card`, converted to `public/images/work/<project>/card.webp`, about 60 KB each instead of 1.5 MB):
+  - **Home "Platforms built from real operations" cards** were rebuilt. The title sits on a pale panel and the full 16:10 image sits below it, so nothing is cropped.
+  - **/products** now shows the matching image on every product card, with the demo-image note.
+  - The stock Unsplash fallback was removed.
+- **One CTA before the footer.**
+  - The footer's "Have a problem worth engineering?" band is removed.
+  - Each page's own CTA ("Let's build something together", "Deploy an ADRIG platform" and others) now leads straight into the footer.
+- **Footer.**
+  - It is about one screen tall on phones: Company and Legal sit side by side, and Explore shows below them in two columns.
+  - Links are 44px tap targets.
+  - Column labels went from 9px to 12px.
+  - The social icons that pointed to "#" are hidden until real URLs are added to `SOCIAL_LINKS` in `Footer.tsx`.
+- **Home statement screens on phones.** Below 980px, the 9 one-line bridges ("Did it actually work?" and the others) are now compact, fully legible blocks instead of full-screen scenes of faint text. Desktop keeps the scroll animation.
+- **/services "If a process only works…"** shows the whole sentence below 1024px, with no blur and no pinned scroll.
+- **Section rhythm.**
+  - The shared section spacing was reduced from 88–136px to 56–104px per side.
+  - Pages are tighter everywhere, and the large gaps on case-study pages are gone.
+- **Desktop horizontal tracks** (/services, /team) settle on the nearest whole slide when scrolling stops (`src/lib/useSnapToSlides.ts`). This is off when reduced motion is on.
+- **Readable labels.** Eyebrows, captions, tags, stat labels and step labels raised to 12px on:
+  - team, work, services, industries, technologies and products
+  - service-page figure captions
+  - home process steps
+- **/work hero:** on phones the caption sits below the illustration instead of on top of it.
+- **/industries:**
+  - sector descriptions wrap instead of being cut with "…"
+  - stats use two columns below 420px
+- **Service-page capability lists:** inactive rows went from 36% to 62% opacity, so they are readable.
+
+## Remaining to reach 9.5
+
+1. **Your inputs** (section E below):
+   - the other 8 team photos
+   - the office map link
+   - social profile URLs
+2. **Re-export the work cover images at 2400px.** /work and case studies still show soft, upscaled covers on large screens (9 flagged on /work).
+3. **Higher-resolution team photos** (1600px or larger). The leadership cards zoom in to centre faces, which softens 640px photos (6 flagged on /team).
+4. **One heading scale.** Section titles still vary between pages (26–38px on phones).
+5. **Home hero small labels** (10.5–11px). These were left alone because the hero is locked; they need your approval to change.
+6. **Phase 2: contact-form email** (bottom of this document).
+
+---
+
+## Part 1: what changed in round 2
 
 ### Team page (`src/app/team/page.tsx`, new `src/components/ui/FocalImage.tsx`)
 
@@ -76,7 +126,14 @@ This continues `docs/UI_AUDIT_2026-12-07.md`. Part 1 lists what changed in this 
 
 ---
 
-## Part 2: what it takes to reach 9.5
+## Part 2: the round-2 plan
+
+Round 3 completed items 1–8, 10–12 and 16. Still open:
+- 9: heading scale
+- 13: reduced-motion review
+- 14: re-exported covers
+- 15: higher-resolution team photos
+- 17: social links are hidden until URLs exist See "Remaining to reach 9.5" above for the current list.
 
 Ordered by score impact. The P-numbers refer to the audit doc.
 

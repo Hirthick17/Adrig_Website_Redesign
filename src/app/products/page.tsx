@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { PRODUCT_CARD_IMAGES } from "@/content/product-images";
+import { WORK_DEMO_NOTE } from "@/content/work-images";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
@@ -30,7 +33,18 @@ export default function ProductsPage() {
               <Reveal key={p.slug} delay={(i % 3) * 0.05}>
                 <div id={p.slug} className="group relative flex h-full scroll-mt-28 flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 p-7 sm:p-8 shadow-lg shadow-blue-950/[0.04] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-blue-300/60 hover:shadow-xl hover:shadow-blue-900/[0.08]">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[.18em] text-[#1463FF] mb-3">
+                    {PRODUCT_CARD_IMAGES[p.slug] && (
+                      <div className="relative -mx-7 -mt-7 mb-7 aspect-[16/10] overflow-hidden border-b border-slate-100 bg-[#F4F8FF] sm:-mx-8 sm:-mt-8 sm:mb-8">
+                        <Image
+                          src={PRODUCT_CARD_IMAGES[p.slug]}
+                          alt={`${p.name}: illustrative scene`}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                        />
+                      </div>
+                    )}
+                    <span className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[.18em] text-[#1463FF] mb-3">
                       <span className="w-1 h-1 rounded-full bg-[#1463FF]" />
                       {p.tagline}
                     </span>
@@ -58,6 +72,7 @@ export default function ProductsPage() {
               </Reveal>
             ))}
           </div>
+          <p className="mt-6 text-[13px] text-[#8A97AD]">{WORK_DEMO_NOTE}</p>
         </div>
       </section>
       <CTASection title="Deploy an ADRIG platform in your enterprise" description="Talk to our systems architects to evaluate deployment requirements and timelines." />

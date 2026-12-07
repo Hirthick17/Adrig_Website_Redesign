@@ -5,6 +5,7 @@ import { Carousel, Card } from "@/components/ui/apple-cards-carousel";
 import { InteractiveHoverButton } from "@/registry/magicui/interactive-hover-button";
 import { PRODUCTS } from "@/lib/site-data";
 import { WORK_DEMO_NOTE } from "@/content/work-images";
+import { PRODUCT_CARD_IMAGES } from "@/content/product-images";
 
 /* ---- Per-product expanded content ---- */
 
@@ -151,24 +152,15 @@ function ProductContent({ slug }: { slug: string }) {
 }
 
 /* ---- Card images matched per product ---- */
-const PRODUCT_IMAGES: Record<string, string> = {
-  rbms: "/images/work/southern-railways/cover.webp",
-  billsapp: "/images/work/billsapp/cover.webp",
-  aladdyn: "/images/work/aladdyn/cover.webp",
-  "track-on": "/images/work/trackon/cover.webp",
-  "dagala-analytics": "/images/work/dagala-analytics/cover.webp",
-  "ai-rule-clarifier": "/images/work/rail-rules/cover.webp",
-};
+const PRODUCT_IMAGES = PRODUCT_CARD_IMAGES;
 
 /* ================================================================ Export */
 
 export default function ProductsCarousel() {
-  const cardsData = PRODUCTS.map((product) => ({
+  const cardsData = PRODUCTS.filter((product) => PRODUCT_IMAGES[product.slug]).map((product) => ({
     category: product.tagline,
     title: product.name,
-    src:
-      PRODUCT_IMAGES[product.slug] ??
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=80",
+    src: PRODUCT_IMAGES[product.slug],
     content: <ProductContent slug={product.slug} />,
   }));
 

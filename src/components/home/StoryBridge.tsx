@@ -355,11 +355,20 @@ export default function StoryBridge({
     );
   }
 
+  /* Below 980px a pinned full-screen scene with one half-revealed line reads as
+     a blank screen, so phones and tablets get the compact, fully legible block. */
   return (
+    <>
+    <StaticBridge
+      definition={definition}
+      className={`min-[980px]:hidden ${className}`}
+      compact
+    />
     <section
       ref={sectionRef}
       aria-label={`${definition.line1} ${definition.line2}`}
       className={`
+        max-[979px]:hidden
         relative
         h-[110svh]
         bg-[#F7F9FC]
@@ -575,6 +584,7 @@ export default function StoryBridge({
         />
       </motion.div>
     </section>
+    </>
   );
 }
 
@@ -884,9 +894,11 @@ function ExitConnector({
 function StaticBridge({
   definition,
   className,
+  compact = false,
 }: {
   definition: StoryDefinition;
   className: string;
+  compact?: boolean;
 }) {
   return (
     <section
@@ -929,17 +941,17 @@ function StaticBridge({
       />
 
       <div
-        className="
+        className={`
           mx-auto
-          flex min-h-[72svh]
+          flex
+          ${compact ? "min-h-[52svh] py-20" : "min-h-[72svh] py-28"}
           max-w-[1440px]
           items-center
           justify-center
           px-6
-          py-28
           sm:px-8
           lg:px-12
-        "
+        `}
       >
         <div
           className="

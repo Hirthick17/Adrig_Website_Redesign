@@ -353,7 +353,7 @@ export default function IndustriesPage() {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-[15.5px] font-medium tracking-[-0.01em] text-[var(--ds-ink)]">{sector.name}</span>
-                          <span className="block truncate text-[13px] text-[var(--ds-text)]">{sector.tagline}</span>
+                          <span className="block text-[13px] leading-snug text-[var(--ds-text)]">{sector.tagline}</span>
                         </span>
                         <ArrowRight className="h-4 w-4 shrink-0 text-[var(--ds-accent)] opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
                       </button>
@@ -494,13 +494,13 @@ export default function IndustriesPage() {
                         </div>
 
                         {/* Metrics Bar */}
-                        <div className="mt-6 grid grid-cols-3 gap-3 rounded-2xl border border-[#D9E2EE] bg-[#F7F9FC] p-3.5 sm:p-4">
+                        <div className="mt-6 grid grid-cols-2 gap-3 min-[420px]:grid-cols-3 rounded-2xl border border-[#D9E2EE] bg-[#F7F9FC] p-3.5 sm:p-4">
                           {sector.metrics.map((metric) => (
                             <div key={metric.label}>
                               <div className="font-mono text-base font-bold text-[#1463FF] sm:text-lg">
                                 {metric.value}
                               </div>
-                              <div className="text-[11px] font-medium text-[#52627A] sm:text-xs">
+                              <div className="text-[12px] font-medium text-[#52627A]">
                                 {metric.label}
                               </div>
                             </div>
@@ -558,7 +558,7 @@ export default function IndustriesPage() {
                               System Architecture: Production Live
                             </span>
                           </div>
-                          <span className="font-mono text-[11px] text-white/60">
+                          <span className="font-mono text-[12px] text-white/60">
                             {sector.id.toUpperCase()}_SYS
                           </span>
                         </div>

@@ -18,6 +18,9 @@ const EXPLORE_LINKS = [
   ...FOOTER_LINKS.resources,
 ];
 
+/* Add real profile URLs here, e.g. { label: "LinkedIn", short: "in", href: "https://..." }. */
+const SOCIAL_LINKS: { label: string; short: string; href: string }[] = [];
+
 const LEGAL_LINKS = [
   {
     label: "Privacy Policy",
@@ -39,39 +42,7 @@ const LEGAL_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-white text-slate-950">
-      {/* ======================================================
-          01 — CTA STRIP
-      ====================================================== */}
-
-      <div className="border-t border-slate-200">
-        <div className="shell mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-          <div className="flex flex-col gap-8 border-b border-slate-200 py-12 sm:flex-row sm:items-center sm:justify-between sm:py-14">
-            <div>
-              <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#1463FF]">
-                Start a conversation
-              </p>
-
-              <h2 className="mt-3 text-[clamp(2rem,3vw,3.7rem)] font-normal leading-[1] tracking-[-0.05em] text-slate-950">
-                Have a problem worth{" "}
-                <span className="text-[#1463FF]">
-                  engineering?
-                </span>
-              </h2>
-            </div>
-
-            <Link
-              href="/contact"
-              className="ds-btn ds-btn--primary group w-fit"
-            >
-              <span>Let&apos;s Talk</span>
-
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </div>
-        </div>
-      </div>
-
+    <footer className="relative overflow-hidden border-t border-slate-200 bg-white text-slate-950">
       {/* ======================================================
           02 — BRAND + NAVIGATION
       ====================================================== */}
@@ -84,7 +55,7 @@ export default function Footer() {
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(20,99,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(20,99,255,0.025)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent_90%)]"
         />
 
-        <div className="shell relative z-10 mx-auto grid max-w-7xl gap-14 px-6 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.15fr_1.85fr] lg:gap-[8vw] lg:px-12">
+        <div className="shell relative z-10 mx-auto grid max-w-7xl gap-14 px-6 py-12 sm:px-8 sm:py-20 lg:grid-cols-[1.15fr_1.85fr] lg:gap-[8vw] lg:px-12">
           {/* ==================================================
               BRAND BLOCK
           ================================================== */}
@@ -125,57 +96,34 @@ export default function Footer() {
               designed around real operating constraints.
             </p>
 
-            {/* Social links */}
-
-            <div className="mt-8 flex items-center gap-2">
-              <SocialButton
-                href="#"
-                label="LinkedIn"
-              >
-                <span className="text-[11px] font-bold tracking-[-0.04em]">
-                  in
-                </span>
-              </SocialButton>
-
-              <SocialButton
-                href="#"
-                label="Instagram"
-              >
-                <span className="text-[10px] font-semibold">
-                  IG
-                </span>
-              </SocialButton>
-
-              <SocialButton
-                href="#"
-                label="X"
-              >
-                <span className="text-[12px] font-semibold">
-                  X
-                </span>
-              </SocialButton>
-            </div>
+            {/* Social links: listed only once real profile URLs exist. */}
+            {SOCIAL_LINKS.length > 0 && (
+              <div className="mt-8 flex items-center gap-2">
+                {SOCIAL_LINKS.map((item) => (
+                  <SocialButton key={item.label} href={item.href} label={item.label}>
+                    <span className="text-[12px] font-semibold">{item.short}</span>
+                  </SocialButton>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* ==================================================
               NAVIGATION
           ================================================== */}
 
-          <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3">
-            <FooterColumn
-              title="Company"
-              items={COMPANY_LINKS}
-            />
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[1fr_1.4fr_1fr] sm:gap-x-8">
+            <FooterColumn title="Company" items={COMPANY_LINKS} />
 
+            {/* Phones: Company | Legal side by side, Explore below in two columns. */}
             <FooterColumn
               title="Explore"
               items={EXPLORE_LINKS}
+              className="order-3 col-span-2 sm:order-none sm:col-span-1"
+              listClassName="grid grid-cols-2 gap-x-6 sm:block"
             />
 
-            <FooterColumn
-              title="Legal"
-              items={LEGAL_LINKS}
-            />
+            <FooterColumn title="Legal" items={LEGAL_LINKS} />
           </div>
         </div>
       </div>
@@ -193,7 +141,7 @@ export default function Footer() {
 
           <a
             href="mailto:hello@adrig.co.in"
-            className="w-fit transition-colors duration-300 hover:text-[#1463FF]"
+            className="inline-flex min-h-[44px] w-fit items-center transition-colors duration-300 hover:text-[#1463FF] sm:min-h-0"
           >
             hello@adrig.co.in
           </a>
@@ -210,25 +158,29 @@ export default function Footer() {
 function FooterColumn({
   title,
   items,
+  className = "",
+  listClassName = "",
 }: {
   title: string;
+  className?: string;
+  listClassName?: string;
   items: {
     label: string;
     href: string;
   }[];
 }) {
   return (
-    <div>
-      <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-slate-400">
+    <div className={className}>
+      <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-slate-500">
         {title}
       </p>
 
-      <ul className="mt-6 space-y-3.5">
+      <ul className={`mt-3 sm:mt-5 sm:space-y-1 ${listClassName}`}>
         {items.map((item, index) => (
           <li key={`${item.href}-${index}`}>
             <Link
               href={item.href}
-              className="group inline-flex items-center gap-1.5 text-[14px] font-medium tracking-[-0.015em] text-slate-700 transition-colors duration-300 hover:text-[#1463FF]"
+              className="group inline-flex min-h-[44px] items-center gap-1.5 py-1 text-[14px] font-medium sm:min-h-0 sm:py-1.5 tracking-[-0.015em] text-slate-700 transition-colors duration-300 hover:text-[#1463FF]"
             >
               <span>{item.label}</span>
 

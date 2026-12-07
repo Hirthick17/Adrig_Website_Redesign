@@ -782,7 +782,7 @@ export function PipelineStageVisual({ v, className }: { v: PipelineVisual; class
   return (
     <figure className={cn("flex flex-col rounded-[18px] border border-[var(--ds-line)] bg-[#F7F9FC] p-4 sm:p-5", className)}>
       <figcaption className="mb-4 flex shrink-0 items-center gap-2">
-        <span className="rounded-full border border-[var(--ds-line)] bg-white px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8A97AD]">
+        <span className="rounded-full border border-[var(--ds-line)] bg-white px-2 py-0.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-[#8A97AD]">
           Example
         </span>
         <span className="text-[13.5px] font-medium text-[var(--ds-ink)]">{v.title}</span>
